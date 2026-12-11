@@ -7,7 +7,7 @@ from datetime import date
 
 from mcp.server.mcpserver import MCPServer
 
-from . import db, faers, pipeline
+from . import db, faers, guards, pipeline
 from .context import default_cache
 from .labels import label_as_of as _label_as_of
 from .ledger import Ledger
@@ -42,21 +42,23 @@ def _d(s: str) -> date:
                       "counting only reports received on or before as_of.")
 def disproportionality(drug: str, event_terms: list[str], as_of: str) -> dict:
     led = Ledger("mcp")
-    ev = faers.disproportionality(OpenFDA(cache=default_cache()), led, [drug], event_terms[:6], _d(as_of))
+    ev = faers.disproportionality(OpenFDA(cache=default_cache()), led, [guards.check_drug(drug)],
+                                  guards.check_terms(event_terms), _d(as_of))
     return {"evidence_hash": ev.hash, "source": ev.source_url, **ev.summary}
 
 
 @mcp.tool(description="Cumulative FAERS reports and ROR at each quarter end up to as_of (shows when a signal appeared).")
 def reporting_trend(drug: str, event_terms: list[str], as_of: str, quarters: int = 8) -> dict:
     led = Ledger("mcp")
-    ev = faers.trend(OpenFDA(cache=default_cache()), led, [drug], event_terms[:6], _d(as_of), max(2, min(quarters, 16)))
+    ev = faers.trend(OpenFDA(cache=default_cache()), led, [guards.check_drug(drug)], guards.check_terms(event_terms),
+                     _d(as_of), max(2, min(quarters, 16)))
     return ev.summary
 
 
 @mcp.tool(description="Search the US labels (Drugs@FDA) in force on as_of for the given terms; returns matching snippets.")
 def label_as_of(drug: str, terms: list[str], as_of: str) -> dict:
     led = Ledger("mcp")
-    ev = _label_as_of(OpenFDA(cache=default_cache()), led, drug, terms[:12], _d(as_of))
+    ev = _label_as_of(OpenFDA(cache=default_cache()), led, guards.check_drug(drug), [t[:80] for t in terms[:12]], _d(as_of))
     return ev.summary
 
 
@@ -70,7 +72,11 @@ def literature_as_of(query: str, as_of: str) -> dict:
 @mcp.tool(description="Start a full AugurRx signal assessment (Validator, Skeptic, rule check, grounded report). "
                       "Returns a run id; call advance_assessment repeatedly until status is AWAIT_HUMAN.")
 def start_assessment(drug: str, event_terms: list[str], as_of: str) -> dict:
-    run = pipeline.new_run([drug], _d(as_of), [event_terms[:6]], screen=False)
+    drug, terms = guards.check_drug(drug), guards.check_terms(event_terms)
+    guards.check_budget()
+    if db.hit_rate_limit(f"mcp-start:{date.today().isoformat()}", 10):
+        return {"error": "daily limit for MCP-started assessments reached; try again tomorrow (UTC)"}
+    run = pipeline.new_run([drug], _d(as_of), [terms], screen=False, label="mcp")
     db.save_run(run)
     return {"run_id": run["id"], "status": run["status"], "view": f"{PUBLIC_URL}/runs/{run['id']}"}
 
@@ -81,6 +87,10 @@ def advance_assessment(run_id: str) -> dict:
     run = db.load_run(run_id)
     if not run:
         return {"error": "run not found"}
+    if run.get("label") != "mcp":
+        return {"error": "only assessments started through MCP can be advanced here; use the web app"}
+    if run["status"] == "INVESTIGATE":
+        guards.check_budget()
     if run["status"] in ("SCREEN", "INVESTIGATE") and db.try_lock(run_id):
         try:
             run = pipeline.advance(run, cache=default_cache())

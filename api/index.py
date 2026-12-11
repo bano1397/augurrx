@@ -27,7 +27,7 @@ from contextlib import asynccontextmanager  # noqa: E402
 
 from mcp.server.transport_security import TransportSecuritySettings  # noqa: E402
 
-from augurrx import db, pipeline  # noqa: E402
+from augurrx import db, guards, pipeline  # noqa: E402
 from augurrx.mcp_server import mcp  # noqa: E402
 from augurrx.samples import SAMPLES  # noqa: E402
 
@@ -117,9 +117,12 @@ def samples():
 
 
 @app.post("/api/samples/{sample_id}/open")
-def sample_open(sample_id: str):
+def sample_open(sample_id: str, request: Request):
     """Give each visitor their own copy of a saved real run (no AI cost), so their decision and
     reveal don't change what other visitors see. The copy records which run it replays."""
+    ip = (request.headers.get("x-forwarded-for") or request.client.host or "local").split(",")[0].strip()
+    if db.hit_rate_limit(f"open:{ip}:{date.today().isoformat()}", 60):
+        raise HTTPException(429, "Too many saved-run copies today from this address.")
     src_id = db.latest_finished_run(sample_id, original_only=True)
     src = db.load_run(src_id) if src_id else None
     if not src:
@@ -156,6 +159,11 @@ def runs_create(body: RunIn, request: Request):
     bucket = f"{ip}:{date.today().isoformat()}"
     if db.hit_rate_limit(bucket, MAX_RUNS_PER_IP_PER_DAY):
         raise HTTPException(429, "Daily limit for new live investigations reached. Try the sample cases.")
+    try:
+        body.focus_pts = [guards.check_terms(p) for p in body.focus_pts]
+        guards.check_budget()
+    except guards.GuardError as e:
+        raise HTTPException(422 if "term" in str(e) else 429, str(e)) from e
     label = body.sample_id if body.sample_id in {s["id"] for s in SAMPLES} else None
     run = pipeline.new_run(body.drugs, body.as_of, body.focus_pts, body.blinded, body.screen, label=label)
     db.save_run(run)
@@ -177,6 +185,11 @@ def runs_advance(run_id: str):
         raise HTTPException(404, "run not found")
     if run["status"] in ("AWAIT_HUMAN", "DONE", "FAILED"):
         return _public(run)
+    if run["status"] == "INVESTIGATE":
+        try:
+            guards.check_budget()
+        except guards.GuardError as e:
+            raise HTTPException(429, str(e)) from e
     if not db.try_lock(run_id):
         return JSONResponse({**_public(run), "busy": True}, status_code=202)
     try:

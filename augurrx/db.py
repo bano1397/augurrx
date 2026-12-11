@@ -121,6 +121,19 @@ def latest_finished_run(label: str, original_only: bool = False) -> str | None:
     return None
 
 
+def spend_today_usd() -> float:
+    """Sum of model cost of runs updated today (UTC). Replays carry their original cost, so skip them."""
+    start = _now().replace(hour=0, minute=0, second=0, microsecond=0)
+    total = 0.0
+    with engine().begin() as c:
+        rows = c.execute(select(runs.c.data).where(runs.c.updated_at >= start)).all()
+    for r in rows:
+        d = json.loads(r[0])
+        if not d.get("replay_of"):
+            total += float(d.get("usage", {}).get("cost_usd", 0) or 0)
+    return total
+
+
 def try_lock(run_id: str, seconds: int = 290) -> bool:
     """Atomically mark a run busy so two browser polls never advance it twice."""
     now = _now()

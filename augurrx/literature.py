@@ -67,7 +67,8 @@ class PubMed:
             if r.status_code == 429 or r.status_code >= 500:
                 time.sleep(0.5 * 2**attempt)
                 continue
-            r.raise_for_status()
+            if r.status_code != 200:
+                raise RuntimeError(f"PubMed HTTP {r.status_code}")  # no URL: it may contain the API key
             data, raw = r.json(), r.text
             self.cache.set(public, {"data": data, "raw": raw})
             return data, public, raw, False

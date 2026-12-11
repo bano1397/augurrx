@@ -1,0 +1,23 @@
+# AugurRx — demo video script (target 4:20, hard limit 5:00)
+
+Record the **live site** (https://augurrx.vercel.app) with macOS screen recording (Cmd+Shift+5 → "Record Selected
+Portion" → 1920×1080 browser window). Read the narration in English at a calm pace (~140 words/min). Every number
+below is real and on screen in the app or in `data/backtest/results.json`.
+
+| # | Time | Screen | Narration |
+|---|---|---|---|
+| 1 | 0:00–0:15 | Title card: **AugurRx — drug-safety signals, proven on history** | "In June 2025, Europe's drug regulator confirmed that Ozempic can — very rarely — cause sudden loss of vision. The question for every drug-safety team is: could we have seen it earlier, and proven it?" |
+| 2 | 0:15–0:45 | Home page, scroll slowly over "How it works" | "Drug companies are legally required to find and validate safety signals in millions of adverse-event reports. Statistics alone flood them with alerts: on a peer-reviewed set of 137 drug–event pairs, the standard rule caught 42 percent of real signals and raised 15 false alarms. AugurRx is an AI agent that does the validation — and shows its work." |
+| 3 | 0:45–1:00 | Click **Open saved real run** on "Ozempic & sudden vision loss". Point at the amber **Knowledge frozen at 2024-09-30** box | "We freeze knowledge at the 30th of September 2024 — eight months before the regulator acted. Every tool AugurRx uses can only see data from on or before that date." |
+| 4 | 1:00–1:35 | Statistics row (n = 32, ROR 6.55), then the Validator checklist; click an **E** evidence chip to open the drawer | "Claude Opus 5.5, as the Validator, checks what GVP Module IX asks: is it already on the label in force on that date? No — none of the three US semaglutide labels mention it. Are the cases serious? All twenty sampled were. Was there literature by then? Yes, a JAMA Ophthalmology cohort study. Every answer cites an evidence item — here is the raw FDA request behind it." |
+| 5 | 1:35–2:05 | Scroll to **Skeptic's objections** | "Then a second agent, the Skeptic, attacks the signal. It found that reports jumped thirty-six-fold right after that study was published — classic stimulated reporting. The Validator concedes the point, and still validates the signal, because the event is serious, unlabelled and supported by independent evidence." |
+| 6 | 2:05–2:25 | Report: green **Grounding check passed** banner, key numbers | "The Writer drafts the assessment. Before anyone can approve it, code checks that every number is in the evidence it cites, and that nothing comes from after the frozen date. If that fails, approval is blocked." |
+| 7 | 2:25–2:45 | Type a name, click **Approve**, then **Reveal what regulators actually did** | "A human decides — the decision is logged with the ledger's hash. Then we reveal history: the European regulator reached the same conclusion on the 6th of June 2025 — eight months later." |
+| 8 | 2:45–3:10 | Back to Home → open saved **Thyroid cancer** run; show verdict "not a new signal" and the label snippet | "Now a false alarm. Thyroid cancer with semaglutide is a strong statistical signal. AugurRx finds the thyroid tumour boxed warning already on all three US labels and rules it not a new signal. Regulators later found no causal link." |
+| 9 | 3:10–3:45 | **Backtest** page: the three score cards, then the "Every evaluation" table | "We backtested the agent on cases it had never seen. Statistics alone: 50 percent sensitivity, 50 percent specificity. AugurRx correctly cleared eleven of twelve negative controls — including all six statistical false alarms — so 92 percent specificity, and 88 percent of its flags were real, while keeping 58 percent of true signals under review. We publish every version we tried, including the one we reverted." |
+| 10 | 3:45–4:00 | Backtest: "Does the AI already know the answer?" | "We also tested whether the AI just remembers history. Hiding drug names did not change how many real signals it caught. The model does know many past label changes — so every number comes from point-in-time tools, never from memory." |
+| 11 | 4:00–4:10 | Terminal or the MCP card on the agent card URL | "AugurRx is also an MCP server and is listed for other AI agents, so any agent can use these point-in-time safety tools." |
+| 12 | 4:10–4:25 | Title card with GitHub + live URL | "Pharmacovigilance is a nine-to-ten-billion-dollar market, and every drug maker must do this work. AugurRx: drug-safety signals, proven on history. Built by Shehar Bano." |
+
+Recording tips: browser zoom 110%, hide bookmarks bar, light or dark mode consistently, close other tabs. Upload MP4 (<300 MB).
+Do not show API keys, the Vercel dashboard, or the terminal with `.env`.

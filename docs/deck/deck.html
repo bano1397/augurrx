@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AugurRx — Agent Stack 48</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root { --ink:#0f1b2d; --paper:#f7f5f0; --muted:#5d6675; --signal:#b45309; --soft:#fef3c7; --ok:#0f766e; --okSoft:#ccfbf1; --line:#e3ded3; --red:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background:#ccc; }
+  section { width:1600px; height:900px; padding:80px 96px; background: var(--paper); page-break-after: always; position: relative; overflow: hidden; }
+  h1 { font-size: 68px; line-height:1.05; margin: 0 0 24px; letter-spacing: -1.5px; }
+  h2 { font-size: 46px; margin: 0 0 32px; letter-spacing: -1px; }
+  p, li { font-size: 26px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 18px; color: var(--signal); font-weight: 600; margin-bottom: 18px; }
+  .big { font-size: 96px; font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius: 18px; padding: 28px 32px; }
+  .card h3 { margin:0 0 8px; font-size: 26px; }
+  .num { font-variant-numeric: tabular-nums; font-family: "IBM Plex Mono", Menlo, monospace; }
+  table { border-collapse: collapse; width:100%; font-size: 22px; }
+  th, td { text-align:left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 18px; }
+  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--red); font-weight: 600; }
+  .foot { position:absolute; bottom: 34px; left: 96px; right: 96px; display:flex; justify-content: space-between; font-size: 16px; color: var(--muted); }
+  .pill { display:inline-block; padding: 4px 14px; border-radius: 999px; font-size: 18px; font-weight:600; }
+  .pill.ok { background: var(--okSoft); } .pill.sig { background: var(--soft); color: var(--signal);}
+  .flow { display:flex; gap: 14px; align-items: stretch; }
+  .flow .card { flex:1; padding: 22px; } .flow .card p { font-size: 20px; margin: 6px 0 0; }
+  .ring { display:inline-block; width:44px; height:44px; border-radius:50%; border:6px solid var(--signal); vertical-align: middle; margin-right: 16px; }
+</style>
+</head>
+<body>
+
+<section>
+  <div class="kicker">Agent Stack 48 · Specialized AI Agents</div>
+  <h1><span class="ring"></span>AugurRx</h1>
+  <p style="font-size:40px; max-width: 1150px; margin-top: 10px">An AI agent that validates drug-safety signals in FDA data <em>as of any date</em> — and proves its judgment on history.</p>
+  <p class="muted" style="margin-top:60px">Shehar Bano · linkedin.com/in/shehar-bano-516531276</p>
+  <p class="num" style="font-size:24px">augurrx.vercel.app · github.com/bano1397/augurrx</p>
+</section>
+
+<section>
+  <div class="kicker">The problem</div>
+  <h2>Safety teams drown in statistical alerts — and validation is manual</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li>Every drug maker must detect and <strong>validate</strong> safety signals (EU GVP Module IX).</li>
+        <li>Disproportionality statistics on spontaneous reports raise many false alarms and miss rare events.</li>
+        <li>Validation — <em>is it labelled? publicity? the disease itself?</em> — is slow expert work.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Statistics alone, 137 published cases <span class="muted" style="font-weight:400">(Harpaz 2014, as of 2012-12-31)</span></h3>
+      <p><span class="big">42%</span> of real signals caught</p>
+      <p><span class="num" style="font-size:44px;font-weight:700">15</span> false alarms · PPV <span class="num">63%</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>Pharmacovigilance market ≈ $9–10B (2025 estimates: Precedence Research, IMARC)</span><span>2</span></div>
+</section>
+
+<section>
+  <div class="kicker">The solution</div>
+  <h2>Detect → Validate ↔ Skeptic → Prove → Human decides</h2>
+  <div class="flow">
+    <div class="card"><h3>Detect</h3><p>ROR, PRR, IC computed by code on FAERS, restricted to the as-of date.</p></div>
+    <div class="card"><h3>Validate</h3><p>Claude Opus 5.5 checks label in force, literature, cases, confounders — citing evidence.</p></div>
+    <div class="card"><h3>Challenge</h3><p>A Skeptic agent may only raise typed, evidence-backed objections.</p></div>
+    <div class="card"><h3>Prove</h3><p>Grounding check: every number traced to a hash-chained ledger; no post-date facts.</p></div>
+    <div class="card"><h3>Decide</h3><p>Named human approves; then reveal what regulators actually did.</p></div>
+  </div>
+  <p class="muted" style="margin-top:36px">The temporal firewall: tools cannot see data after the as-of date — the AI cannot ask for it.</p>
+  <div class="foot"><span>AugurRx</span><span>3</span></div>
+</section>
+
+<section>
+  <div class="kicker">Live demo — real FDA data</div>
+  <h2>Ozempic & sudden vision loss, knowledge frozen at 30 Sep 2024</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><strong>32 reports</strong> vs 4.9 expected · ROR <span class="num">6.55</span> (95% CI <span class="num">4.62–9.28</span>)</li>
+        <li>Not in any of the 3 US semaglutide labels in force · 20/20 sampled cases serious · JAMA Ophthalmology cohort (Aug 2024)</li>
+        <li><strong>Skeptic:</strong> reports jumped <span class="num">×36</span> after that study — stimulated reporting</li>
+        <li>Validator concedes, still validates: serious, unlabelled, independent support</li>
+      </ul>
+    </div>
+    <div class="card" style="background: var(--soft); border-color: var(--signal)">
+      <h3>Reveal</h3>
+      <p>EMA's safety committee concluded NAION is a very rare side effect on <strong>6 June 2025</strong>.</p>
+      <p class="big" style="font-size:80px">8 months</p>
+      <p class="muted">between the frozen date and the regulator's conclusion. Run cost: <span class="num">$0.33</span>, ~2 min.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Grounding check: 18 claims traced · ledger hash chain intact</span><span>4</span></div>
+</section>
+
+<section>
+  <div class="kicker">It also clears false alarms</div>
+  <h2>Three semaglutide cases: statistics 2/3 — AugurRx 3/3</h2>
+  <table>
+    <tr><th>Case (frozen at)</th><th>Statistics</th><th>AugurRx</th><th>What regulators later did</th></tr>
+    <tr><td>Vision loss / NAION (2024-09-30)</td><td>signal</td><td class="ok">Validated signal</td><td>EMA: very rare side effect (Jun 2025)</td></tr>
+    <tr><td>Thyroid cancer (2023-09-30)</td><td class="bad">signal (false alarm)</td><td class="ok">Not a new signal — boxed warning already on all 3 US labels</td><td>EMA: no causal link (Oct 2023)</td></tr>
+    <tr><td>Suicidality (2023-06-30)</td><td>no signal</td><td class="ok">Not a new signal</td><td>EMA: no causal link (Apr 2024)</td></tr>
+  </table>
+  <p class="muted" style="margin-top:28px">Bonus live run: ileus (2023-06-30) — AugurRx found ileus already in the Rybelsus label of Jan 2023, months before the Ozempic label added it.</p>
+  <div class="foot"><span>Saved real runs ship with the app and open instantly</span><span>5</span></div>
+</section>
+
+<section>
+  <div class="kicker">Proof on history — held-out backtest</div>
+  <h2>24 cases the agent never saw (data frozen 2012-12-31)</h2>
+  <div class="grid3">
+    <div class="card"><h3>Statistics alone</h3><p class="num" style="font-size:30px">Sens 50% · Spec 50%</p><p class="num" style="font-size:30px">PPV 50%</p></div>
+    <div class="card" style="border-color: var(--ok)"><h3>AugurRx — flag for follow-up</h3><p class="num ok" style="font-size:30px">Sens 58% · Spec 92%</p><p class="num ok" style="font-size:30px">PPV 88%</p><p class="muted" style="font-size:20px">Cleared all 6 statistical false alarms</p></div>
+    <div class="card"><h3>AugurRx — validated only</h3><p class="num" style="font-size:30px">Sens 8% · Spec 100%</p><p class="num" style="font-size:30px">PPV 100%</p><p class="muted" style="font-size:20px">Strict, conservative</p></div>
+  </div>
+  <p style="margin-top:30px; font-size:22px">We publish every evaluation: v1 was too cautious; v2 made the GVP validation standard explicit (shipped); a v3 code rule was tested on a fresh set and <strong>reverted</strong>.</p>
+  <div class="foot"><span>Reference: Harpaz et al., Sci Data 2014 (CC0). ~ $3.4 per 24-case evaluation.</span><span>6</span></div>
+</section>
+
+<section>
+  <div class="kicker">Does the AI just remember history?</div>
+  <h2>We measured it — blinded mode + a no-data probe</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li>Same 12 held-out cases with drug, brand and event names hidden from the AI.</li>
+        <li><strong>Real signals caught: unchanged</strong> (2/6 both ways) → detection isn't memory.</li>
+        <li>False alarms cleared: 6/6 → 4/6 when blinded → names give context (indication) — or memory.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>No-data probe</h3><p>Model says "recognised today" for <strong>83%</strong> of the real signals and 33% of negatives.</p><p class="muted">So: every number comes from point-in-time tools, never from the model — and we disclose this.</p></div>
+  </div>
+  <div class="foot"><span>Originality: backtesting an agent's judgment and measuring contamination</span><span>7</span></div>
+</section>
+
+<section>
+  <div class="kicker">Architecture</div>
+  <h2>Deterministic math, agentic judgment, fail-closed proof</h2>
+  <div class="grid2">
+    <div class="card"><h3>Stack</h3>
+      <p>Claude Opus 5.5 (Validator, Skeptic, Writer) · Python FastAPI · Next.js · Postgres (Neon) · Vercel · MCP Streamable HTTP server · Gemini / Gemma for cross-checks</p>
+      <p class="muted">Data: openFDA FAERS, Drugs@FDA label PDFs, PubMed E-utilities.</p></div>
+    <div class="card"><h3>Engineering</h3>
+      <p>Run state machine (one step per request) · hash-chained evidence ledger · code rule check on verdicts · grounding checker · 15 unit tests · every run step &lt; 1 min on Vercel</p>
+      <p class="muted">For other agents: MCP tools + A2A agent card, listed on Wellknown.</p></div>
+  </div>
+  <div class="foot"><span>MIT licensed · all code written 11–13 Dec 2026</span><span>8</span></div>
+</section>
+
+<section>
+  <div class="kicker">Business & competition</div>
+  <h2>A mandatory workflow, with a missing layer of proof</h2>
+  <table>
+    <tr><th>Who</th><th>What they do</th><th>What AugurRx adds</th></tr>
+    <tr><td>Oracle Empirica, ArisGlobal, IQVIA</td><td>Statistical screening dashboards</td><td>Agentic validation with cited evidence</td></tr>
+    <tr><td>Veeva Safety AI agents</td><td>Case processing</td><td>Signal validation, not intake</td></tr>
+    <tr><td>Graph AI ($3M seed)</td><td>AI for pharmacovigilance</td><td>Point-in-time backtest of the agent's judgment</td></tr>
+    <tr><td>PHAROS (hackathon), prodrome (open source)</td><td>FAERS signal prototypes / latency of statistics</td><td>Validator + Skeptic + grounding + human sign-off</td></tr>
+  </table>
+  <p style="margin-top:26px">Buyers: drug-safety teams and outsourcing providers. Model: SaaS per product portfolio; backtests as validation evidence for audits.</p>
+  <div class="foot"><span>Competitor info from public sources; no traction claimed</span><span>9</span></div>
+</section>
+
+<section>
+  <div class="kicker">Roadmap & limits</div>
+  <h2>Next: more data, more proof</h2>
+  <div class="grid2">
+    <div><h3 style="font-size:30px">Roadmap</h3><ul>
+      <li>EU data (EudraVigilance) — FAERS misses EU-driven signals</li>
+      <li>Company safety databases (private, on-prem)</li>
+      <li>Larger, prospective validation study</li>
+      <li>MedDRA hierarchy (licensed) for term grouping</li></ul></div>
+    <div><h3 style="font-size:30px">Honest limits</h3><ul>
+      <li>Spontaneous reports can't prove causality</li>
+      <li>US data only; receipt dates in today's database</li>
+      <li>LLM prior knowledge — measured, not eliminated</li>
+      <li>Decision support, not medical advice</li></ul></div>
+  </div>
+  <p style="margin-top:30px; font-size:30px"><strong>AugurRx — drug-safety signals, proven on history.</strong></p>
+  <div class="foot"><span>augurrx.vercel.app · github.com/bano1397/augurrx</span><span>10</span></div>
+</section>
+
+</body>
+</html>
