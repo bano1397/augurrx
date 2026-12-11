@@ -163,7 +163,9 @@ def run_agent(n: int, tag: str = "v1-dev", exclude_tag: str | None = None) -> No
         base = {(r["drug"], r["event"]): r for r in load()["baseline"]["pairs"]}
         pairs = [{**base[k], "pts": meta[k]["pts_narrow"]} for k in keys]
     else:
-        excl = {(c["drug"], c["event"]) for c in load().get("evaluations", {}).get(exclude_tag, {}).get("cases", [])} if exclude_tag else set()
+        evs = load().get("evaluations", {})
+        excl = {(c["drug"], c["event"]) for t in (exclude_tag or "").split(",") if t
+                for c in evs.get(t, {}).get("cases", [])}
         pairs = _select_agent_pairs(n, excl)
     from concurrent.futures import ThreadPoolExecutor
 
@@ -198,6 +200,7 @@ def run_agent(n: int, tag: str = "v1-dev", exclude_tag: str | None = None) -> No
         "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
         "metrics": metrics([(t, bool(p)) for t, p in agent_rows]) | {"undecided": sum(1 for _, p in agent_rows if p is None)},
         "baseline_on_same_pairs": metrics([(c["truth"], c["sdr"]) for c in cases]),
+        "metrics_follow_up": metrics([(c["truth"], c["verdict"] in ("VALIDATED_SIGNAL", "NEEDS_MORE_DATA")) for c in cases]),
         "cases": cases,
     }
     if tag.endswith("-test"):

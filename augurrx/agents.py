@@ -220,6 +220,10 @@ def apply_rubric(cand: dict, v: dict) -> dict:
         elif v.get("case_quality") == "POOR":
             final, reason = "NEEDS_MORE_DATA", "INSUFFICIENT_DATA"
             overrides.append("Case quality rated POOR: cannot validate.")
+    if final == "NOT_A_NEW_SIGNAL" and reason not in FATAL_ALLOWED and labelled != "LABELLED_SAME":
+        overrides.append(f"Reason {reason} cannot refute a signal on its own (declared validation standard): "
+                         "keep it under review instead.")
+        final = "NEEDS_MORE_DATA"
     if final == "VALIDATED_SIGNAL":
         reason = "NONE"
     return {"final_verdict": final, "reason_code": reason, "overrides": overrides}

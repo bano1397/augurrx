@@ -1830,7 +1830,7 @@
    }
   ]
  },
- "generated_at": "2026-12-11T17:03:44+00:00",
+ "generated_at": "2026-12-11T17:16:18+00:00",
  "curated": [
   {
    "id": "naion",
@@ -3215,7 +3215,919 @@
      "run_file": "data/backtest/runs/v1-dev/pazopanib-angioedema.json"
     }
    ],
-   "tag": "v1-dev"
+   "tag": "v1-dev",
+   "metrics_follow_up": {
+    "sensitivity": 0.167,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 2,
+    "fn": 10,
+    "fp": 0,
+    "tn": 12,
+    "undecided": 0
+   }
+  },
+  "v2-dev": {
+   "tag": "v2-dev",
+   "n_pairs": 24,
+   "model": "Claude Opus 5.5",
+   "cost_usd": 3.52,
+   "as_of": "2012-12-31",
+   "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
+   "metrics": {
+    "sensitivity": 0.167,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 2,
+    "fn": 10,
+    "fp": 0,
+    "tn": 12,
+    "undecided": 4
+   },
+   "baseline_on_same_pairs": {
+    "sensitivity": 0.5,
+    "specificity": 0.5,
+    "ppv": 0.5,
+    "tp": 6,
+    "fn": 6,
+    "fp": 6,
+    "tn": 6,
+    "undecided": 0
+   },
+   "cases": [
+    {
+     "drug": "Dalfampridine",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.1394,
+     "run_file": "data/backtest/runs/v2-dev/dalfampridine-anaphylaxis.json"
+    },
+    {
+     "drug": "Lacosamide",
+     "event": "Bradycardia",
+     "truth": 1,
+     "sdr": true,
+     "n": 50,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1585,
+     "run_file": "data/backtest/runs/v2-dev/lacosamide-bradycardia.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Hematopoietic disorders",
+     "truth": 1,
+     "sdr": true,
+     "n": 961,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.2186,
+     "run_file": "data/backtest/runs/v2-dev/pantoprazole-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Taste disorders",
+     "truth": 1,
+     "sdr": false,
+     "n": 302,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.201,
+     "run_file": "data/backtest/runs/v2-dev/pantoprazole-taste-disorders.json"
+    },
+    {
+     "drug": "Atazanavir",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 9,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1373,
+     "run_file": "data/backtest/runs/v2-dev/atazanavir-anaphylaxis.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": true,
+     "n": 52,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1808,
+     "run_file": "data/backtest/runs/v2-dev/mesalamine-anaphylaxis.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 10,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1089,
+     "run_file": "data/backtest/runs/v2-dev/clopidogrel-drug-reaction-with-eosinophilia-and-systemic-sym.json"
+    },
+    {
+     "drug": "Fidaxomicin",
+     "event": "Angioedema",
+     "truth": 1,
+     "sdr": false,
+     "n": 2,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.0846,
+     "run_file": "data/backtest/runs/v2-dev/fidaxomicin-angioedema.json"
+    },
+    {
+     "drug": "Fenofibrate",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 30,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1276,
+     "run_file": "data/backtest/runs/v2-dev/fenofibrate-anaphylaxis.json"
+    },
+    {
+     "drug": "Sunitinib",
+     "event": "Biliary tract disorders",
+     "truth": 1,
+     "sdr": true,
+     "n": 78,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.17,
+     "run_file": "data/backtest/runs/v2-dev/sunitinib-biliary-tract-disorders.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Taste disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 26,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.121,
+     "run_file": "data/backtest/runs/v2-dev/mesalamine-taste-disorders.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Dyspnea",
+     "truth": 0,
+     "sdr": true,
+     "n": 2445,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1568,
+     "run_file": "data/backtest/runs/v2-dev/pantoprazole-dyspnea.json"
+    },
+    {
+     "drug": "Terbinafine",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 4,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.2251,
+     "run_file": "data/backtest/runs/v2-dev/terbinafine-drug-reaction-with-eosinophilia-and-systemic-sym.json"
+    },
+    {
+     "drug": "Nitrofurantoin",
+     "event": "Bradycardia",
+     "truth": 0,
+     "sdr": true,
+     "n": 52,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1473,
+     "run_file": "data/backtest/runs/v2-dev/nitrofurantoin-bradycardia.json"
+    },
+    {
+     "drug": "Pazopanib",
+     "event": "Angioedema",
+     "truth": 0,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.0822,
+     "run_file": "data/backtest/runs/v2-dev/pazopanib-angioedema.json"
+    },
+    {
+     "drug": "Lisinopril",
+     "event": "Hypothyroidism",
+     "truth": 0,
+     "sdr": true,
+     "n": 265,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1282,
+     "run_file": "data/backtest/runs/v2-dev/lisinopril-hypothyroidism.json"
+    },
+    {
+     "drug": "Ketoconazole",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": true,
+     "n": 18,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.2393,
+     "run_file": "data/backtest/runs/v2-dev/ketoconazole-anaphylaxis.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 1,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.0862,
+     "run_file": "data/backtest/runs/v2-dev/mesalamine-drug-reaction-with-eosinophilia-and-systemic-symp.json"
+    },
+    {
+     "drug": "Ketoconazole",
+     "event": "Hematopoietic disorders",
+     "truth": 0,
+     "sdr": true,
+     "n": 48,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1675,
+     "run_file": "data/backtest/runs/v2-dev/ketoconazole-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Hypercalcemia",
+     "truth": 0,
+     "sdr": true,
+     "n": 106,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1264,
+     "run_file": "data/backtest/runs/v2-dev/clopidogrel-hypercalcemia.json"
+    },
+    {
+     "drug": "Olmesartan",
+     "event": "Dysphonia",
+     "truth": 0,
+     "sdr": true,
+     "n": 94,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1616,
+     "run_file": "data/backtest/runs/v2-dev/olmesartan-dysphonia.json"
+    },
+    {
+     "drug": "Levalbuterol",
+     "event": "Hematopoietic disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.0862,
+     "run_file": "data/backtest/runs/v2-dev/levalbuterol-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Solifenacin",
+     "event": "Atrial fibrillation",
+     "truth": 1,
+     "sdr": true,
+     "n": 9,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.1608,
+     "run_file": "data/backtest/runs/v2-dev/solifenacin-atrial-fibrillation.json"
+    },
+    {
+     "drug": "Ursodeoxycholate",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 17,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1036,
+     "run_file": "data/backtest/runs/v2-dev/ursodeoxycholate-anaphylaxis.json"
+    }
+   ],
+   "metrics_follow_up": {
+    "sensitivity": 0.5,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 6,
+    "fn": 6,
+    "fp": 0,
+    "tn": 12,
+    "undecided": 0
+   }
+  },
+  "v2-test": {
+   "tag": "v2-test",
+   "n_pairs": 24,
+   "model": "Claude Opus 5.5",
+   "cost_usd": 3.38,
+   "as_of": "2012-12-31",
+   "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
+   "metrics": {
+    "sensitivity": 0.083,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 1,
+    "fn": 11,
+    "fp": 0,
+    "tn": 12,
+    "undecided": 7
+   },
+   "baseline_on_same_pairs": {
+    "sensitivity": 0.5,
+    "specificity": 0.5,
+    "ppv": 0.5,
+    "tp": 6,
+    "fn": 6,
+    "fp": 6,
+    "tn": 6,
+    "undecided": 0
+   },
+   "cases": [
+    {
+     "drug": "Methylphenidate",
+     "event": "Hypothyroidism",
+     "truth": 0,
+     "sdr": true,
+     "n": 47,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.2683,
+     "run_file": "data/backtest/runs/v2-test/methylphenidate-hypothyroidism.json"
+    },
+    {
+     "drug": "Dextroamphetamine",
+     "event": "Nightmares",
+     "truth": 0,
+     "sdr": true,
+     "n": 11,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.19,
+     "run_file": "data/backtest/runs/v2-test/dextroamphetamine-nightmares.json"
+    },
+    {
+     "drug": "Methylphenidate",
+     "event": "Nightmares",
+     "truth": 0,
+     "sdr": true,
+     "n": 76,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1765,
+     "run_file": "data/backtest/runs/v2-test/methylphenidate-nightmares.json"
+    },
+    {
+     "drug": "Ondansetron",
+     "event": "Nocturnal enuresis",
+     "truth": 0,
+     "sdr": true,
+     "n": 39,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1765,
+     "run_file": "data/backtest/runs/v2-test/ondansetron-nocturnal-enuresis.json"
+    },
+    {
+     "drug": "Oxcarbazepine",
+     "event": "Nocturnal enuresis",
+     "truth": 0,
+     "sdr": true,
+     "n": 42,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1402,
+     "run_file": "data/backtest/runs/v2-test/oxcarbazepine-nocturnal-enuresis.json"
+    },
+    {
+     "drug": "Trimethoprim",
+     "event": "Peripheral vascular disorder",
+     "truth": 0,
+     "sdr": true,
+     "n": 36,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1557,
+     "run_file": "data/backtest/runs/v2-test/trimethoprim-peripheral-vascular-disorder.json"
+    },
+    {
+     "drug": "Niacin",
+     "event": "Coronary Heart Disease",
+     "truth": 1,
+     "sdr": true,
+     "n": 119,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1334,
+     "run_file": "data/backtest/runs/v2-test/niacin-coronary-heart-disease.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Eosinophilic pneumonia",
+     "truth": 1,
+     "sdr": true,
+     "n": 26,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.2632,
+     "run_file": "data/backtest/runs/v2-test/clopidogrel-eosinophilic-pneumonia.json"
+    },
+    {
+     "drug": "Methylphenidate",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": true,
+     "n": 29,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1358,
+     "run_file": "data/backtest/runs/v2-test/methylphenidate-priapism.json"
+    },
+    {
+     "drug": "Levalbuterol",
+     "event": "Gastrooesophageal reflux disease (GERD)",
+     "truth": 1,
+     "sdr": true,
+     "n": 13,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1732,
+     "run_file": "data/backtest/runs/v2-test/levalbuterol-gastrooesophageal-reflux-disease-(gerd).json"
+    },
+    {
+     "drug": "Guanfacine",
+     "event": "Hallucinations",
+     "truth": 1,
+     "sdr": true,
+     "n": 37,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.1799,
+     "run_file": "data/backtest/runs/v2-test/guanfacine-hallucinations.json"
+    },
+    {
+     "drug": "Lacosamide",
+     "event": "Hallucinations",
+     "truth": 1,
+     "sdr": true,
+     "n": 55,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1802,
+     "run_file": "data/backtest/runs/v2-test/lacosamide-hallucinations.json"
+    },
+    {
+     "drug": "Levalbuterol",
+     "event": "Dysphonia",
+     "truth": 1,
+     "sdr": false,
+     "n": 4,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1261,
+     "run_file": "data/backtest/runs/v2-test/levalbuterol-dysphonia.json"
+    },
+    {
+     "drug": "Fidaxomicin",
+     "event": "Dyspnea",
+     "truth": 1,
+     "sdr": false,
+     "n": 1,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.0845,
+     "run_file": "data/backtest/runs/v2-test/fidaxomicin-dyspnea.json"
+    },
+    {
+     "drug": "Amphetamine",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": false,
+     "n": 4,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1284,
+     "run_file": "data/backtest/runs/v2-test/amphetamine-priapism.json"
+    },
+    {
+     "drug": "Dextroamphetamine",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.101,
+     "run_file": "data/backtest/runs/v2-test/dextroamphetamine-priapism.json"
+    },
+    {
+     "drug": "Methamphetamine",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": false,
+     "n": 2,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1082,
+     "run_file": "data/backtest/runs/v2-test/methamphetamine-priapism.json"
+    },
+    {
+     "drug": "Dexmethylphenidate",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": false,
+     "n": 2,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1067,
+     "run_file": "data/backtest/runs/v2-test/dexmethylphenidate-priapism.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Biliary tract disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 119,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.1043,
+     "run_file": "data/backtest/runs/v2-test/clopidogrel-biliary-tract-disorders.json"
+    },
+    {
+     "drug": "Dalfampridine",
+     "event": "Coronary Heart Disease",
+     "truth": 0,
+     "sdr": false,
+     "n": 11,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.1217,
+     "run_file": "data/backtest/runs/v2-test/dalfampridine-coronary-heart-disease.json"
+    },
+    {
+     "drug": "Lisdexamfetamine",
+     "event": "Dysphonia",
+     "truth": 0,
+     "sdr": false,
+     "n": 10,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.094,
+     "run_file": "data/backtest/runs/v2-test/lisdexamfetamine-dysphonia.json"
+    },
+    {
+     "drug": "Levetiracetam",
+     "event": "Dyspnea",
+     "truth": 0,
+     "sdr": false,
+     "n": 333,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.0367,
+     "run_file": "data/backtest/runs/v2-test/levetiracetam-dyspnea.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Priapism",
+     "truth": 0,
+     "sdr": false,
+     "n": 7,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1042,
+     "run_file": "data/backtest/runs/v2-test/clopidogrel-priapism.json"
+    },
+    {
+     "drug": "Sunitinib",
+     "event": "Priapism",
+     "truth": 0,
+     "sdr": false,
+     "n": 5,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.0902,
+     "run_file": "data/backtest/runs/v2-test/sunitinib-priapism.json"
+    }
+   ],
+   "metrics_follow_up": {
+    "sensitivity": 0.583,
+    "specificity": 0.917,
+    "ppv": 0.875,
+    "tp": 7,
+    "fn": 5,
+    "fp": 1,
+    "tn": 11,
+    "undecided": 0
+   }
   }
+ },
+ "agent": {
+  "tag": "v2-test",
+  "n_pairs": 24,
+  "model": "Claude Opus 5.5",
+  "cost_usd": 3.38,
+  "as_of": "2012-12-31",
+  "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
+  "metrics": {
+   "sensitivity": 0.083,
+   "specificity": 1.0,
+   "ppv": 1.0,
+   "tp": 1,
+   "fn": 11,
+   "fp": 0,
+   "tn": 12,
+   "undecided": 7
+  },
+  "baseline_on_same_pairs": {
+   "sensitivity": 0.5,
+   "specificity": 0.5,
+   "ppv": 0.5,
+   "tp": 6,
+   "fn": 6,
+   "fp": 6,
+   "tn": 6,
+   "undecided": 0
+  },
+  "cases": [
+   {
+    "drug": "Methylphenidate",
+    "event": "Hypothyroidism",
+    "truth": 0,
+    "sdr": true,
+    "n": 47,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.2683,
+    "run_file": "data/backtest/runs/v2-test/methylphenidate-hypothyroidism.json"
+   },
+   {
+    "drug": "Dextroamphetamine",
+    "event": "Nightmares",
+    "truth": 0,
+    "sdr": true,
+    "n": 11,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.19,
+    "run_file": "data/backtest/runs/v2-test/dextroamphetamine-nightmares.json"
+   },
+   {
+    "drug": "Methylphenidate",
+    "event": "Nightmares",
+    "truth": 0,
+    "sdr": true,
+    "n": 76,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1765,
+    "run_file": "data/backtest/runs/v2-test/methylphenidate-nightmares.json"
+   },
+   {
+    "drug": "Ondansetron",
+    "event": "Nocturnal enuresis",
+    "truth": 0,
+    "sdr": true,
+    "n": 39,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1765,
+    "run_file": "data/backtest/runs/v2-test/ondansetron-nocturnal-enuresis.json"
+   },
+   {
+    "drug": "Oxcarbazepine",
+    "event": "Nocturnal enuresis",
+    "truth": 0,
+    "sdr": true,
+    "n": 42,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1402,
+    "run_file": "data/backtest/runs/v2-test/oxcarbazepine-nocturnal-enuresis.json"
+   },
+   {
+    "drug": "Trimethoprim",
+    "event": "Peripheral vascular disorder",
+    "truth": 0,
+    "sdr": true,
+    "n": 36,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1557,
+    "run_file": "data/backtest/runs/v2-test/trimethoprim-peripheral-vascular-disorder.json"
+   },
+   {
+    "drug": "Niacin",
+    "event": "Coronary Heart Disease",
+    "truth": 1,
+    "sdr": true,
+    "n": 119,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1334,
+    "run_file": "data/backtest/runs/v2-test/niacin-coronary-heart-disease.json"
+   },
+   {
+    "drug": "Clopidogrel",
+    "event": "Eosinophilic pneumonia",
+    "truth": 1,
+    "sdr": true,
+    "n": 26,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "INSUFFICIENT_DATA",
+    "cost_usd": 0.2632,
+    "run_file": "data/backtest/runs/v2-test/clopidogrel-eosinophilic-pneumonia.json"
+   },
+   {
+    "drug": "Methylphenidate",
+    "event": "Priapism",
+    "truth": 1,
+    "sdr": true,
+    "n": 29,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "LABELLED",
+    "cost_usd": 0.1358,
+    "run_file": "data/backtest/runs/v2-test/methylphenidate-priapism.json"
+   },
+   {
+    "drug": "Levalbuterol",
+    "event": "Gastrooesophageal reflux disease (GERD)",
+    "truth": 1,
+    "sdr": true,
+    "n": 13,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1732,
+    "run_file": "data/backtest/runs/v2-test/levalbuterol-gastrooesophageal-reflux-disease-(gerd).json"
+   },
+   {
+    "drug": "Guanfacine",
+    "event": "Hallucinations",
+    "truth": 1,
+    "sdr": true,
+    "n": 37,
+    "verdict": "VALIDATED_SIGNAL",
+    "reason": "NONE",
+    "cost_usd": 0.1799,
+    "run_file": "data/backtest/runs/v2-test/guanfacine-hallucinations.json"
+   },
+   {
+    "drug": "Lacosamide",
+    "event": "Hallucinations",
+    "truth": 1,
+    "sdr": true,
+    "n": 55,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1802,
+    "run_file": "data/backtest/runs/v2-test/lacosamide-hallucinations.json"
+   },
+   {
+    "drug": "Levalbuterol",
+    "event": "Dysphonia",
+    "truth": 1,
+    "sdr": false,
+    "n": 4,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "INDICATION",
+    "cost_usd": 0.1261,
+    "run_file": "data/backtest/runs/v2-test/levalbuterol-dysphonia.json"
+   },
+   {
+    "drug": "Fidaxomicin",
+    "event": "Dyspnea",
+    "truth": 1,
+    "sdr": false,
+    "n": 1,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "SMALL_N",
+    "cost_usd": 0.0845,
+    "run_file": "data/backtest/runs/v2-test/fidaxomicin-dyspnea.json"
+   },
+   {
+    "drug": "Amphetamine",
+    "event": "Priapism",
+    "truth": 1,
+    "sdr": false,
+    "n": 4,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "SMALL_N",
+    "cost_usd": 0.1284,
+    "run_file": "data/backtest/runs/v2-test/amphetamine-priapism.json"
+   },
+   {
+    "drug": "Dextroamphetamine",
+    "event": "Priapism",
+    "truth": 1,
+    "sdr": false,
+    "n": 3,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "INSUFFICIENT_DATA",
+    "cost_usd": 0.101,
+    "run_file": "data/backtest/runs/v2-test/dextroamphetamine-priapism.json"
+   },
+   {
+    "drug": "Methamphetamine",
+    "event": "Priapism",
+    "truth": 1,
+    "sdr": false,
+    "n": 2,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "SMALL_N",
+    "cost_usd": 0.1082,
+    "run_file": "data/backtest/runs/v2-test/methamphetamine-priapism.json"
+   },
+   {
+    "drug": "Dexmethylphenidate",
+    "event": "Priapism",
+    "truth": 1,
+    "sdr": false,
+    "n": 2,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "SMALL_N",
+    "cost_usd": 0.1067,
+    "run_file": "data/backtest/runs/v2-test/dexmethylphenidate-priapism.json"
+   },
+   {
+    "drug": "Clopidogrel",
+    "event": "Biliary tract disorders",
+    "truth": 0,
+    "sdr": false,
+    "n": 119,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "NONE",
+    "cost_usd": 0.1043,
+    "run_file": "data/backtest/runs/v2-test/clopidogrel-biliary-tract-disorders.json"
+   },
+   {
+    "drug": "Dalfampridine",
+    "event": "Coronary Heart Disease",
+    "truth": 0,
+    "sdr": false,
+    "n": 11,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "NONE",
+    "cost_usd": 0.1217,
+    "run_file": "data/backtest/runs/v2-test/dalfampridine-coronary-heart-disease.json"
+   },
+   {
+    "drug": "Lisdexamfetamine",
+    "event": "Dysphonia",
+    "truth": 0,
+    "sdr": false,
+    "n": 10,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "NONE",
+    "cost_usd": 0.094,
+    "run_file": "data/backtest/runs/v2-test/lisdexamfetamine-dysphonia.json"
+   },
+   {
+    "drug": "Levetiracetam",
+    "event": "Dyspnea",
+    "truth": 0,
+    "sdr": false,
+    "n": 333,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "NONE",
+    "cost_usd": 0.0367,
+    "run_file": "data/backtest/runs/v2-test/levetiracetam-dyspnea.json"
+   },
+   {
+    "drug": "Clopidogrel",
+    "event": "Priapism",
+    "truth": 0,
+    "sdr": false,
+    "n": 7,
+    "verdict": "NOT_A_NEW_SIGNAL",
+    "reason": "CO_SUSPECT",
+    "cost_usd": 0.1042,
+    "run_file": "data/backtest/runs/v2-test/clopidogrel-priapism.json"
+   },
+   {
+    "drug": "Sunitinib",
+    "event": "Priapism",
+    "truth": 0,
+    "sdr": false,
+    "n": 5,
+    "verdict": "NEEDS_MORE_DATA",
+    "reason": "INSUFFICIENT_DATA",
+    "cost_usd": 0.0902,
+    "run_file": "data/backtest/runs/v2-test/sunitinib-priapism.json"
+   }
+  ]
  }
 }
