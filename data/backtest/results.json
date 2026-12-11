@@ -1830,7 +1830,7 @@
    }
   ]
  },
- "generated_at": "2026-12-11T17:16:18+00:00",
+ "generated_at": "2026-12-11T17:21:47+00:00",
  "curated": [
   {
    "id": "naion",
@@ -3834,6 +3834,277 @@
     "tn": 11,
     "undecided": 0
    }
+  },
+  "v3-test": {
+   "tag": "v3-test",
+   "n_pairs": 21,
+   "model": "Claude Opus 5.5",
+   "cost_usd": 2.98,
+   "as_of": "2012-12-31",
+   "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
+   "metrics": {
+    "sensitivity": 0.167,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 2,
+    "fn": 10,
+    "fp": 0,
+    "tn": 9,
+    "undecided": 11
+   },
+   "baseline_on_same_pairs": {
+    "sensitivity": 0.5,
+    "specificity": 0.667,
+    "ppv": 0.667,
+    "tp": 6,
+    "fn": 6,
+    "fp": 3,
+    "tn": 6,
+    "undecided": 0
+   },
+   "metrics_follow_up": {
+    "sensitivity": 0.5,
+    "specificity": 0.222,
+    "ppv": 0.462,
+    "tp": 6,
+    "fn": 6,
+    "fp": 7,
+    "tn": 2,
+    "undecided": 0
+   },
+   "cases": [
+    {
+     "drug": "Rosuvastatin",
+     "event": "Peripheral vascular disorder",
+     "truth": 0,
+     "sdr": true,
+     "n": 116,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1363,
+     "run_file": "data/backtest/runs/v3-test/rosuvastatin-peripheral-vascular-disorder.json"
+    },
+    {
+     "drug": "Ondansetron",
+     "event": "Peripheral vascular disorder",
+     "truth": 0,
+     "sdr": true,
+     "n": 14,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1741,
+     "run_file": "data/backtest/runs/v3-test/ondansetron-peripheral-vascular-disorder.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "QT prolongation",
+     "truth": 0,
+     "sdr": true,
+     "n": 208,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1537,
+     "run_file": "data/backtest/runs/v3-test/pantoprazole-qt-prolongation.json"
+    },
+    {
+     "drug": "Anastrozole",
+     "event": "Hypercalcemia",
+     "truth": 1,
+     "sdr": true,
+     "n": 28,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1349,
+     "run_file": "data/backtest/runs/v3-test/anastrozole-hypercalcemia.json"
+    },
+    {
+     "drug": "Oxcarbazepine",
+     "event": "Hypothyroidism",
+     "truth": 1,
+     "sdr": true,
+     "n": 39,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.1848,
+     "run_file": "data/backtest/runs/v3-test/oxcarbazepine-hypothyroidism.json"
+    },
+    {
+     "drug": "Atazanavir",
+     "event": "Interstitial nephritis",
+     "truth": 1,
+     "sdr": true,
+     "n": 25,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.2161,
+     "run_file": "data/backtest/runs/v3-test/atazanavir-interstitial-nephritis.json"
+    },
+    {
+     "drug": "Ketoconazole",
+     "event": "Liver damage",
+     "truth": 1,
+     "sdr": true,
+     "n": 206,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1777,
+     "run_file": "data/backtest/runs/v3-test/ketoconazole-liver-damage.json"
+    },
+    {
+     "drug": "Ursodeoxycholate",
+     "event": "Liver damage",
+     "truth": 1,
+     "sdr": true,
+     "n": 844,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1971,
+     "run_file": "data/backtest/runs/v3-test/ursodeoxycholate-liver-damage.json"
+    },
+    {
+     "drug": "Levetiracetam",
+     "event": "Movement disorders",
+     "truth": 1,
+     "sdr": true,
+     "n": 346,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1478,
+     "run_file": "data/backtest/runs/v3-test/levetiracetam-movement-disorders.json"
+    },
+    {
+     "drug": "Lisdexamfetamine",
+     "event": "Priapism",
+     "truth": 1,
+     "sdr": false,
+     "n": 4,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1474,
+     "run_file": "data/backtest/runs/v3-test/lisdexamfetamine-priapism.json"
+    },
+    {
+     "drug": "Lisinopril",
+     "event": "Hallucinations",
+     "truth": 1,
+     "sdr": false,
+     "n": 547,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1177,
+     "run_file": "data/backtest/runs/v3-test/lisinopril-hallucinations.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Hemophilia A",
+     "truth": 1,
+     "sdr": false,
+     "n": 1,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1005,
+     "run_file": "data/backtest/runs/v3-test/clopidogrel-hemophilia-a.json"
+    },
+    {
+     "drug": "Levocetirizine",
+     "event": "Movement disorders",
+     "truth": 1,
+     "sdr": false,
+     "n": 25,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1338,
+     "run_file": "data/backtest/runs/v3-test/levocetirizine-movement-disorders.json"
+    },
+    {
+     "drug": "Rilpivirine",
+     "event": "Nephrotic Syndrome",
+     "truth": 1,
+     "sdr": false,
+     "n": 1,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.121,
+     "run_file": "data/backtest/runs/v3-test/rilpivirine-nephrotic-syndrome.json"
+    },
+    {
+     "drug": "Zaleplon",
+     "event": "Nightmares",
+     "truth": 1,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1391,
+     "run_file": "data/backtest/runs/v3-test/zaleplon-nightmares.json"
+    },
+    {
+     "drug": "Lacosamide",
+     "event": "Gastrooesophageal reflux disease (GERD)",
+     "truth": 0,
+     "sdr": false,
+     "n": 7,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.0917,
+     "run_file": "data/backtest/runs/v3-test/lacosamide-gastrooesophageal-reflux-disease-(gerd).json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Hallucinations",
+     "truth": 0,
+     "sdr": false,
+     "n": 21,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1112,
+     "run_file": "data/backtest/runs/v3-test/mesalamine-hallucinations.json"
+    },
+    {
+     "drug": "Niacin",
+     "event": "Hallucinations",
+     "truth": 0,
+     "sdr": false,
+     "n": 29,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.1219,
+     "run_file": "data/backtest/runs/v3-test/niacin-hallucinations.json"
+    },
+    {
+     "drug": "Dalfampridine",
+     "event": "Liver damage",
+     "truth": 0,
+     "sdr": false,
+     "n": 55,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1674,
+     "run_file": "data/backtest/runs/v3-test/dalfampridine-liver-damage.json"
+    },
+    {
+     "drug": "Lisdexamfetamine",
+     "event": "Liver damage",
+     "truth": 0,
+     "sdr": false,
+     "n": 31,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "INSUFFICIENT_DATA",
+     "cost_usd": 0.1701,
+     "run_file": "data/backtest/runs/v3-test/lisdexamfetamine-liver-damage.json"
+    },
+    {
+     "drug": "Rosuvastatin",
+     "event": "Movement disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 258,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "NONE",
+     "cost_usd": 0.0395,
+     "run_file": "data/backtest/runs/v3-test/rosuvastatin-movement-disorders.json"
+    }
+   ]
   }
  },
  "agent": {
@@ -4128,6 +4399,17 @@
     "cost_usd": 0.0902,
     "run_file": "data/backtest/runs/v2-test/sunitinib-priapism.json"
    }
-  ]
- }
+  ],
+  "metrics_follow_up": {
+   "sensitivity": 0.583,
+   "specificity": 0.917,
+   "ppv": 0.875,
+   "tp": 7,
+   "fn": 5,
+   "fp": 1,
+   "tn": 11,
+   "undecided": 0
+  }
+ },
+ "final_version": "v2"
 }

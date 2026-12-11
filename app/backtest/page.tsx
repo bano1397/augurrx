@@ -7,9 +7,17 @@ type Result = {
   generated_at: string;
   reference: string;
   baseline: { rule: string; n_pairs: number; as_of: string; metrics: Metrics; by_rule: Record<string, Metrics> };
-  agent?: { n_pairs: number; model: string; metrics: Metrics; baseline_on_same_pairs: Metrics; cost_usd: number; cases: AgentCase[] };
+  agent?: Evaluation;
+  evaluations?: Record<string, Evaluation>;
   curated?: CuratedCase[];
   blinded?: { n_pairs: number; agreement: number; unblinded: Metrics; blinded: Metrics; probe_accuracy: number | null };
+};
+type Evaluation = { tag: string; n_pairs: number; model: string; metrics: Metrics; metrics_follow_up?: Metrics; baseline_on_same_pairs: Metrics; cost_usd: number; cases: AgentCase[] };
+const EVAL_NOTES: Record<string, string> = {
+  "v1-dev": "First version, development set. Too cautious: co-suspect drugs and small numbers were treated as refuting a signal.",
+  "v2-dev": "Validation standard made explicit (GVP IX): co-suspect / duplicates / small n cannot refute a signal alone. Same development set.",
+  "v2-test": "Same version as v2-dev, on 24 held-out cases never used during development.",
+  "v3-test": "Experiment: a code rule forcing such cases to 'needs more data'. Fresh held-out set. REVERTED — it pushed most negatives into 'needs more data' (follow-up specificity fell to 22%). The shipped agent is v2.",
 };
 type AgentCase = { drug: string; event: string; truth: number; sdr: boolean; verdict: string; reason: string };
 type CuratedCase = { id: string; drug: string; event: string; truth: string; action: string; action_date: string; first_sdr: string | null; lead_months: number | null; note: string };
@@ -32,13 +40,51 @@ export default function Backtest() {
       {err && <p className="rounded-lg bg-signal-soft p-4 text-sm text-signal">{err}</p>}
       {data && (
         <>
-          <section className="grid gap-4 md:grid-cols-2">
+          <section className="grid gap-4 lg:grid-cols-3">
             <ScoreCard title="Statistics only" subtitle={`${data.baseline.rule} · ${data.baseline.n_pairs} pairs · as of ${data.baseline.as_of}`} m={data.baseline.metrics} />
             {data.agent && (
-              <ScoreCard title="AugurRx agent" subtitle={`${data.agent.n_pairs}-pair subset · ${data.agent.model} · $${data.agent.cost_usd.toFixed(2)} total`}
+              <ScoreCard title={`AugurRx — flag for follow-up (${data.agent.tag})`}
+                subtitle={`Validated or "needs more data" · ${data.agent.n_pairs} held-out pairs · ${data.agent.model}`}
+                m={data.agent.metrics_follow_up ?? data.agent.metrics} compare={data.agent.baseline_on_same_pairs} />
+            )}
+            {data.agent && (
+              <ScoreCard title={`AugurRx — validated only (${data.agent.tag})`}
+                subtitle={`Strict: only "validated signal" counts · same ${data.agent.n_pairs} pairs · $${data.agent.cost_usd.toFixed(2)} total`}
                 m={data.agent.metrics} compare={data.agent.baseline_on_same_pairs} />
             )}
           </section>
+          <p className="max-w-3xl text-sm text-muted">
+            Read it like a safety team would: statistics raise alerts; AugurRx clears the false ones (specificity) and keeps real ones
+            under review. &ldquo;Stats&rdquo; under each figure is the statistical rule on the <em>same</em> pairs. The reference set uses
+            2013 FDA label changes; many were upgrades of existing warnings, which AugurRx correctly reports as already labelled.
+          </p>
+
+          {data.evaluations && (
+            <section>
+              <h2 className="mb-3 text-xl font-semibold">Every evaluation we ran (nothing hidden)</h2>
+              <div className="overflow-x-auto rounded-xl border border-line bg-card">
+                <table className="w-full text-sm">
+                  <thead className="text-left text-xs text-muted"><tr className="border-b border-line">
+                    <th className="p-3">Version · set</th><th className="p-3">Pairs</th><th className="p-3">Follow-up sens / spec / PPV</th>
+                    <th className="p-3">Validated-only sens / spec / PPV</th><th className="p-3">Statistics on same pairs</th><th className="p-3">Cost</th><th className="p-3">What changed</th>
+                  </tr></thead>
+                  <tbody>
+                    {Object.values(data.evaluations).map((e) => (
+                      <tr key={e.tag} className="border-b border-line last:border-0 align-top">
+                        <td className="p-3 font-mono">{e.tag}</td>
+                        <td className="num p-3">{e.n_pairs}</td>
+                        <td className="num p-3 font-mono">{tri(e.metrics_follow_up)}</td>
+                        <td className="num p-3 font-mono">{tri(e.metrics)}</td>
+                        <td className="num p-3 font-mono">{tri(e.baseline_on_same_pairs)}</td>
+                        <td className="num p-3 font-mono">${e.cost_usd.toFixed(2)}</td>
+                        <td className="p-3 text-muted">{EVAL_NOTES[e.tag] ?? ""}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
           <p className="text-xs text-muted">Reference: {data.reference}. Generated {data.generated_at}.</p>
 
           {data.curated && (
@@ -80,7 +126,7 @@ export default function Backtest() {
 
           {data.agent && (
             <section>
-              <h2 className="mb-3 text-xl font-semibold">Agent cases</h2>
+              <h2 className="mb-3 text-xl font-semibold">Held-out cases ({data.agent.tag})</h2>
               <div className="overflow-x-auto rounded-xl border border-line bg-card">
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs text-muted"><tr className="border-b border-line"><th className="p-3">Drug</th><th className="p-3">Event</th><th className="p-3">Truth</th><th className="p-3">Statistics</th><th className="p-3">Agent</th></tr></thead>
@@ -102,6 +148,10 @@ export default function Backtest() {
       )}
     </div>
   );
+}
+
+function tri(m?: Metrics) {
+  return m ? `${pct(m.sensitivity)} / ${pct(m.specificity)} / ${pct(m.ppv)}` : "—";
 }
 
 function pct(x: number | null | undefined) {
