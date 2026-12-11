@@ -72,7 +72,9 @@ TOOL_DEFS = {
 
 
 def tool_list(names: list[str]) -> list[dict]:
-    return [{"name": n, "strict": True, **TOOL_DEFS[n]} for n in names]
+    # Not "strict": the combined grammar with our output schema is too large for the API.
+    # run_tool() validates and clamps every argument itself.
+    return [{"name": n, **TOOL_DEFS[n]} for n in names]
 
 
 def run_tool(ctx: RunContext, name: str, args: dict) -> str:

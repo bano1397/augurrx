@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Callable
@@ -125,7 +126,8 @@ def run_agent(
                 try:
                     out = tool_handler(tu.name, tu.input)
                     results.append({"type": "tool_result", "tool_use_id": tu.id, "content": out})
-                    ev_id = json.loads(out).get("evidence_id") if out.startswith("{") else None
+                    m = re.match(r'\{"evidence_id": "(E\d+)"', out)
+                    ev_id = m.group(1) if m else None
                     calls.append({"tool": tu.name, "args": tu.input, "evidence_id": ev_id})
                     emit({"type": "tool_result", "agent": name, "tool": tu.name, "evidence_id": ev_id})
                 except Exception as e:  # tool failure is reported to the model, never hidden
