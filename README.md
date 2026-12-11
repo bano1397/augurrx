@@ -154,6 +154,18 @@ Reproduce the backtest: `uv run python scripts/backtest.py --baseline --curated`
 `reporting_trend`, `label_as_of`, `literature_as_of` (free data tools), and `start_assessment` / `advance_assessment`
 (full agent run; limited per day on the public deployment).
 
+## Discoverable by other agents (Wellknown)
+
+AugurRx is listed and **ownership-verified** on the Wellknown agent index: https://wellknown.network/agents/augurrx
+(A2A card + `/.well-known/wellknown-verify.txt` proof). [`scripts/wellknown_discovery_demo.py`](scripts/wellknown_discovery_demo.py)
+shows the full loop with the Claude API MCP connector:
+
+1. A Claude agent connected **only** to Wellknown's MCP server is asked for a point-in-time FAERS statistics tool. It
+   calls `resolve_agent` and `search_agents`, and AugurRx is the top result → it returns `https://augurrx.vercel.app/api/mcp`.
+2. That discovered endpoint (not hard-coded) is attached as a new MCP server, limited to the free data tools. Claude
+   calls `disproportionality` and `label_as_of` and answers: 32 reports vs ~4.9 expected, ROR 6.55 (95% CI 4.62–9.28),
+   not in any of the three US labels in force on 2024-09-30. Cost ≈ $0.08.
+
 ## Limitations
 
 - Spontaneous reports suffer from under-reporting, stimulated reporting and duplicates; disproportionality cannot establish causality.
