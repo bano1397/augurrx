@@ -59,6 +59,8 @@ export default function Methods() {
           <li>Counts include reports where the drug is only concomitant, which can dilute or inflate a signal; the case sample shows how often that happens.</li>
           <li>&ldquo;Point-in-time&rdquo; uses FDA receipt dates in today&rsquo;s database; a report received before the as-of date but published later is still counted.</li>
           <li>MedDRA hierarchies are licensed, so we work at preferred-term level; synonym grouping is approximate.</li>
+          <li>The rule &ldquo;already labelled &rArr; not a new signal&rdquo; can miss new aspects of a known risk (greater severity, a new tumour type), which GVP Module IX still treats as signals. In the thyroid example the US C-cell tumour warning does not cover papillary cancer, so AugurRx reaches EMA&rsquo;s conclusion for a different reason.</li>
+          <li>Brand names shown for label applications come from today&rsquo;s Drugs@FDA product list; the label text itself is the version in force on the as-of date.</li>
           <li>Large language models may know later outcomes from training. We measure this with a blinded mode and report it on the Backtest page.</li>
         </ul>
       </section>

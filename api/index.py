@@ -271,8 +271,10 @@ async def a2a(request: Request):
         return _a2a_error(req_id, -32601, "Method not found (supported: message/send)")
     parts = ((body.get("params") or {}).get("message") or {}).get("parts") or []
     call = next((p.get("data") for p in parts if isinstance(p, dict) and p.get("kind") == "data"), None)
-    if not isinstance(call, dict) or call.get("tool") not in A2A_TOOLS:
+    if not isinstance(call, dict):
         return _a2a_reply(req_id, [{"kind": "text", "text": A2A_HELP}])
+    if call.get("tool") not in A2A_TOOLS:
+        return _a2a_error(req_id, -32602, f"Unknown or unsupported tool. {A2A_HELP}")
     args = call.get("arguments") or {}
     if not isinstance(args, dict):
         return _a2a_error(req_id, -32602, "arguments must be an object")
@@ -282,6 +284,8 @@ async def a2a(request: Request):
         return _a2a_error(req_id, -32602, str(e))
     except TypeError:
         return _a2a_error(req_id, -32602, f"Invalid arguments for {call['tool']}. {A2A_HELP}")
+    except Exception:  # upstream outage (openFDA/PubMed) etc.: never a bare 500
+        return _a2a_error(req_id, -32603, "Upstream data source unavailable; try again shortly.")
     return _a2a_reply(req_id, [{"kind": "data", "data": result}])
 
 

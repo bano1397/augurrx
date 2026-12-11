@@ -294,7 +294,7 @@ function BlindedConclusion({ b }: { b: NonNullable<Result["blinded"]> }) {
   return (
     <p className="mt-4 max-w-3xl text-sm">
       <strong>What we conclude:</strong> too few cases to tell whether memory drives detection: real signals{" "}
-      {sameSens ? <>{pos(b.unblinded)} in both modes</> : <>{pos(b.unblinded)} with names and {pos(b.blinded)} blinded</>}, but blinding{" "}
+      {sameSens ? <>{pos(b.unblinded)} in both modes (not necessarily the same cases)</> : <>{pos(b.unblinded)} with names and {pos(b.blinded)} blinded</>}, but blinding{" "}
       {verb} false-alarm clearance {verb === "left" ? <>at {neg(b.blinded)}</> : <>from {neg(b.unblinded)} to {neg(b.blinded)}</>} and the model recognises{" "}
       {pct(b.probe_yes_rate_pos)} of positives, so some memory effect is plausible. This is why every number in AugurRx comes from
       point-in-time tools, and why we publish this test.

@@ -69,8 +69,8 @@ export default function Home() {
             to its source. Then a human decides.
           </p>
           <p className="mt-4 max-w-xl border-l-2 border-signal pl-3 text-sm font-medium">
-            Validated the Ozempic vision-loss signal with data frozen at 30 Sep 2024 — 8 months before Europe&rsquo;s regulator
-            concluded it is a real side effect · cleared 4–6 of 6 statistical false alarms in two backtest runs.{" "}
+            Validated the Ozempic vision-loss signal with data frozen at 30 Sep 2024, after it was published and 8 months before
+            Europe&rsquo;s regulator concluded it is a real side effect · cleared 4–6 of 6 statistical false alarms in two backtest runs.{" "}
             <Link href="/backtest" className="whitespace-nowrap font-normal text-accent underline underline-offset-2">See the backtest</Link>
           </p>
         </div>

@@ -54,7 +54,7 @@ AugurRx does that work transparently, shows its sources, and leaves the decision
 | Case (data frozen at) | Statistics alone | AugurRx verdict | What regulators later did |
 |---|---|---|---|
 | Semaglutide + NAION / sudden vision loss (2024-09-30) | signal (first in the quarter ending 2024-09-30) | **Validated for formal assessment** — not in the 3 US labels in force, all 20 sampled cases serious, published cohort study; comparators dulaglutide (ROR 0.20) and tirzepatide (0.47) show no signal; the Skeptic shows reports rose from under 1 to 24 per quarter after the July 2024 study (stimulated reporting) | EMA PRAC concluded it is a very rare side effect, 2025-06-06 (**8 months later**) |
-| Semaglutide + thyroid cancer (2023-09-30) | signal | **Not a new signal** — thyroid C-cell tumour boxed warning on all three US labels; other GLP-1 drugs show the same pattern | EMA PRAC assessed the signal: no causal link, 26 Oct 2023 |
+| Semaglutide + thyroid cancer (2023-09-30) | signal | **Not a new signal** — thyroid C-cell tumour boxed warning on all three US labels; other GLP-1 drugs show the same pattern | EMA PRAC assessed the signal: no causal link, 26 Oct 2023 — the same conclusion for a different reason (PRAC reviewed the evidence; the US C-cell warning does not cover papillary cancer) |
 | Semaglutide + suicidality (2023-06-30) | no signal | **Not a new signal** — reported less often than expected; depression/suicidality already in the Wegovy label | EMA PRAC assessed the signal: no causal link, 2024-04-12 |
 
 **What "8 months" means.** The NAION signal was not early detection: the statistics first crossed the threshold in the
@@ -87,12 +87,12 @@ statistical signals AugurRx (v2.1) kept 2 of 6 true and cleared 4 of 6 false; mo
 more data" on low-count cases (four of them stimulant–priapism pairs from one FDA class action). With 12 cases per arm,
 none of these differences is statistically significant.
 
-**Every evaluation we ran:** v1-dev (too cautious) → v2-dev (validation standard made explicit) → v2-test (held out) →
-v3-test (a code rule, fresh held-out set, *reverted* because follow-up specificity fell to 22%) → v2.1-test (final code
+**Every evaluation we ran:** v1-dev (too cautious) → v2-dev (validation standard made explicit) → v2-test (test set) →
+v3-test (a code rule, fresh test set, *reverted* because follow-up specificity fell to 22%) → v2.1-test (final code
 after a six-tester audit, same pairs as v2-test). Total backtest spend ≈ $19 (including the blinded test).
 
-**Does the AI just remember history?** 12 held-out cases re-run with drug, brand and event names hidden: real signals
-flagged 2/6 in both modes; false alarms cleared 6/6 → 4/6 when blinded. A no-data probe says "recognised today" for 83%
+**Does the AI just remember history?** 12 of the test cases re-run with drug, brand and event names hidden: real signals
+flagged 2/6 in both modes (but not the same two); false alarms cleared 6/6 → 4/6 when blinded. A no-data probe says "recognised today" for 83%
 of the real signals and 33% of negatives. **Too few cases to tell whether memory drives the verdicts; some memory effect
 is plausible**, which is why every number comes from point-in-time tools and the probe is published.
 
@@ -188,7 +188,7 @@ connector:
    is verified, then returns `https://augurrx.vercel.app/api/mcp`.
 2. That discovered endpoint (not hard-coded) is attached as a new MCP server, limited to the free data tools. Claude
    calls `disproportionality` and `label_as_of` and answers: 32 reports vs ~4.9 expected, ROR 6.55 (95% CI 4.62–9.28),
-   not in any of the three US labels in force on 2024-09-30. Cost ≈ $0.08.
+   not in any of the three US labels in force on 2024-09-30. Cost ≈ $0.12 ([saved output](docs/wellknown_demo_output.txt)).
 
 ## Limitations
 
