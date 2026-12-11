@@ -1830,7 +1830,7 @@
    }
   ]
  },
- "generated_at": "2026-12-11T16:30:02+00:00",
+ "generated_at": "2026-12-11T17:03:44+00:00",
  "curated": [
   {
    "id": "naion",
@@ -2921,5 +2921,301 @@
    ],
    "note": "No statistical signal."
   }
- ]
+ ],
+ "evaluations": {
+  "v1-dev": {
+   "n_pairs": 24,
+   "model": "Claude Opus 5.5",
+   "cost_usd": 3.19,
+   "as_of": "2012-12-31",
+   "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
+   "metrics": {
+    "sensitivity": 0.083,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "tp": 1,
+    "fn": 11,
+    "fp": 0,
+    "tn": 12,
+    "undecided": 1
+   },
+   "baseline_on_same_pairs": {
+    "sensitivity": 0.5,
+    "specificity": 0.5,
+    "ppv": 0.5,
+    "tp": 6,
+    "fn": 6,
+    "fp": 6,
+    "tn": 6,
+    "undecided": 0
+   },
+   "cases": [
+    {
+     "drug": "Ketoconazole",
+     "event": "Hematopoietic disorders",
+     "truth": 0,
+     "sdr": true,
+     "n": 48,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.189,
+     "run_file": "data/backtest/runs/v1-dev/ketoconazole-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Nitrofurantoin",
+     "event": "Bradycardia",
+     "truth": 0,
+     "sdr": true,
+     "n": 52,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1381,
+     "run_file": "data/backtest/runs/v1-dev/nitrofurantoin-bradycardia.json"
+    },
+    {
+     "drug": "Olmesartan",
+     "event": "Dysphonia",
+     "truth": 0,
+     "sdr": true,
+     "n": 94,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.136,
+     "run_file": "data/backtest/runs/v1-dev/olmesartan-dysphonia.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Dyspnea",
+     "truth": 0,
+     "sdr": true,
+     "n": 2445,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1508,
+     "run_file": "data/backtest/runs/v1-dev/pantoprazole-dyspnea.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Hypercalcemia",
+     "truth": 0,
+     "sdr": true,
+     "n": 106,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1237,
+     "run_file": "data/backtest/runs/v1-dev/clopidogrel-hypercalcemia.json"
+    },
+    {
+     "drug": "Lisinopril",
+     "event": "Hypothyroidism",
+     "truth": 0,
+     "sdr": true,
+     "n": 265,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "INDICATION",
+     "cost_usd": 0.1178,
+     "run_file": "data/backtest/runs/v1-dev/lisinopril-hypothyroidism.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Hematopoietic disorders",
+     "truth": 1,
+     "sdr": true,
+     "n": 961,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1644,
+     "run_file": "data/backtest/runs/v1-dev/pantoprazole-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": true,
+     "n": 52,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1589,
+     "run_file": "data/backtest/runs/v1-dev/mesalamine-anaphylaxis.json"
+    },
+    {
+     "drug": "Ketoconazole",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": true,
+     "n": 18,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1773,
+     "run_file": "data/backtest/runs/v1-dev/ketoconazole-anaphylaxis.json"
+    },
+    {
+     "drug": "Solifenacin",
+     "event": "Atrial fibrillation",
+     "truth": 1,
+     "sdr": true,
+     "n": 9,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "DUPLICATES",
+     "cost_usd": 0.1466,
+     "run_file": "data/backtest/runs/v1-dev/solifenacin-atrial-fibrillation.json"
+    },
+    {
+     "drug": "Lacosamide",
+     "event": "Bradycardia",
+     "truth": 1,
+     "sdr": true,
+     "n": 50,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1148,
+     "run_file": "data/backtest/runs/v1-dev/lacosamide-bradycardia.json"
+    },
+    {
+     "drug": "Sunitinib",
+     "event": "Biliary tract disorders",
+     "truth": 1,
+     "sdr": true,
+     "n": 78,
+     "verdict": "VALIDATED_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.1863,
+     "run_file": "data/backtest/runs/v1-dev/sunitinib-biliary-tract-disorders.json"
+    },
+    {
+     "drug": "Pantoprazole",
+     "event": "Taste disorders",
+     "truth": 1,
+     "sdr": false,
+     "n": 302,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1587,
+     "run_file": "data/backtest/runs/v1-dev/pantoprazole-taste-disorders.json"
+    },
+    {
+     "drug": "Dalfampridine",
+     "event": "Anaphylaxis",
+     "truth": 1,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "SMALL_N",
+     "cost_usd": 0.1116,
+     "run_file": "data/backtest/runs/v1-dev/dalfampridine-anaphylaxis.json"
+    },
+    {
+     "drug": "Fidaxomicin",
+     "event": "Angioedema",
+     "truth": 1,
+     "sdr": false,
+     "n": 2,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "SMALL_N",
+     "cost_usd": 0.0835,
+     "run_file": "data/backtest/runs/v1-dev/fidaxomicin-angioedema.json"
+    },
+    {
+     "drug": "Terbinafine",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 4,
+     "verdict": "NEEDS_MORE_DATA",
+     "reason": "SMALL_N",
+     "cost_usd": 0.251,
+     "run_file": "data/backtest/runs/v1-dev/terbinafine-drug-reaction-with-eosinophilia-and-systemic-sym.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 1,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "SMALL_N",
+     "cost_usd": 0.0879,
+     "run_file": "data/backtest/runs/v1-dev/mesalamine-drug-reaction-with-eosinophilia-and-systemic-symp.json"
+    },
+    {
+     "drug": "Clopidogrel",
+     "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+     "truth": 1,
+     "sdr": false,
+     "n": 10,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.106,
+     "run_file": "data/backtest/runs/v1-dev/clopidogrel-drug-reaction-with-eosinophilia-and-systemic-sym.json"
+    },
+    {
+     "drug": "Mesalamine",
+     "event": "Taste disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 26,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "NONE",
+     "cost_usd": 0.0557,
+     "run_file": "data/backtest/runs/v1-dev/mesalamine-taste-disorders.json"
+    },
+    {
+     "drug": "Levalbuterol",
+     "event": "Hematopoietic disorders",
+     "truth": 0,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.0999,
+     "run_file": "data/backtest/runs/v1-dev/levalbuterol-hematopoietic-disorders.json"
+    },
+    {
+     "drug": "Fenofibrate",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 30,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.127,
+     "run_file": "data/backtest/runs/v1-dev/fenofibrate-anaphylaxis.json"
+    },
+    {
+     "drug": "Atazanavir",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 9,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "LABELLED",
+     "cost_usd": 0.1143,
+     "run_file": "data/backtest/runs/v1-dev/atazanavir-anaphylaxis.json"
+    },
+    {
+     "drug": "Ursodeoxycholate",
+     "event": "Anaphylaxis",
+     "truth": 0,
+     "sdr": false,
+     "n": 17,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "CO_SUSPECT",
+     "cost_usd": 0.1075,
+     "run_file": "data/backtest/runs/v1-dev/ursodeoxycholate-anaphylaxis.json"
+    },
+    {
+     "drug": "Pazopanib",
+     "event": "Angioedema",
+     "truth": 0,
+     "sdr": false,
+     "n": 3,
+     "verdict": "NOT_A_NEW_SIGNAL",
+     "reason": "SMALL_N",
+     "cost_usd": 0.0869,
+     "run_file": "data/backtest/runs/v1-dev/pazopanib-angioedema.json"
+    }
+   ],
+   "tag": "v1-dev"
+  }
+ }
 }

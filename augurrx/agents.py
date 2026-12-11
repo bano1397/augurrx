@@ -12,6 +12,8 @@ VERDICTS = ["VALIDATED_SIGNAL", "NOT_A_NEW_SIGNAL", "NEEDS_MORE_DATA"]
 REASONS = ["NONE", "LABELLED", "NOTORIETY", "INDICATION", "CO_SUSPECT", "DUPLICATES", "SMALL_N", "PROTOPATHIC",
            "SCREENING", "INSUFFICIENT_DATA"]
 OBJECTIONS = ["NOTORIETY", "INDICATION", "LABELLED", "CO_SUSPECT", "DUPLICATES", "SMALL_N", "PROTOPATHIC", "SCREENING"]
+# Only these objection types can be "fatal" (fully explain a signal); see GVP Module IX validation.
+FATAL_ALLOWED = {"LABELLED", "NOTORIETY", "INDICATION", "SCREENING", "PROTOPATHIC"}
 CHECK_ITEMS = ["labelled", "strength", "seriousness", "case_quality", "confounders", "literature", "plausibility"]
 
 
@@ -85,8 +87,17 @@ answer. Mark an item 'unavailable' rather than guessing.
 6. literature: what had been published by the as-of date?
 7. plausibility: only if a cited source supports a mechanism.
 
-Verdicts: VALIDATED_SIGNAL (worth formal assessment), NOT_A_NEW_SIGNAL (already labelled or explained by bias or
-confounding), NEEDS_MORE_DATA. A statistical SDR alone is NOT enough to validate. When the Skeptic has raised
+Validation is NOT causality assessment. GVP signal validation asks whether there is enough evidence to justify a
+formal assessment. Choose:
+- VALIDATED_SIGNAL: a statistical signal (or a serious rare event) that is not already in the label in force on the
+  as-of date and is not fully explained by a bias or confounder. Supportive case features (serious cases, HCP
+  reporters, dechallenge, literature) raise confidence but are not all required.
+- NOT_A_NEW_SIGNAL: the event (or a clear synonym) is already labelled, OR a specific bias or confounder fully explains
+  the disproportionality (e.g. reporting spike after publicity with no independent support, or comparator drugs for
+  the same disease show the same disproportionality).
+- NEEDS_MORE_DATA: evidence is too thin to decide either way.
+Co-suspect drugs, duplicates and small numbers are common in spontaneous data: they lower confidence but on their own
+do not make something "not a new signal". When the Skeptic has raised
 objections, answer each one with evidence or concede it. Be concise and factual. {time_rule}"""
 
 SKEPTIC_SYSTEM = """You are an adversarial drug-safety reviewer. Your job is to find reasons a statistical signal is NOT a
@@ -98,7 +109,7 @@ the cases), DUPLICATES, SMALL_N, PROTOPATHIC (the event preceded or prompted tre
 surveillance bias).
 Every objection MUST cite evidence ids from tool results; objections without evidence are discarded automatically.
 Prefer one or two strong objections over many weak ones. Rate severity honestly: 'fatal' only when the objection
-alone would explain the signal. {time_rule}"""
+alone would fully explain the signal (co-suspect drugs, duplicates and small numbers are never fatal on their own). {time_rule}"""
 
 WRITER_SYSTEM = """You write a concise signal assessment report that a drug-safety reviewer can sign.
 Rules: every factual sentence must be supported by the evidence ids you list for its paragraph; copy numbers exactly
@@ -151,7 +162,11 @@ def challenge(ctx: RunContext, cand: dict, validator_out: dict,
     kept, dropped = [], []
     for o in res.output.get("objections", []):
         ids = [i for i in o.get("evidence_ids", []) if i in known]
-        (kept if ids else dropped).append({**o, "evidence_ids": ids})
+        o = {**o, "evidence_ids": ids}
+        if o.get("severity") == "fatal" and o.get("code") not in FATAL_ALLOWED:
+            o["severity"] = "major"  # these objection types cannot refute a signal on their own
+            o["severity_capped"] = True
+        (kept if ids else dropped).append(o)
     res.output["objections"] = kept
     res.output["dropped_without_evidence"] = dropped
     return res

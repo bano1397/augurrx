@@ -133,11 +133,13 @@ def run_curated() -> None:
     save(d)
 
 
-def _select_agent_pairs(n: int) -> list[dict]:
+def _select_agent_pairs(n: int, exclude: set | None = None) -> list[dict]:
     base = load().get("baseline", {}).get("pairs")
     if not base:
         raise SystemExit("run --baseline first")
     meta = {(p["drug"], p["event"]): p for p in harpaz()}
+    exclude = exclude or set()
+    base = [r for r in base if (r["drug"], r["event"]) not in exclude]
     fps = [r for r in base if r["truth"] == 0 and r["sdr5"]]
     tps = [r for r in base if r["truth"] == 1 and r["sdr5"]]
     low_pos = [r for r in base if r["truth"] == 1 and not r["sdr5"] and r["n"] >= 1]
@@ -147,16 +149,27 @@ def _select_agent_pairs(n: int) -> list[dict]:
     return [{**r, "pts": meta[(r["drug"], r["event"])]["pts_narrow"]} for r in chosen][:n]
 
 
-def run_agent(n: int) -> None:
+def run_agent(n: int, tag: str = "v1-dev", exclude_tag: str | None = None) -> None:
+    """tag: name of this evaluation (prompt version + split). exclude_tag: pairs used by that evaluation are excluded,
+    so a held-out test set never overlaps the development set."""
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY is not set")
-    RUNS_DIR.mkdir(parents=True, exist_ok=True)
-    pairs = _select_agent_pairs(n)
+    runs_dir = RUNS_DIR / tag
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    if tag == "v2-dev":  # same pairs as the v1 development run
+        prev = load()["evaluations"]["v1-dev"]["cases"]
+        keys = {(c["drug"], c["event"]) for c in prev}
+        meta = {(p["drug"], p["event"]): p for p in harpaz()}
+        base = {(r["drug"], r["event"]): r for r in load()["baseline"]["pairs"]}
+        pairs = [{**base[k], "pts": meta[k]["pts_narrow"]} for k in keys]
+    else:
+        excl = {(c["drug"], c["event"]) for c in load().get("evaluations", {}).get(exclude_tag, {}).get("cases", [])} if exclude_tag else set()
+        pairs = _select_agent_pairs(n, excl)
     from concurrent.futures import ThreadPoolExecutor
 
     def one(p: dict) -> dict:
         slug = f'{p["drug"]}-{p["event"]}'.lower().replace(" ", "-").replace("/", "-")[:60]
-        path = RUNS_DIR / f"{slug}.json"
+        path = runs_dir / f"{slug}.json"
         if path.exists():
             run = json.loads(path.read_text())
         else:
@@ -172,7 +185,7 @@ def run_agent(n: int) -> None:
         print(f'{p["truth"]} {p["drug"]:15} {p["event"][:30]:30} sdr={p["sdr5"]} -> {verdict}  ${run["usage"]["cost_usd"]:.2f}', flush=True)
         return {"drug": p["drug"], "event": p["event"], "truth": p["truth"], "sdr": p["sdr5"], "n": p["n"],
                 "verdict": verdict, "reason": c.get("verdict", {}).get("reason_code", run.get("error") or ""),
-                "cost_usd": run["usage"]["cost_usd"], "run_file": f"data/backtest/runs/{slug}.json"}
+                "cost_usd": run["usage"]["cost_usd"], "run_file": f"data/backtest/runs/{tag}/{slug}.json"}
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         cases = list(pool.map(one, pairs))
@@ -180,15 +193,18 @@ def run_agent(n: int) -> None:
     pred = lambda v: True if v == "VALIDATED_SIGNAL" else (None if v in ("NEEDS_MORE_DATA", "FAILED") else False)  # noqa: E731
     agent_rows = [(c["truth"], pred(c["verdict"])) for c in cases]
     d = load()
-    d["agent"] = {
-        "n_pairs": len(cases), "model": "Claude Opus 5.5", "cost_usd": round(cost, 2), "as_of": HARPAZ_ASOF.isoformat(),
+    d.setdefault("evaluations", {})[tag] = {
+        "tag": tag, "n_pairs": len(cases), "model": "Claude Opus 5.5", "cost_usd": round(cost, 2), "as_of": HARPAZ_ASOF.isoformat(),
         "scoring": "VALIDATED_SIGNAL = positive; NOT_A_NEW_SIGNAL = negative; NEEDS_MORE_DATA counted as not flagged",
         "metrics": metrics([(t, bool(p)) for t, p in agent_rows]) | {"undecided": sum(1 for _, p in agent_rows if p is None)},
         "baseline_on_same_pairs": metrics([(c["truth"], c["sdr"]) for c in cases]),
         "cases": cases,
     }
+    if tag.endswith("-test"):
+        d["agent"] = d["evaluations"][tag]  # headline = held-out test set
     save(d)
-    print(json.dumps(d["agent"]["metrics"]), json.dumps(d["agent"]["baseline_on_same_pairs"]))
+    e = d["evaluations"][tag]
+    print(tag, json.dumps(e["metrics"]), "stats:", json.dumps(e["baseline_on_same_pairs"]))
 
 
 if __name__ == "__main__":
@@ -196,10 +212,12 @@ if __name__ == "__main__":
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--curated", action="store_true")
     ap.add_argument("--agent", type=int, default=0)
+    ap.add_argument("--tag", default="v1-dev")
+    ap.add_argument("--exclude", default=None)
     a = ap.parse_args()
     if a.baseline:
         run_baseline()
     if a.curated:
         run_curated()
     if a.agent:
-        run_agent(a.agent)
+        run_agent(a.agent, a.tag, a.exclude)
