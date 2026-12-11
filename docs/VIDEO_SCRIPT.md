@@ -168,9 +168,7 @@ verdict, **"Not a new signal"**, then at the label evidence.
 - [ ] No API key, `.env` file, dashboard or private tab is visible in any frame.
 - [ ] The audio is clear throughout: listen to the first and last scenes with headphones.
 - [ ] Export at 1080p: **QuickTime → File → Export As → 1080p**. The file must be under 300 MB.
-- [ ] Upload to YouTube with visibility **Unlisted** or **Public**, so judges can open it without signing in.
-  - **Title:** "AugurRx: Drug-Safety Signals, Proven on History (Agent Stack 48)"
-  - **Description:** the short description from `spec/submission-draft.md`, plus the live URL and the GitHub URL.
+- [ ] Upload the MP4 file **directly in the LabLab submission form** (the rules ask for an MP4/MOV upload, not a YouTube link).
 
 ## D. If something goes wrong while recording
 
