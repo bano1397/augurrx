@@ -1,6 +1,6 @@
 # AugurRx: demo video script
 
-**Length:** about 4:30 (the hard limit is 5:00). **Speaker:** Shehar Bano. **Pace:** calm, about 140 words a minute.
+**Length:** about 4:30 (the hard limit is 5:00). **Speaker:** Shehar Bano. **Pace:** calm and slow. The lines are short and simple on purpose.
 
 Every number spoken below is real and visible in the app, the deck, or `data/backtest/results.json`. Don't add numbers
 that aren't in this script.
@@ -52,17 +52,14 @@ start recording, and stop one second after the last word.
 **SHOW:** `docs/video/01-hook.png`, full screen.
 **DO:** Nothing. Let it sit.
 **SAY:**
-> "In June 2025, Europe's regulator concluded that Ozempic can, very rarely, cause sudden vision loss.
-> Could a safety team have checked the early warning quickly — and proven it?"
+> "In 2025, Europe's drug regulator said Ozempic can, very rarely, cause sudden vision loss. Could we have checked the early warning, and proven it?"
 
 ### Scene 2: The problem and the product (0:12–0:37)
 **SHOW:** the Home tab, starting at the top.
 **DO:** Pause on the headline "Real drug-safety signal, or false alarm?", then scroll slowly down to the five steps
 (Detect → Validate → Challenge → Prove → Decide).
 **SAY:**
-> "Drug makers must watch patient reports for early warnings, called signals. Simple statistics raise false alarms
-> and miss real risks, and checking each alert is slow expert work.
-> AugurRx is an AI agent that does that checking, cites every source, and leaves the final decision to a human."
+> "Drug makers must watch patient reports for early warnings. Simple statistics give many false alarms, and checking each one is slow work. AugurRx is an AI agent that does this checking. A human makes the final decision."
 
 ### Scene 3: Open the real case and freeze time (0:37–0:55)
 **SHOW:** the Home tab, on the "Try a real case" cards.
@@ -70,8 +67,7 @@ start recording, and stop one second after the last word.
 1. On **"Semaglutide & sudden vision loss (NAION)"**, click **"Open the real investigation (instant)"**.
 2. On the run page, move the mouse over the badge **"Knowledge frozen at 30 Sep 2024"**.
 **SAY:**
-> "This is a real investigation on real FDA data, frozen at the 30th of September 2024. The agent's tools can only
-> see data up to that date, so every number comes from the data, not the model's memory."
+> "This is real FDA data, frozen on 30 September 2024. The agent can only see data up to that date."
 
 ### Scene 4: Statistics and evidence (0:55–1:25)
 **SHOW:** the run page.
@@ -81,25 +77,20 @@ start recording, and stop one second after the last word.
 3. Click one **E** chip, for example **E2** under "Labelled" (the label), so the evidence drawer opens. Hold it for 2 seconds, then
    close it.
 **SAY:**
-> "32 reports where about five were expected. Then Claude Opus 5.5, as the Validator, works through the European
-> validation checklist. On the label in force that day? No — none of the three US labels. Serious cases? Yes.
-> Similar drugs? No signal. Every answer cites evidence, and each opens the exact FDA record behind it."
+> "There are 32 reports, where about 5 were expected. The Validator agent checks the rules. Is it on the label? No. Are the cases serious? Yes. Every answer links to its evidence."
 
 ### Scene 5: The Skeptic attacks (1:25–1:50)
 **SHOW:** the run page.
 **DO:** Scroll to **"Skeptic's objections"** and hover over the first objection.
 **SAY:**
-> "Then a second agent, the Skeptic, attacks. It finds reports jumped from under one to twenty-four a quarter right
-> after a July 2024 study — publicity, not necessarily the drug. The Validator accepts that, but still validates the
-> signal, because the event is serious and on no label."
+> "Then the Skeptic agent attacks. It finds that reports jumped after a study in July 2024. The Validator agrees, but still says: this signal needs a full review."
 
 ### Scene 6: The grounding check (1:50–2:08)
 **SHOW:** the run page.
 **DO:** Scroll to the report, **"Signal assessment: semaglutide and optic ischaemic neuropathy"**, and point at the
 green **"Grounding check passed"** line.
 **SAY:**
-> "A Writer agent drafts the report. Before anyone can approve it, plain code checks every number against its
-> evidence — 29 claims here — and nothing from after the frozen date. If that fails, approval is blocked."
+> "Before anyone can approve, code checks every number against the evidence. Here, all 29 claims are traced. If one fails, approval is blocked."
 
 ### Scene 7: The human decides, then history is revealed (2:08–2:40)
 **SHOW:** the run page.
@@ -110,17 +101,14 @@ green **"Grounding check passed"** line.
 4. Click **"Reveal what regulators actually did →"**.
 5. Point at the scorecard: the AugurRx tick, your tick and **8 months**.
 **SAY:**
-> "The agent drafts — the human decides, and the decision is logged with the evidence chain's hash.
-> Now we reveal history: eight months later, Europe's safety committee concluded this is a real, very rare side
-> effect. The signal was already public, so this is validation, not early detection — but it was the right call."
+> "The agent drafts. The human decides. I approve. Now we reveal history: 8 months later, Europe confirmed it is a real, very rare side effect. The signal was already public, so this is checking, not early detection. But it was the right call."
 
 ### Scene 8: A false alarm it clears (2:40–3:00)
 **SHOW:** the Home tab.
 **DO:** Click **"Investigate"** in the top bar to go back Home. On **"Semaglutide & thyroid cancer"**, click **"Open the real investigation (instant)"**. Point at the
 verdict, **"Not a new signal"**, then at the label evidence.
 **SAY:**
-> "Thyroid cancer also looks strong in the numbers. AugurRx finds a thyroid tumour boxed warning already on all
-> three US labels — not a new signal. Europe's regulator also found no causal link."
+> "Now a false alarm. Thyroid cancer looks strong in the numbers. But the warning is already on all three US labels. So: not a new signal."
 
 ### Scene 9: Proof on history, the backtest (3:00–3:30)
 **SHOW:** the Backtest tab.
@@ -129,17 +117,13 @@ verdict, **"Not a new signal"**, then at the label evidence.
    **70–88%** of flags real, **58%** kept), each with "statistics: 50%" underneath.
 2. Scroll quickly through **"Every evaluation we ran (nothing hidden)"**.
 **SAY:**
-> "One case proves nothing, so we backtested 24 cases not used to build the prompts, frozen at the end of 2012.
-> Statistics score fifty-fifty by design. Across two runs, AugurRx cleared four to six of six false alarms, and
-> 70 to 88 percent of its flags were real. Too few cases to be significant — we say so, and publish every version
-> we tried."
+> "One case is not enough. So we tested 24 cases, with data from 2012. On this set, statistics alone score 50 percent. AugurRx cleared 4 to 6 of 6 false alarms, and 70 to 88 percent of its alerts were real. The test is small, and we say so."
 
 ### Scene 10: Does the AI just remember? (3:30–3:45)
 **SHOW:** the Backtest tab.
 **DO:** Scroll to the blinded section with the cards **"Names visible"** and **"Names hidden (blinded)"**.
 **SAY:**
-> "Does the AI just remember history? With names hidden, it flagged as many real signals — though not the same
-> ones — but cleared fewer false alarms. Too few cases to be sure, so we publish the test."
+> "Does the AI just remember the answers? We hid the drug names to test it. Too few cases to be sure, so we show the test openly."
 
 ### Scene 11: Built for other agents, on Wellknown (3:45–4:08)
 **SHOW:** the saved terminal output of the discovery demo (`docs/wellknown_demo_output.txt`).
@@ -148,15 +132,12 @@ verdict, **"Not a new signal"**, then at the label evidence.
 2. Scroll slowly through the saved output. Pause on the line **"Trust evidence from Wellknown: live, verified yes…"** and on
    **"Discovered endpoint: https://augurrx.vercel.app/api/mcp"**.
 **SAY:**
-> "AugurRx is also a tool for other AI agents — an MCP server and A2A agent, verified on Wellknown. In this recorded
-> run, another Claude agent finds it by search, checks it's live and verified, and calls its tools."
+> "Other AI agents can use AugurRx too. It is listed and verified on Wellknown. Here, another Claude agent finds it, checks it is live, and uses it."
 
 ### Scene 12: Business and close (4:08–4:30)
 **SHOW:** the deck PDF at page 9 (business) for about 10 seconds, then `docs/video/02-end.png`.
 **SAY:**
-> "Every drug maker and safety outsourcing firm must do this work. We'd license AugurRx per product portfolio; an
-> investigation costs about fifty cents of AI, and the backtests double as audit evidence.
-> AugurRx — drug-safety signals, proven on history. Built by Shehar Bano."
+> "Every drug company must do this work. One check costs about 50 cents of AI. AugurRx: drug-safety signals, proven on history. Built by Shehar Bano."
 
 **End:** hold the end card for 2 seconds of silence.
 
