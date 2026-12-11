@@ -81,9 +81,18 @@ export default function Home() {
               <p className="mt-1 text-sm text-muted">{s.subtitle}</p>
               <div className="mt-auto flex flex-wrap gap-2 pt-4">
                 {s.saved_run_id && (
-                  <Link href={`/runs/${s.saved_run_id}`} className="rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper">
-                    Open saved run
-                  </Link>
+                  <button
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      const r = await fetch(`/api/samples/${s.id}/open`, { method: "POST" });
+                      if (r.ok) router.push(`/runs/${(await r.json()).id}`);
+                      else { setErr("Saved run unavailable — try Run live."); setBusy(false); }
+                    }}
+                    className="rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper disabled:opacity-50"
+                  >
+                    Open saved real run (instant)
+                  </button>
                 )}
                 <button
                   disabled={busy}

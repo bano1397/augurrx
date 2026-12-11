@@ -47,6 +47,12 @@ async def lifespan(_app):
 
 app = FastAPI(title="AugurRx API", version="0.1.0", lifespan=lifespan)
 
+# Saved real runs shipped with the repo (so sample cases open instantly and survive key expiry).
+try:
+    db.seed_from_dir(str(ROOT / "data" / "runs"))
+except Exception as _e:  # never block startup on seeding
+    print("seed skipped:", _e)
+
 MAX_RUNS_PER_IP_PER_DAY = int(os.getenv("AUGURRX_MAX_RUNS_PER_IP", "6"))
 FAERS_MIN_DATE = date(2005, 1, 1)
 
@@ -108,6 +114,23 @@ def health():
 def samples():
     """Samples plus the latest completed real run for each (so judges can open one instantly)."""
     return [{**s, "saved_run_id": db.latest_finished_run(s["id"])} for s in SAMPLES]
+
+
+@app.post("/api/samples/{sample_id}/open")
+def sample_open(sample_id: str):
+    """Give each visitor their own copy of a saved real run (no AI cost), so their decision and
+    reveal don't change what other visitors see. The copy records which run it replays."""
+    src_id = db.latest_finished_run(sample_id, original_only=True)
+    src = db.load_run(src_id) if src_id else None
+    if not src:
+        raise HTTPException(404, "no saved run for this sample yet")
+    import uuid
+
+    run = json.loads(json.dumps(src))
+    run.update(id=uuid.uuid4().hex[:12], replay_of=src["id"], status="AWAIT_HUMAN", decision=None,
+               updated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    db.save_run(run)
+    return {"id": run["id"], "replay_of": src["id"]}
 
 
 @app.get("/api/samples/{sample_id}/outcome")

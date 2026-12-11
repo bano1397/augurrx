@@ -91,12 +91,34 @@ def list_runs(limit: int = 20) -> list[dict]:
     return out
 
 
-def latest_finished_run(label: str) -> str | None:
+def seed_from_dir(path: str) -> int:
+    """Import saved real runs (data/runs/*.json) that are not yet in the database."""
+    import glob
+
+    n = 0
+    for f in sorted(glob.glob(os.path.join(path, "*.json"))):
+        with open(f) as fh:
+            run = json.load(fh)
+        with engine().begin() as c:
+            if c.execute(select(runs.c.id).where(runs.c.id == run["id"])).first():
+                continue
+        save_run(run)
+        n += 1
+    return n
+
+
+def latest_finished_run(label: str, original_only: bool = False) -> str | None:
     with engine().begin() as c:
-        row = c.execute(select(runs.c.id).where(runs.c.label == label)
-                        .where(runs.c.status.in_(["AWAIT_HUMAN", "DONE"]))
-                        .order_by(runs.c.updated_at.desc()).limit(1)).first()
-    return row[0] if row else None
+        rows = c.execute(select(runs.c.id, runs.c.data).where(runs.c.label == label)
+                         .where(runs.c.status.in_(["AWAIT_HUMAN", "DONE"]))
+                         .order_by(runs.c.created_at.desc()).limit(50)).all()
+    for r in rows:
+        d = json.loads(r.data)
+        if original_only and d.get("replay_of"):
+            continue
+        if d.get("candidates") and all(c.get("grounding", {}).get("passed") for c in d["candidates"]):
+            return r.id
+    return None
 
 
 def try_lock(run_id: str, seconds: int = 290) -> bool:

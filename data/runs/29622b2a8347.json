@@ -1,0 +1,2128 @@
+{
+ "id": "29622b2a8347",
+ "label": "suicidality",
+ "drugs": [
+  "semaglutide"
+ ],
+ "as_of": "2023-06-30",
+ "focus_pts": [
+  [
+   "SUICIDAL IDEATION",
+   "SUICIDE ATTEMPT",
+   "COMPLETED SUICIDE",
+   "SUICIDAL BEHAVIOUR",
+   "DEPRESSION SUICIDAL"
+  ]
+ ],
+ "screen": false,
+ "blinded": false,
+ "status": "AWAIT_HUMAN",
+ "step": 5,
+ "candidates": [
+  {
+   "pts": [
+    "SUICIDAL IDEATION",
+    "SUICIDE ATTEMPT",
+    "COMPLETED SUICIDE",
+    "SUICIDAL BEHAVIOUR",
+    "DEPRESSION SUICIDAL"
+   ],
+   "evidence_id": "E1",
+   "stats": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 102,
+    "b": 21362,
+    "c": 197974,
+    "d": 16495946,
+    "ror": 0.3979,
+    "ror_lo": 0.3275,
+    "ror_hi": 0.4833,
+    "prr": 0.4007,
+    "chi2": 91.8586,
+    "ic": -1.314,
+    "ic025": -1.6419,
+    "expected": 254.3467,
+    "n_drug": 21464,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "focus": true,
+   "dme": false,
+   "validator_1": {
+    "checklist": {
+     "labelled": {
+      "answer": "Partly. The Wegovy label (NDA215256, dated 2023-02-15) already mentions depression and suicidal thoughts. In the matched text, patients are told to report 'depression or thoughts of suicide' and to watch for sudden changes in mood or behaviour. The Ozempic labels (NDA209637, 2022-10-11) and Ozempic/Rybelsus tablet labels (NDA213051, 2023-01-13) had no match for suicide or depression terms.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     "strength": {
+      "answer": "There is no disproportionality. Semaglutide has 102 reports for this event group, against 254 expected. ROR is 0.40 (95% CI 0.33\u20130.48) and IC025 is -1.64, so the SDR rule is not met. ROR has stayed below 1 in every quarter since 2021-Q3 and the signal never reached SDR status. New reports did rise from 14\u201315 per quarter to 26 in 2023-Q2, and ROR crept up from 0.19 to 0.40. That deserves routine monitoring but is still well below 1.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "Suicidal ideation and suicidal behaviour are medically important events, though not on the designated medical event list. In the sample, 19 of 20 cases were serious and 1 was fatal.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E1",
+       "E4"
+      ]
+     },
+     "case_quality": {
+      "answer": "Fair. In the 20-case sample, 13 were reported by healthcare professionals and 7 by consumers. 8 cases had dechallenge information, 2 had more than one suspect drug, and no duplicates were found. Some cases are confounded: one lists only mifepristone as the suspect drug, one lists aripiprazole and quetiapine as co-suspects, and two involve an intentional overdose of the antidiabetic drug itself. Several cases have no age or start date.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E4"
+      ]
+     },
+     "confounders": {
+      "answer": "Obesity and diabetes populations carry psychiatric comorbidity. Liraglutide, another GLP-1 agonist, shows the same low disproportionality (ROR 0.38, n=203), so this looks like a class reporting pattern rather than something specific to semaglutide. Dulaglutide and tirzepatide had 0 reports for these terms. Phentermine, an obesity drug from a different class, does show an SDR (ROR 2.32), which suggests obesity treatment alone does not push GLP-1 reporting upward. Psychiatric co-suspect drugs appear in some cases.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E4"
+      ]
+     },
+     "literature": {
+      "answer": "The literature search found only 3 hits up to 2023-06-30: a summary of 2021 primary-care studies, a review of GLP-1 therapy, and a case report on semaglutide in schizophrenia. None of the returned results was a published study of suicidality with semaglutide.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E5"
+      ]
+     },
+     "plausibility": {
+      "answer": "No source retrieved supports a mechanism.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     }
+    },
+    "labelled_status": "LABELLED_SAME",
+    "case_quality": "MODERATE",
+    "responses_to_objections": [],
+    "proposed_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "confidence": "medium",
+    "rationale": "This is not a new signal and needs no formal assessment for now. Semaglutide is reported for suicidal events less often than expected, not more: ROR 0.40 (95% CI 0.33\u20130.48), with 102 reports against 254 expected, and the SDR rule has not been met in any quarter (E1, E3). Liraglutide shows the same low ROR (0.38, E6), so nothing points to a semaglutide-specific excess. The Wegovy label in force already covers depression and suicidal thoughts (E2), which is the basis for the LABELLED reason code. The Ozempic and Rybelsus labels do not mention these events, but without disproportionality that is not enough to validate a signal. The sampled cases are mostly from healthcare professionals, but several are confounded (E4), and no published study of the link turned up by the as-of date (E5). The recent rise in new reports (26 in 2023-Q2) should be watched in routine surveillance."
+   },
+   "skeptic": {
+    "objections": [
+     {
+      "code": "LABELLED",
+      "claim": "The Wegovy (semaglutide) label in force on the as-of date (NDA215256, 2023-02-15) already tells patients to watch for and report depression or thoughts of suicide and sudden changes in mood or behaviour. So the event is already labelled for the obesity indication. The Ozempic and Rybelsus labels have no match for these terms, so the labelling is partial rather than complete for the active ingredient.",
+      "severity": "major",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     {
+      "code": "NOTORIETY",
+      "claim": "Average new reports per quarter rose from 7.4 before the Wegovy label date (2023-02-15) to 20.5 after it, a ratio of 2.77. This suggests the recent rise in reports, and the creep in ROR from 0.19 to 0.40, may be partly stimulated reporting after the warning went into the label. It may also reflect fast growth in obesity-indication use rather than a real change in risk. The quarters after the label date are few (2), and exposure growth confounds the comparison, so this objection is minor.",
+      "severity": "minor",
+      "evidence_ids": [
+       "E12",
+       "E3"
+      ]
+     }
+    ],
+    "overall": "I agree with the Validator's verdict, NOT_A_NEW_SIGNAL. The statistics give no basis for a signal. Semaglutide is reported for suicidal events less often than expected: ROR 0.40 (95% CI 0.33\u20130.48), IC025 -1.64, and 102 reports against 254 expected. The SDR rule has not been met in any quarter (E1, E3). Liraglutide shows a similarly low ROR of 0.38, which points to a class reporting pattern rather than an excess specific to semaglutide (E6). Psychiatric warnings are already in the Wegovy label (E2), and the recent quarterly rise coincides with that label date and with fast uptake (E12). That rise should stay under routine monitoring, especially for the Ozempic and Rybelsus products, which carry no such labelling. It does not justify validating a signal as of 2023-06-30.",
+    "dropped_without_evidence": []
+   },
+   "fatal_codes": [],
+   "validator_final": {
+    "checklist": {
+     "labelled": {
+      "answer": "Partly. The Wegovy label in force on the as-of date (NDA215256, 2023-02-15) already tells patients to report depression or thoughts of suicide and to watch for sudden changes in mood or behaviour. The Ozempic (NDA209637) and Rybelsus (NDA213051) labels had no match for suicide or depression terms. So the event is labelled for the same active ingredient, but not in every product label.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     "strength": {
+      "answer": "There is no disproportionality. There are 102 reports against 254 expected. ROR is 0.40 (95% CI 0.33\u20130.48) and IC025 is -1.64, so the SDR rule is not met. ROR has stayed below 1 in every quarter. New reports rose to 26 in 2023-Q2 and ROR crept up from 0.19 to 0.40, but it remains well below 1.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "The events are medically important but not on the designated medical event list. In the 20-case sample, 19 cases were serious and 1 was fatal.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E1",
+       "E4"
+      ]
+     },
+     "case_quality": {
+      "answer": "Moderate. Of the 20 sampled cases, 13 came from healthcare professionals. 8 had dechallenge information and none were duplicates. Some cases are confounded by psychiatric co-suspect drugs or another suspect drug, two involve intentional overdose, and several are missing age or start date.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E4"
+      ]
+     },
+     "confounders": {
+      "answer": "Obesity and diabetes populations carry psychiatric comorbidity. Liraglutide, another GLP-1 agonist, shows a similarly low ROR (0.38), so this looks like a class reporting pattern. Phentermine shows an SDR (ROR 2.32). Psychiatric co-suspect drugs appear in some cases.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E4"
+      ]
+     },
+     "literature": {
+      "answer": "No published study of suicidality with semaglutide was found by the as-of date. The search returned only a summary of primary-care studies, a review of GLP-1 therapy and a case report in schizophrenia.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E5"
+      ]
+     },
+     "plausibility": {
+      "answer": "No source retrieved supports a mechanism.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     }
+    },
+    "labelled_status": "LABELLED_SAME",
+    "case_quality": "MODERATE",
+    "responses_to_objections": [
+     {
+      "objection_code": "LABELLED",
+      "response": "Conceded. The Wegovy label in force on the as-of date covers depression and suicidal thoughts for semaglutide, although the Ozempic and Rybelsus labels do not. The labelling is partial across products, but there is no disproportionality to support a new or different risk (ROR 0.40, upper CI 0.48).",
+      "concede": true,
+      "evidence_ids": [
+       "E2",
+       "E1"
+      ]
+     },
+     {
+      "objection_code": "NOTORIETY",
+      "response": "Partly conceded. New reports per quarter rose after the Wegovy label date (from 7.4 to 20.5) and ROR crept up. This fits stimulated reporting and fast growth in obesity-indication use, although there are only 2 quarters after the label date and growing exposure confounds the comparison. Either way, ROR stays well below 1, so the rise does not create an SDR. It is a reason for routine monitoring.",
+      "concede": true,
+      "evidence_ids": [
+       "E12",
+       "E3"
+      ]
+     }
+    ],
+    "proposed_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "confidence": "medium",
+    "rationale": "This is not a new signal. Semaglutide is reported for suicidal events less often than expected, not more: ROR 0.40 (95% CI 0.33\u20130.48), with 102 reports against 254 expected, and the SDR rule has never been met (E1, E3). Liraglutide shows a similarly low ROR (E6). The Wegovy label in force already covers depression and suicidal thoughts (E2), which is the basis for the LABELLED reason code. The recent rise in reports may partly reflect stimulated reporting after the label date and growth in use (E12). No published study of the link was found by the as-of date (E5), and several sampled cases are confounded (E4). Recommendation: routine surveillance of the quarterly trend."
+   },
+   "verdict": {
+    "final_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "overrides": []
+   },
+   "report": {
+    "title": "Signal assessment: semaglutide and suicidal events (as of 2023-06-30) - not a new signal (labelled)",
+    "summary": {
+     "text": "Suicidal events with semaglutide are reported less often than expected in FAERS: 102 reports against 254.35 expected, ROR 0.40 (95% CI 0.33\u20130.48). The SDR rule has not been met in any quarter. The Wegovy label in force on the as-of date (NDA215256, 2023-02-15) already tells patients about depression and thoughts of suicide. The Ozempic and Rybelsus labels have no matching terms. The conclusion is not a new signal (labelled), with routine monitoring of the rising quarterly trend.",
+     "evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+     ]
+    },
+    "sections": [
+     {
+      "heading": "Statistical evidence",
+      "paragraphs": [
+       {
+        "text": "FAERS holds 102 semaglutide reports with the selected suicidality terms, against 254.35 expected. The ROR is 0.40 (95% CI 0.33\u20130.48), the PRR is 0.40 and IC025 is -1.64. Neither the SDR rule (ROR lower 95% CI > 1 and n >= 5) nor the MHRA criterion is met.",
+        "evidence_ids": [
+         "E1"
+        ]
+       },
+       {
+        "text": "From 2021-Q3 to 2023-Q2 the quarterly ROR rose from 0.19 to 0.40, and the lower confidence bound stayed below 1 throughout. No quarter met the SDR rule. New reports reached 26 in the quarter ending 2023-06-30.",
+        "evidence_ids": [
+         "E3"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Label status as of date",
+      "paragraphs": [
+       {
+        "text": "The Wegovy label (NDA215256, label date 2023-02-15) asks patients to say whether they have or have had depression or suicidal thoughts. It also lists depression or thoughts of suicide among the things to watch for, with advice to pay attention to sudden changes in mood, behaviours, thoughts or feelings. No suicide- or depression-related terms were found in the Ozempic solution label (NDA209637, 2022-10-11) or the Ozempic/Rybelsus tablet label (NDA213051, 2023-01-13). The event is therefore labelled for the active ingredient, but not in every product label.",
+        "evidence_ids": [
+         "E2"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Case series",
+      "paragraphs": [
+       {
+        "text": "Twenty cases were sampled:\n- 13 were reported by physicians or other healthcare professionals and 7 by consumers.\n- 19 were serious and 1 was a death.\n- 8 had dechallenge information.\n- 2 listed multiple suspect drugs.\n- No possible duplicates were found.",
+        "evidence_ids": [
+         "E4"
+        ]
+       },
+       {
+        "text": "Several sampled cases are confounded:\n- Three name a non-semaglutide suspect drug only: mifepristone, sodium oxybate and asenapine.\n- One lists aripiprazole and quetiapine as co-suspects.\n- Two describe a suicide attempt with intentional overdose. One of these is the case with a death flag, which also lists insulin degludec as co-suspect and reports hypoglycaemia.\n- Many cases lack age or treatment start date.",
+        "evidence_ids": [
+         "E4"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Literature as of date",
+      "paragraphs": [
+       {
+        "text": "A PubMed query returned 3 hits:\n- a summary of top primary-care studies of 2021;\n- a review of once-weekly GLP-1 receptor agonist therapy;\n- a case report of semaglutide in type 2 diabetes and obesity with schizophrenia.\nNone is a study of suicidality with semaglutide.",
+        "evidence_ids": [
+         "E5"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Alternative explanations considered",
+      "paragraphs": [
+       {
+        "text": "Liraglutide, another GLP-1 receptor agonist, has a similarly low ROR of 0.38 (95% CI 0.33\u20130.44), which suggests a class-wide reporting pattern. The dulaglutide and tirzepatide queries returned no drug records, so those comparisons could not be made. Phentermine, a weight-loss comparator, shows an SDR with ROR 2.32 (95% CI 2.02\u20132.67).",
+        "evidence_ids": [
+         "E6",
+         "E7",
+         "E8",
+         "E9"
+        ]
+       },
+       {
+        "text": "New reports per quarter averaged 7.4 over 5 quarters before the Wegovy label date (2023-02-15) and 20.5 over 2 quarters after it, a ratio of 2.77. This fits stimulated reporting or growing use, not necessarily a change in risk.",
+        "evidence_ids": [
+         "E12"
+        ]
+       },
+       {
+        "text": "Psychiatric co-suspect drugs and intentional overdoses in the case sample are further confounders.",
+        "evidence_ids": [
+         "E4"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Assessment",
+      "paragraphs": [
+       {
+        "text": "There is no disproportionality: ROR 0.40, upper 95% CI 0.48, and the SDR rule has never been met.",
+        "evidence_ids": [
+         "E1",
+         "E3"
+        ]
+       },
+       {
+        "text": "The Wegovy label in force already covers depression and suicidal thoughts.",
+        "evidence_ids": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Case quality is moderate, with several confounded cases.",
+        "evidence_ids": [
+         "E4"
+        ]
+       },
+       {
+        "text": "No published study supporting an association was found, and no retrieved source supports a mechanism.",
+        "evidence_ids": [
+         "E5"
+        ]
+       },
+       {
+        "text": "Conclusion: not a new signal (reason: labelled). The rise in reports may partly reflect stimulated reporting and should be followed through routine surveillance.",
+        "evidence_ids": [
+         "E12"
+        ]
+       }
+      ]
+     }
+    ],
+    "key_numbers": [
+     {
+      "label": "Semaglutide ROR (95% CI), suicidal events",
+      "value": "0.40 (0.33\u20130.48)",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "Observed vs expected reports",
+      "value": "102 vs 254.35",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "IC025",
+      "value": "-1.64",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "Liraglutide ROR (comparator)",
+      "value": "0.38",
+      "evidence_id": "E6"
+     },
+     {
+      "label": "Serious cases in 20-case sample",
+      "value": "19 (1 death)",
+      "evidence_id": "E4"
+     },
+     {
+      "label": "New reports per quarter, after vs before Wegovy label date",
+      "value": "20.5 vs 7.4 (ratio 2.77)",
+      "evidence_id": "E12"
+     }
+    ],
+    "recommended_action": "Close as not a new signal (labelled). Continue routine surveillance, monitoring the quarterly ROR and new-report trend for semaglutide suicidality terms, and reassess if the lower 95% CI of the ROR approaches 1 or new case-level evidence or literature emerges. Consider whether the suicidality text in the Wegovy label should be reflected in the Ozempic and Rybelsus labels as part of routine label harmonisation.",
+    "limitations": [
+     "Spontaneous reports cannot establish causality, and FAERS lacks exposure denominators. Under-reporting and stimulated reporting affect the counts.",
+     "Disproportionality below 1 does not exclude a risk. It may reflect reporting patterns in a large, heavily reported product.",
+     "The dulaglutide and tirzepatide queries returned no drug records, so these class comparators could not be evaluated.",
+     "The 20-case sample is a small subset of the 102 reports. It includes cases where semaglutide was not the listed suspect drug and cases whose recorded reactions do not include the target terms. Many cases are missing age or start date.",
+     "The notoriety analysis rests on only 2 quarters after the label date and is confounded by growing use.",
+     "The literature search was limited to one PubMed query and returned 3 hits. No source on biological plausibility was retrieved.",
+     "The label assessment relies on keyword matches in label text. Absence of a match in the Ozempic and Rybelsus labels reflects the search terms used."
+    ]
+   },
+   "grounding": {
+    "passed": true,
+    "failures": [],
+    "claims_checked": 21,
+    "ledger_chain_valid": true
+   }
+  }
+ ],
+ "cursor": {
+  "candidate": 0,
+  "phase": "WRITE"
+ },
+ "events": [
+  {
+   "t": "2026-12-11T16:53:33+00:00",
+   "type": "step",
+   "name": "Detector: screening FAERS as of 2023-06-30"
+  },
+  {
+   "t": "2026-12-11T16:53:33+00:00",
+   "type": "candidate",
+   "pts": [
+    "SUICIDAL IDEATION",
+    "SUICIDE ATTEMPT",
+    "COMPLETED SUICIDE",
+    "SUICIDAL BEHAVIOUR",
+    "DEPRESSION SUICIDAL"
+   ],
+   "evidence_id": "E1",
+   "sdr": false
+  },
+  {
+   "t": "2026-12-11T16:53:33+00:00",
+   "type": "step",
+   "name": "Validate: SUICIDAL IDEATION, SUICIDE ATTEMPT, COMPLETED SUICIDE, SUICIDAL BEHAVIOUR, DEPRESSION SUICIDAL"
+  },
+  {
+   "t": "2026-12-11T16:53:38+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "label_check",
+   "args": {
+    "terms": [
+     "suicidal",
+     "suicide",
+     "suicidal ideation",
+     "depression",
+     "suicidal behavior"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:53:57+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "label_check",
+   "evidence_id": "E2"
+  },
+  {
+   "t": "2026-12-11T16:53:57+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "args": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:53:57+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "evidence_id": "E3"
+  },
+  {
+   "t": "2026-12-11T16:53:57+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "case_series",
+   "args": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:53:59+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "case_series",
+   "evidence_id": "E4"
+  },
+  {
+   "t": "2026-12-11T16:53:59+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "literature_search",
+   "args": {
+    "query": "semaglutide AND (suicid* OR \"suicidal ideation\" OR depression)"
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:00+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "literature_search",
+   "evidence_id": "E5"
+  },
+  {
+   "t": "2026-12-11T16:54:00+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "comparator_disproportionality",
+   "args": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "comparators": [
+     "liraglutide",
+     "dulaglutide",
+     "tirzepatide",
+     "phentermine"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:03+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "comparator_disproportionality",
+   "evidence_id": "E10"
+  },
+  {
+   "t": "2026-12-11T16:54:19+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 6890,
+    "output_tokens": 2344,
+    "cache_read_tokens": 3973,
+    "cache_write_tokens": 3973,
+    "calls": 2,
+    "seconds": 46.8,
+    "cost_usd": 0.0951,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:22+00:00",
+   "type": "step",
+   "name": "Challenge: SUICIDAL IDEATION, SUICIDE ATTEMPT, COMPLETED SUICIDE, SUICIDAL BEHAVIOUR, DEPRESSION SUICIDAL"
+  },
+  {
+   "t": "2026-12-11T16:54:26+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "args": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "event_date": "2023-02-15"
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:26+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "evidence_id": "E12"
+  },
+  {
+   "t": "2026-12-11T16:54:34+00:00",
+   "type": "agent_done",
+   "agent": "skeptic",
+   "usage": {
+    "input_tokens": 5449,
+    "output_tokens": 1138,
+    "cache_read_tokens": 2118,
+    "cache_write_tokens": 2118,
+    "calls": 2,
+    "seconds": 12.5,
+    "cost_usd": 0.0556,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:34+00:00",
+   "type": "step",
+   "name": "Resolve: SUICIDAL IDEATION, SUICIDE ATTEMPT, COMPLETED SUICIDE, SUICIDAL BEHAVIOUR, DEPRESSION SUICIDAL"
+  },
+  {
+   "t": "2026-12-11T16:54:47+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 2521,
+    "output_tokens": 1510,
+    "cache_read_tokens": 3973,
+    "cache_write_tokens": 0,
+    "calls": 1,
+    "seconds": 12.2,
+    "cost_usd": 0.0411,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:54:47+00:00",
+   "type": "verdict",
+   "pts": [
+    "SUICIDAL IDEATION",
+    "SUICIDE ATTEMPT",
+    "COMPLETED SUICIDE",
+    "SUICIDAL BEHAVIOUR",
+    "DEPRESSION SUICIDAL"
+   ],
+   "final_verdict": "NOT_A_NEW_SIGNAL",
+   "reason_code": "LABELLED",
+   "overrides": []
+  },
+  {
+   "t": "2026-12-11T16:54:47+00:00",
+   "type": "step",
+   "name": "Write: SUICIDAL IDEATION, SUICIDE ATTEMPT, COMPLETED SUICIDE, SUICIDAL BEHAVIOUR, DEPRESSION SUICIDAL"
+  },
+  {
+   "t": "2026-12-11T16:55:17+00:00",
+   "type": "agent_done",
+   "agent": "writer",
+   "usage": {
+    "input_tokens": 10618,
+    "output_tokens": 3689,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 1137,
+    "calls": 1,
+    "seconds": 30.4,
+    "cost_usd": 0.1219,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:55:17+00:00",
+   "type": "grounding",
+   "pts": [
+    "SUICIDAL IDEATION",
+    "SUICIDE ATTEMPT",
+    "COMPLETED SUICIDE",
+    "SUICIDAL BEHAVIOUR",
+    "DEPRESSION SUICIDAL"
+   ],
+   "passed": true,
+   "claims_checked": 21
+  }
+ ],
+ "ledger": [
+  {
+   "id": "E1",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 102,
+    "b": 21362,
+    "c": 197974,
+    "d": 16495946,
+    "ror": 0.3979,
+    "ror_lo": 0.3275,
+    "ror_hi": 0.4833,
+    "prr": 0.4007,
+    "chi2": 91.8586,
+    "ic": -1.314,
+    "ic025": -1.6419,
+    "expected": 254.3467,
+    "n_drug": 21464,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "b87b17a6019306e3a2771e7ac1636b1bcda1f539ee2880b3aa8c7ccad540e775",
+   "fetched_at": "2026-12-11T16:53:33+00:00",
+   "cached": true,
+   "prev_hash": "",
+   "hash": "366801d49827068e08d860a7bba6187d450c9bb1551434458fffd4b8591e78ba"
+  },
+  {
+   "id": "E2",
+   "tool": "label_as_of",
+   "request": {
+    "drug": "semaglutide",
+    "terms": [
+     "suicidal",
+     "suicide",
+     "suicidal ideation",
+     "depression",
+     "suicidal behavior"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drug": "semaglutide",
+    "as_of": "2023-06-30",
+    "terms": [
+     "suicidal",
+     "suicide",
+     "suicidal ideation",
+     "depression",
+     "suicidal behavior"
+    ],
+    "labels_checked": [
+     {
+      "application": "NDA209637",
+      "brands": [
+       "OZEMPIC"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2022-10-11",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/209637s012lbl.pdf",
+      "matches": {},
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA213051",
+      "brands": [
+       "OZEMPIC",
+       "RYBELSUS"
+      ],
+      "forms": [
+       "TABLET"
+      ],
+      "label_date": "2023-01-13",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213051s012lbl.pdf",
+      "matches": {},
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA215256",
+      "brands": [
+       "WEGOVY",
+       "WEGOVY FLEXTOUCH",
+       "WEGOVY HD"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-02-15",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215256Orig1s006lbl.pdf",
+      "matches": {
+       "suicidal": [
+        "had problems with your pancreas or kidneys. \u2022 have type 2 diabetes and a history of diabetic retinopathy. \u2022 have or have had depression or suicidal thoughts, or mental health issues. \u2022 are pregnant or plan to become pregnant. WEGOVY may harm your unborn baby. You should stop using WEGOV"
+       ],
+       "suicide": [
+        "r healthcare provider if you feel your heart racing or pounding in your chest and it lasts for several minutes. \u2022 depression or thoughts of suicide. You should pay attention to any mental changes, especially sudden changes in your mood, behaviors, thoughts, or feelings. Call your health"
+       ],
+       "depression": [
+        "\u2022 have or have had problems with your pancreas or kidneys. \u2022 have type 2 diabetes and a history of diabetic retinopathy. \u2022 have or have had depression or suicidal thoughts, or mental health issues. \u2022 are pregnant or plan to become pregnant. WEGOVY may harm your unborn baby. You should stop",
+        "you take WEGOVY. Tell your healthcare provider if you feel your heart racing or pounding in your chest and it lasts for several minutes. \u2022 depression or thoughts of suicide. You should pay attention to any mental changes, especially sudden changes in your mood, behaviors, thoughts, or fee"
+       ]
+      },
+      "boxed_warning_present": false
+     }
+    ],
+    "labels_found": 3,
+    "mentioned_in_any_label": true,
+    "note": ""
+   },
+   "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/209637s012lbl.pdf",
+   "as_of": "2023-06-30",
+   "evidence_date": "2023-02-15",
+   "response_sha256": "991712490d18584439fb0dce9fc2dd4580505a6a8214bda6cc53980f08b8c640",
+   "fetched_at": "2026-12-11T16:53:57+00:00",
+   "cached": false,
+   "prev_hash": "366801d49827068e08d860a7bba6187d450c9bb1551434458fffd4b8591e78ba",
+   "hash": "a8e6bf5273cf3efd259750c19dfd7abd5bd9157b1caf99480d3cfd99203c1b28"
+  },
+  {
+   "id": "E3",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "quarters": [
+     {
+      "date": "2021-09-30",
+      "n": 24,
+      "n_drug": 10076,
+      "ror": 0.187,
+      "ror_lo": 0.125,
+      "sdr": false,
+      "new_n": 24
+     },
+     {
+      "date": "2021-12-31",
+      "n": 32,
+      "n_drug": 10855,
+      "ror": 0.234,
+      "ror_lo": 0.165,
+      "sdr": false,
+      "new_n": 8
+     },
+     {
+      "date": "2022-03-31",
+      "n": 34,
+      "n_drug": 12796,
+      "ror": 0.211,
+      "ror_lo": 0.151,
+      "sdr": false,
+      "new_n": 2
+     },
+     {
+      "date": "2022-06-30",
+      "n": 40,
+      "n_drug": 13662,
+      "ror": 0.236,
+      "ror_lo": 0.173,
+      "sdr": false,
+      "new_n": 6
+     },
+     {
+      "date": "2022-09-30",
+      "n": 47,
+      "n_drug": 16122,
+      "ror": 0.238,
+      "ror_lo": 0.179,
+      "sdr": false,
+      "new_n": 7
+     },
+     {
+      "date": "2022-12-31",
+      "n": 61,
+      "n_drug": 17175,
+      "ror": 0.294,
+      "ror_lo": 0.229,
+      "sdr": false,
+      "new_n": 14
+     },
+     {
+      "date": "2023-03-31",
+      "n": 76,
+      "n_drug": 20110,
+      "ror": 0.314,
+      "ror_lo": 0.25,
+      "sdr": false,
+      "new_n": 15
+     },
+     {
+      "date": "2023-06-30",
+      "n": 102,
+      "n_drug": 21464,
+      "ror": 0.398,
+      "ror_lo": 0.328,
+      "sdr": false,
+      "new_n": 26
+     }
+    ],
+    "first_sdr_quarter": null
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20210930%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "2e28aeefbd8b2fc8179e1679e79680eb1f18a6ee36f0d1dc2570a15869882c26",
+   "fetched_at": "2026-12-11T16:53:57+00:00",
+   "cached": true,
+   "prev_hash": "a8e6bf5273cf3efd259750c19dfd7abd5bd9157b1caf99480d3cfd99203c1b28",
+   "hash": "a5b25d6bb30cc106b067768b4d306549534e13731a4ab24a0e7d296eb4cf53a5"
+  },
+  {
+   "id": "E4",
+   "tool": "faers_case_series",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "sample": 20
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "aggregate": {
+     "sampled": 20,
+     "physician_or_hcp_reported": 13,
+     "consumer_reported": 7,
+     "serious": 19,
+     "deaths": 1,
+     "positive_dechallenge_info": 8,
+     "multiple_suspects": 2,
+     "possible_duplicates": 0
+    },
+    "cases": [
+     {
+      "report_id": "15351842",
+      "received": "20180905",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Depression",
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-619034"
+     },
+     {
+      "report_id": "15662189",
+      "received": "20181127",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": null,
+      "suspect_drugs": [
+       "mifepristone"
+      ],
+      "concomitant_count": 6,
+      "target_actiondrug": [
+       "6"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Depression",
+       "Product dose omission",
+       "Emotional disorder",
+       "Dizziness",
+       "Suicidal ideation",
+       "Psychotic symptom"
+      ],
+      "companynumb": "US-CORCEPT THERAPEUTICS INC.-US-2018CRT001259"
+     },
+     {
+      "report_id": "15665625",
+      "received": "20181128",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-634937"
+     },
+     {
+      "report_id": "15880466",
+      "received": "20190128",
+      "country": "US",
+      "reporter_qualification": "2",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "36",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 5,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20181107"
+      ],
+      "reactions": [
+       "Suicidal ideation",
+       "Intentional self-injury",
+       "Depression"
+      ],
+      "companynumb": "US-NOVOPROD-643097"
+     },
+     {
+      "report_id": "16972288",
+      "received": "20191029",
+      "country": "FR",
+      "reporter_qualification": "2",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 2,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [
+       "201906"
+      ],
+      "reactions": [
+       "Chest pain",
+       "Nausea",
+       "Headache",
+       "Glycosylated haemoglobin increased",
+       "Gastrooesophageal reflux disease",
+       "Suicidal ideation",
+       "Dizziness"
+      ],
+      "companynumb": "FR-NOVOPROD-691793"
+     },
+     {
+      "report_id": "17101755",
+      "received": "20191202",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "35",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20191112"
+      ],
+      "reactions": [
+       "Decreased appetite",
+       "Vomiting",
+       "Headache",
+       "Nausea",
+       "Psychomotor hyperactivity",
+       "Abdominal pain",
+       "Diarrhoea",
+       "Off label use",
+       "Flatulence",
+       "Loss of consciousness"
+      ],
+      "companynumb": "US-NOVOPROD-698699"
+     },
+     {
+      "report_id": "17118126",
+      "received": "20191205",
+      "country": "CA",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "44",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 14,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Anger",
+       "Suicidal ideation",
+       "Mental status changes",
+       "Product administration interrupted",
+       "Mood altered",
+       "Nausea",
+       "Dehydration"
+      ],
+      "companynumb": "CA-NOVOPROD-699753"
+     },
+     {
+      "report_id": "17471038",
+      "received": "20200227",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [
+       "202001"
+      ],
+      "reactions": [
+       "Suicidal ideation",
+       "Vomiting"
+      ],
+      "companynumb": "US-NOVOPROD-714488"
+     },
+     {
+      "report_id": "18094377",
+      "received": "20200730",
+      "country": "CA",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "1",
+      "age": "24",
+      "sex": "2",
+      "suspect_drugs": [
+       "aripiprazole",
+       "oral semaglutide",
+       "quetiapine"
+      ],
+      "concomitant_count": 1,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Dissociation",
+       "Irregular sleep phase",
+       "Stress",
+       "Haemorrhagic ovarian cyst",
+       "Sleep-related eating disorder",
+       "Paraesthesia",
+       "Menstrual disorder",
+       "Mood altered",
+       "Menstruation irregular",
+       "Muscle spasms"
+      ],
+      "companynumb": "CA-OTSUKA-2019_027237"
+     },
+     {
+      "report_id": "18143068",
+      "received": "20200812",
+      "country": "BE",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": "1",
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [
+       "20200804"
+      ],
+      "reactions": [
+       "Vomiting",
+       "Intentional overdose",
+       "Suicide attempt",
+       "Nausea"
+      ],
+      "companynumb": "BE-NOVOPROD-745831"
+     },
+     {
+      "report_id": "18340030",
+      "received": "20201002",
+      "country": "JP",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "1",
+      "hospitalisation": null,
+      "age": "54",
+      "sex": "1",
+      "suspect_drugs": [
+       "insulin degludec",
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "6"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20200827"
+      ],
+      "reactions": [
+       "Hypoglycaemia",
+       "Intentional overdose",
+       "Suicide attempt"
+      ],
+      "companynumb": "JP-NOVOPROD-754978"
+     },
+     {
+      "report_id": "18340031",
+      "received": "20201002",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-756278"
+     },
+     {
+      "report_id": "18393458",
+      "received": "20201016",
+      "country": "DE",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [],
+      "reactions": [
+       "Gastrointestinal disorder",
+       "Suicidal ideation"
+      ],
+      "companynumb": "DE-NOVOPROD-758886"
+     },
+     {
+      "report_id": "18467281",
+      "received": "20201105",
+      "country": "GB",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "55",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 9,
+      "target_actiondrug": [
+       "4"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20200924"
+      ],
+      "reactions": [
+       "Suicidal ideation",
+       "Abnormal dreams",
+       "Intrusive thoughts"
+      ],
+      "companynumb": "GB-NOVOPROD-763449"
+     },
+     {
+      "report_id": "18608700",
+      "received": "20201213",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "47",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [
+       "202006"
+      ],
+      "reactions": [
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-772669"
+     },
+     {
+      "report_id": "18689632",
+      "received": "20201231",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [],
+      "reactions": [
+       "COVID-19",
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-777109"
+     },
+     {
+      "report_id": "18931313",
+      "received": "20210223",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": null,
+      "sex": "2",
+      "suspect_drugs": [
+       "sodium oxybate"
+      ],
+      "concomitant_count": 29,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20181201"
+      ],
+      "reactions": [
+       "Suicidal ideation",
+       "Abdominal discomfort",
+       "Weight decreased"
+      ],
+      "companynumb": "US-JAZZ-2020-US-015823"
+     },
+     {
+      "report_id": "18936691",
+      "received": "20210224",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "47",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "202011"
+      ],
+      "reactions": [
+       "Suicidal ideation"
+      ],
+      "companynumb": "US-NOVOPROD-787945"
+     },
+     {
+      "report_id": "18996903",
+      "received": "20210311",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "2",
+      "death": null,
+      "hospitalisation": null,
+      "age": "50",
+      "sex": "1",
+      "suspect_drugs": [
+       "asenapine maleate 10 mg sl tablets"
+      ],
+      "concomitant_count": 22,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Depression",
+       "Self-injurious ideation",
+       "Suicidal ideation"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "19000720",
+      "received": "20210312",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "66",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 1,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       "3"
+      ],
+      "target_start": [
+       "202102"
+      ],
+      "reactions": [
+       "Vision blurred",
+       "Vomiting",
+       "Blood glucose decreased",
+       "Fall",
+       "Dehydration",
+       "Arthritis",
+       "Malaise",
+       "Cough",
+       "Impaired quality of life",
+       "Fatigue"
+      ],
+      "companynumb": "US-NOVOPROD-791800"
+     }
+    ]
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=20",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "2ce32c3ae509bee5f8204a458a589c74645a7fb652e9edc4ce5db7da65158f67",
+   "fetched_at": "2026-12-11T16:53:59+00:00",
+   "cached": false,
+   "prev_hash": "a5b25d6bb30cc106b067768b4d306549534e13731a4ab24a0e7d296eb4cf53a5",
+   "hash": "c9dfb36b4afa6425c4d11b55fd2413fc3c38e85702d675b7077c79b9b4f30c9d"
+  },
+  {
+   "id": "E5",
+   "tool": "literature_as_of",
+   "request": {
+    "query": "semaglutide AND (suicid* OR \"suicidal ideation\" OR depression)",
+    "as_of": "2023-06-30",
+    "max_results": 10
+   },
+   "summary": {
+    "query": "semaglutide AND (suicid* OR \"suicidal ideation\" OR depression)",
+    "as_of": "2023-06-30",
+    "total_hits": 3,
+    "papers": [
+     {
+      "pmid": "35552205",
+      "title": "Top studies of 2021 relevant to primary care: From the PEER team.",
+      "journal": "Can Fam Physician",
+      "pubdate": "2022 May",
+      "epubdate": "",
+      "available_from": "2022-05-01",
+      "first_author": "Moe SS",
+      "pubtype": [
+       "Journal Article"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35552205/"
+     },
+     {
+      "pmid": "32910488",
+      "title": "Managing the multifaceted nature of type 2 diabetes using once-weekly injectable GLP-1 receptor agonist therapy.",
+      "journal": "J Clin Pharm Ther",
+      "pubdate": "2020 Sep",
+      "epubdate": "",
+      "available_from": "2020-09-01",
+      "first_author": "Bzowyckyj A",
+      "pubtype": [
+       "Journal Article",
+       "Review"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32910488/"
+     },
+     {
+      "pmid": "36117924",
+      "title": "Semaglutide is effective in type 2 diabetes and obesity with schizophrenia.",
+      "journal": "Diabetol Int",
+      "pubdate": "2022 Oct",
+      "epubdate": "2022 Jun 15",
+      "available_from": "2022-06-15",
+      "first_author": "Noda K",
+      "pubtype": [
+       "Case Reports",
+       "Journal Article"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36117924/"
+     }
+    ]
+   },
+   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=semaglutide+AND+%28suicid%2A+OR+%22suicidal+ideation%22+OR+depression%29&retmode=json&retmax=50&datetype=edat&mindate=1900%2F01%2F01&maxdate=2023%2F06%2F30&sort=relevance",
+   "as_of": "2023-06-30",
+   "evidence_date": "2022-06-15",
+   "response_sha256": "e1138d6467dbd0d0a56ab1e961b64921d9e2aa0d5f29a5d23ec3cb4a4ac7c724",
+   "fetched_at": "2026-12-11T16:54:00+00:00",
+   "cached": false,
+   "prev_hash": "c9dfb36b4afa6425c4d11b55fd2413fc3c38e85702d675b7077c79b9b4f30c9d",
+   "hash": "9638ef3045af424a099fe56a474c4bd3cb585c62864d52afaa317ccac942750b"
+  },
+  {
+   "id": "E6",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 203,
+    "b": 44426,
+    "c": 197873,
+    "d": 16472882,
+    "ror": 0.3804,
+    "ror_lo": 0.3314,
+    "ror_hi": 0.4367,
+    "prr": 0.3832,
+    "chi2": 203.0989,
+    "ic": -1.3792,
+    "ic025": -1.6112,
+    "expected": 528.8502,
+    "n_drug": 44629,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22liraglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "8aa660dd412931630cb43bdb638076a2dfde20cad410267650ca8ad7dcc99657",
+   "fetched_at": "2026-12-11T16:54:00+00:00",
+   "cached": true,
+   "prev_hash": "9638ef3045af424a099fe56a474c4bd3cb585c62864d52afaa317ccac942750b",
+   "hash": "d5fbdc763cb615d88ec14e4c3d470b85a9b9009a32873a9220596ccc6be808e4"
+  },
+  {
+   "id": "E7",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 0,
+    "b": 0,
+    "c": 198076,
+    "d": 16517308,
+    "ror": null,
+    "ror_lo": null,
+    "ror_hi": null,
+    "prr": null,
+    "chi2": null,
+    "ic": 0.0,
+    "ic025": -10.3238,
+    "expected": 0.0,
+    "n_drug": 0,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22dulaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "cb84726ace86dbb3bef43d762d963abfc2ab66fe64a78d4b71e4842de9ba73e6",
+   "fetched_at": "2026-12-11T16:54:01+00:00",
+   "cached": false,
+   "prev_hash": "d5fbdc763cb615d88ec14e4c3d470b85a9b9009a32873a9220596ccc6be808e4",
+   "hash": "ee0fecd92363866dcc224a37101c5bb108630a9be715636535adc1820a00b2b5"
+  },
+  {
+   "id": "E8",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "tirzepatide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drugs": [
+     "tirzepatide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 0,
+    "b": 0,
+    "c": 198076,
+    "d": 16517308,
+    "ror": null,
+    "ror_lo": null,
+    "ror_hi": null,
+    "prr": null,
+    "chi2": null,
+    "ic": 0.0,
+    "ic025": -10.3238,
+    "expected": 0.0,
+    "n_drug": 0,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "cb84726ace86dbb3bef43d762d963abfc2ab66fe64a78d4b71e4842de9ba73e6",
+   "fetched_at": "2026-12-11T16:54:02+00:00",
+   "cached": false,
+   "prev_hash": "ee0fecd92363866dcc224a37101c5bb108630a9be715636535adc1820a00b2b5",
+   "hash": "7a77e6ea4b5d08ff6508a163f79253198b3f05f1d3302a576ba3d6506ed9573d"
+  },
+  {
+   "id": "E9",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "phentermine"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30"
+   },
+   "summary": {
+    "drugs": [
+     "phentermine"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "a": 205,
+    "b": 7365,
+    "c": 197871,
+    "d": 16509943,
+    "ror": 2.3224,
+    "ror_lo": 2.0213,
+    "ror_hi": 2.6684,
+    "prr": 2.2866,
+    "chi2": 148.7362,
+    "ic": 1.1879,
+    "ic025": 0.957,
+    "expected": 89.7039,
+    "n_drug": 7570,
+    "n_event": 198076,
+    "n_total": 16715384,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22phentermine%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20230630%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "d2e807261eadb1ee947714c76e3c2c7ec465f703ae47cfa27b46b5f3b91994d9",
+   "fetched_at": "2026-12-11T16:54:03+00:00",
+   "cached": false,
+   "prev_hash": "7a77e6ea4b5d08ff6508a163f79253198b3f05f1d3302a576ba3d6506ed9573d",
+   "hash": "a8abc1d3c551b97a3a541a512bfb83e74fc8eb709ca561ef36cfd15af2a739a2"
+  },
+  {
+   "id": "E10",
+   "tool": "comparator_summary",
+   "request": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "comparators": [
+     "liraglutide",
+     "dulaglutide",
+     "tirzepatide",
+     "phentermine"
+    ]
+   },
+   "summary": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "comparators": [
+     {
+      "drug": "liraglutide",
+      "evidence_id": "E6",
+      "n": 203,
+      "ror": 0.3804,
+      "ror_lo": 0.3314,
+      "sdr": false
+     },
+     {
+      "drug": "dulaglutide",
+      "evidence_id": "E7",
+      "n": 0,
+      "ror": null,
+      "ror_lo": null,
+      "sdr": false
+     },
+     {
+      "drug": "tirzepatide",
+      "evidence_id": "E8",
+      "n": 0,
+      "ror": null,
+      "ror_lo": null,
+      "sdr": false
+     },
+     {
+      "drug": "phentermine",
+      "evidence_id": "E9",
+      "n": 205,
+      "ror": 2.3224,
+      "ror_lo": 2.0213,
+      "sdr": true
+     }
+    ]
+   },
+   "source_url": "https://api.fda.gov/drug/event.json",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "068baa05f792bf7b0341ec322f278c98a7485bc26e183042ff24b2ad84b9d018",
+   "fetched_at": "2026-12-11T16:54:03+00:00",
+   "cached": false,
+   "prev_hash": "a8abc1d3c551b97a3a541a512bfb83e74fc8eb709ca561ef36cfd15af2a739a2",
+   "hash": "00b08060317c940059e469bec3464e2ed6732a371420a323123b4acf7101e944"
+  },
+  {
+   "id": "E11",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "as_of": "2023-06-30",
+    "quarters": [
+     {
+      "date": "2021-09-30",
+      "n": 24,
+      "n_drug": 10076,
+      "ror": 0.187,
+      "ror_lo": 0.125,
+      "sdr": false,
+      "new_n": 24
+     },
+     {
+      "date": "2021-12-31",
+      "n": 32,
+      "n_drug": 10855,
+      "ror": 0.234,
+      "ror_lo": 0.165,
+      "sdr": false,
+      "new_n": 8
+     },
+     {
+      "date": "2022-03-31",
+      "n": 34,
+      "n_drug": 12796,
+      "ror": 0.211,
+      "ror_lo": 0.151,
+      "sdr": false,
+      "new_n": 2
+     },
+     {
+      "date": "2022-06-30",
+      "n": 40,
+      "n_drug": 13662,
+      "ror": 0.236,
+      "ror_lo": 0.173,
+      "sdr": false,
+      "new_n": 6
+     },
+     {
+      "date": "2022-09-30",
+      "n": 47,
+      "n_drug": 16122,
+      "ror": 0.238,
+      "ror_lo": 0.179,
+      "sdr": false,
+      "new_n": 7
+     },
+     {
+      "date": "2022-12-31",
+      "n": 61,
+      "n_drug": 17175,
+      "ror": 0.294,
+      "ror_lo": 0.229,
+      "sdr": false,
+      "new_n": 14
+     },
+     {
+      "date": "2023-03-31",
+      "n": 76,
+      "n_drug": 20110,
+      "ror": 0.314,
+      "ror_lo": 0.25,
+      "sdr": false,
+      "new_n": 15
+     },
+     {
+      "date": "2023-06-30",
+      "n": 102,
+      "n_drug": 21464,
+      "ror": 0.398,
+      "ror_lo": 0.328,
+      "sdr": false,
+      "new_n": 26
+     }
+    ],
+    "first_sdr_quarter": null
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20210930%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": null,
+   "response_sha256": "2e28aeefbd8b2fc8179e1679e79680eb1f18a6ee36f0d1dc2570a15869882c26",
+   "fetched_at": "2026-12-11T16:54:26+00:00",
+   "cached": true,
+   "prev_hash": "00b08060317c940059e469bec3464e2ed6732a371420a323123b4acf7101e944",
+   "hash": "908de6850764f71603e2bc73c659f1b751935aee9c13960501b71b7ae0df4054"
+  },
+  {
+   "id": "E12",
+   "tool": "spike_test",
+   "request": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "event_date": "2023-02-15"
+   },
+   "summary": {
+    "pts": [
+     "SUICIDAL IDEATION",
+     "SUICIDE ATTEMPT",
+     "COMPLETED SUICIDE",
+     "SUICIDAL BEHAVIOUR",
+     "DEPRESSION SUICIDAL"
+    ],
+    "event_date": "2023-02-15",
+    "trend_evidence": "E11",
+    "mean_new_reports_per_quarter_before": 7.4,
+    "mean_new_reports_per_quarter_after": 20.5,
+    "after_to_before_ratio": 2.77,
+    "quarters_before": 5,
+    "quarters_after": 2
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+IDEATION%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDE+ATTEMPT%22+patient.reaction.reactionmeddrapt.exact%3A%22COMPLETED+SUICIDE%22+patient.reaction.reactionmeddrapt.exact%3A%22SUICIDAL+BEHAVIOUR%22+patient.reaction.reactionmeddrapt.exact%3A%22DEPRESSION+SUICIDAL%22%29+AND+receivedate%3A%5B20040101+TO+20210930%5D&limit=1",
+   "as_of": "2023-06-30",
+   "evidence_date": "2023-02-15",
+   "response_sha256": "cb3ced7299de0fcf3d91d9ef482012d2da2bc1da9127a804781e114203697a17",
+   "fetched_at": "2026-12-11T16:54:26+00:00",
+   "cached": false,
+   "prev_hash": "908de6850764f71603e2bc73c659f1b751935aee9c13960501b71b7ae0df4054",
+   "hash": "da98a2590474f8fae155aef31f6c7de55974bdc13afc2c6f4556f02ec23d5c14"
+  }
+ ],
+ "usage": {
+  "input_tokens": 25478,
+  "output_tokens": 8681,
+  "cache_read_tokens": 10064,
+  "cost_usd": 0.3137,
+  "agent_seconds": 101.9
+ },
+ "decision": null,
+ "error": null,
+ "created_at": "2026-12-11T16:53:33+00:00",
+ "updated_at": "2026-12-11T16:55:17+00:00"
+}

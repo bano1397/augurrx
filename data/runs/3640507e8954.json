@@ -1,0 +1,2116 @@
+{
+ "id": "3640507e8954",
+ "label": "naion",
+ "drugs": [
+  "semaglutide"
+ ],
+ "as_of": "2024-09-30",
+ "focus_pts": [
+  [
+   "OPTIC ISCHAEMIC NEUROPATHY"
+  ]
+ ],
+ "screen": false,
+ "blinded": false,
+ "status": "AWAIT_HUMAN",
+ "step": 5,
+ "candidates": [
+  {
+   "pts": [
+    "OPTIC ISCHAEMIC NEUROPATHY"
+   ],
+   "evidence_id": "E1",
+   "stats": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 32,
+    "b": 38480,
+    "c": 2329,
+    "d": 18334555,
+    "ror": 6.5466,
+    "ror_lo": 4.6179,
+    "ror_hi": 9.2808,
+    "prr": 6.542,
+    "chi2": 142.7896,
+    "ic": 2.5766,
+    "ic025": 1.9869,
+    "expected": 4.9483,
+    "n_drug": 38512,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "focus": true,
+   "dme": true,
+   "validator_1": {
+    "checklist": {
+     "labelled": {
+      "answer": "No. None of the three US semaglutide labels in force on the as-of date mention ischaemic optic neuropathy, NAION, optic neuropathy, vision loss or blindness. These are Ozempic injection (2023-09-25), Ozempic/Rybelsus tablet (2024-01-25) and Wegovy (2024-03-08).",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     "strength": {
+      "answer": "There are 32 reports against 4.9 expected (ROR 6.55, 95% CI 4.62\u20139.28; IC025 1.99). However, the count stayed at 4\u20138 with the ROR lower bound below 1 through 2024-06-30. 24 of the 32 reports arrived in 2024 Q3, the first quarter with an SDR.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "All 20 sampled cases were serious. Several report blindness or one-sided blindness. The event is a designated medical event that can cause permanent vision loss.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1",
+       "E4"
+      ]
+     },
+     "case_quality": {
+      "answer": "Case quality is moderate. Of 20 sampled cases, 11 came from physicians or other healthcare professionals and 9 from consumers. 5 have positive dechallenge information, 2 have more than one suspect drug, and no duplicates were found. Some sampled cases list another primary suspect (droxidopa, leuprolide, amiodarone; amiodarone is a known cause of optic neuropathy). Many recent cases give no start date or action taken.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E4"
+      ]
+     },
+     "confounders": {
+      "answer": "Diabetes, hypertension and sleep apnoea are known risk factors for NAION and are common in the treated population. Even so, comparator drugs for the same indications show no disproportionality: dulaglutide n=0, liraglutide ROR 1.50 (lower bound 0.78), tirzepatide n=0, empagliflozin ROR 0.86. The indication therefore does not readily explain the signal. Some cases have co-suspects or many co-medications.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E4"
+      ]
+     },
+     "literature": {
+      "answer": "A JAMA Ophthalmology cohort study (Hathaway, Aug 2024) reported a higher NAION risk with semaglutide, with an accompanying commentary (Mollan). An editorial discussed it (Singh). A real-world analysis by Klonoff (Jul 2024) is also listed. The search returned these four abstracts only, so the size and direction of each study's findings were not checked. The evidence is mixed and comes from observational studies.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E10"
+      ]
+     },
+     "plausibility": {
+      "answer": "None of the retrieved sources supports a mechanism, so plausibility was not assessed.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     }
+    },
+    "labelled_status": "NOT_LABELLED",
+    "case_quality": "MODERATE",
+    "responses_to_objections": [
+     {
+      "objection_code": "NOTORIETY",
+      "response": "Partly conceded. The SDR appeared only in 2024 Q3 (24 new reports), right after the JAMA Ophthalmology publication of July/August 2024. Before that the ROR was not significant. Publicity-driven reporting inflates the ROR, but it does not explain away the independent cohort evidence. The large FDA-database count is not itself the reason to validate.",
+      "concede": true,
+      "evidence_ids": [
+       "E3",
+       "E10"
+      ]
+     },
+     {
+      "objection_code": "INDICATION",
+      "response": "Rejected. Other GLP-1 drugs and an SGLT2 inhibitor used for the same diseases show no SDR for this event.",
+      "concede": false,
+      "evidence_ids": [
+       "E5",
+       "E6",
+       "E7",
+       "E8"
+      ]
+     },
+     {
+      "objection_code": "CO_SUSPECT",
+      "response": "Rejected for the signal as a whole. Only 2 of 20 sampled cases have more than one suspect drug. A few sampled cases list another primary suspect, but most list semaglutide alone.",
+      "concede": false,
+      "evidence_ids": [
+       "E4"
+      ]
+     },
+     {
+      "objection_code": "DUPLICATES",
+      "response": "Rejected. No possible duplicates were found in the sample.",
+      "concede": false,
+      "evidence_ids": [
+       "E4"
+      ]
+     }
+    ],
+    "proposed_verdict": "VALIDATED_SIGNAL",
+    "reason_code": "NONE",
+    "confidence": "medium",
+    "rationale": "I recommend this go to formal assessment (VALIDATED_SIGNAL, medium confidence). The event is serious (a designated medical event) and is not in the US labels in force on 2024-09-30. The FDA reporting-database signal is strong (32 reports vs 4.9 expected, ROR 6.5, lower bound 4.6), but it is heavily inflated by publicity. Most reports came in 2024 Q3, after a cohort study on semaglutide and NAION was published. Because of that bias, the case reports alone would not justify validation. The case is still worth assessing for four reasons. First, a published cohort study and commentary independently raise the question, with mixed real-world findings. Second, other drugs for the same diseases show no disproportionality. Third, more than half of the sampled cases were reported by healthcare professionals, some with dechallenge information. Fourth, no supporting source gives a mechanism."
+   },
+   "skeptic": {
+    "objections": [
+     {
+      "code": "NOTORIETY",
+      "claim": "The FAERS disproportionality was produced mostly by publicity. Before the Hathaway JAMA Ophthalmology cohort and its commentary appeared in July/August 2024, FAERS received about 0.67 new reports per quarter and the ROR lower bound stayed below 1. In the quarter after publication, 24 new reports arrived, an after-to-before ratio of 36. That one quarter accounts for 24 of the 32 reports and is the first quarter with an SDR. A ROR of 6.5 from stimulated reports does not measure risk independently. The FAERS data cannot be counted as corroborating the published cohort; they mostly echo it. This objection does not remove the question raised by the cohort itself, so it is not on its own fatal to referral for assessment.",
+      "severity": "major",
+      "evidence_ids": [
+       "E12",
+       "E11",
+       "E3",
+       "E13",
+       "E1"
+      ]
+     },
+     {
+      "code": "CO_SUSPECT",
+      "claim": "Some sampled cases name another primary suspect drug. These include amiodarone, a recognised cause of optic neuropathy, plus droxidopa and leuprolide. Many recent consumer reports give no start date or action taken. This weakens the case series somewhat but cannot explain most cases.",
+      "severity": "minor",
+      "evidence_ids": [
+       "E4"
+      ]
+     }
+    ],
+    "overall": "The signal's statistical strength rests mostly on stimulated reporting. 24 of 32 reports came in the single quarter after the JAMA Ophthalmology NAION paper (after-to-before ratio 36), and there was no SDR before it. The FAERS result therefore adds little independent support beyond the published observational study. I found no evidence that the event is labelled or explained by the indication: comparator drugs for the same diseases show no disproportionality, and none of the labels in force mention it. Referral for assessment is still reasonable, but it should rest on the cohort evidence rather than on the FAERS ROR. Confidence should not go above medium.",
+    "dropped_without_evidence": []
+   },
+   "fatal_codes": [],
+   "validator_final": {
+    "checklist": {
+     "labelled": {
+      "answer": "No. None of the three US semaglutide labels in force on 2024-09-30 (Ozempic 2023-09-25, Rybelsus 2024-01-25, Wegovy 2024-03-08) mentions ischaemic optic neuropathy, NAION, optic neuropathy, vision loss or blindness.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     "strength": {
+      "answer": "There are 32 reports against 4.9 expected (ROR 6.55, 95% CI 4.62\u20139.28; IC025 1.99). Through 2024-06-30 the count stayed at 4\u20138 and the lower bound stayed below 1. 24 of the 32 reports arrived in 2024 Q3, right after the cohort study was published. Most of the statistical strength therefore reflects stimulated reporting, not an independent measure of risk.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "All 20 sampled cases were serious, and several describe blindness. The event is a designated medical event that can cause permanent vision loss.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1",
+       "E4"
+      ]
+     },
+     "case_quality": {
+      "answer": "Moderate. Of the 20 sampled cases, 11 came from healthcare professionals and 9 from consumers. 5 have positive dechallenge information, 2 list more than one suspect drug, and no duplicates were found. A few cases name another primary suspect, one of them amiodarone (a known cause of optic neuropathy). Many recent cases give no start date or action taken.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E4"
+      ]
+     },
+     "confounders": {
+      "answer": "Diabetes, hypertension and sleep apnoea are risk factors for NAION and are common in treated patients. Even so, comparators used for the same conditions show no SDR: dulaglutide n=0, liraglutide ROR 1.50 (lower bound 0.78), tirzepatide n=0, empagliflozin ROR 0.86. Publicity specific to semaglutide may partly explain this contrast.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9"
+      ]
+     },
+     "literature": {
+      "answer": "By the as-of date the literature included a JAMA Ophthalmology cohort study (Hathaway, 2024) reporting higher NAION risk with semaglutide, a commentary (Mollan), an editorial (Singh) and a real-world analysis (Klonoff). This is observational evidence only and I did not verify each study's effect sizes. Still, it independently raises the question.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E10"
+      ]
+     },
+     "plausibility": {
+      "answer": "No retrieved source supports a mechanism, so plausibility was not assessed.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     }
+    },
+    "labelled_status": "NOT_LABELLED",
+    "case_quality": "MODERATE",
+    "responses_to_objections": [
+     {
+      "objection_code": "NOTORIETY",
+      "response": "Conceded. The SDR first appeared in 2024 Q3, when 24 of the 32 reports arrived just after the Hathaway cohort was published. Before that the ROR was not significant. FAERS data therefore mostly echo the publication and do not count as independent support. The validation rests instead on the published cohort evidence and on the event being serious and unlabelled, not on the ROR.",
+      "concede": true,
+      "evidence_ids": [
+       "E3",
+       "E1",
+       "E10"
+      ]
+     },
+     {
+      "objection_code": "CO_SUSPECT",
+      "response": "Partly conceded. A few cases name another primary suspect, including amiodarone, a known cause of optic neuropathy, and many recent consumer reports lack timing data. However, only 2 of 20 sampled cases list more than one suspect drug, so co-suspects cannot explain most cases. Affected cases should be excluded or down-weighted during assessment.",
+      "concede": true,
+      "evidence_ids": [
+       "E4"
+      ]
+     }
+    ],
+    "proposed_verdict": "VALIDATED_SIGNAL",
+    "reason_code": "NONE",
+    "confidence": "medium",
+    "rationale": "I recommend this signal for formal assessment (VALIDATED_SIGNAL, medium confidence).\n\n- **Why assess:** NAION is a serious designated medical event and is not in any US semaglutide label in force on 2024-09-30. A published cohort study, with commentary, independently raised the question of a link to semaglutide.\n- **Main limitation (conceded):** the FAERS disproportionality (ROR 6.5, lower bound 4.6) is largely driven by publicity. Most reports came in 2024 Q3, after the cohort was published. The FAERS data therefore do not add independent confirmation.\n- **Supporting points:** other drugs for the same conditions show no SDR, about half of the sampled cases came from healthcare professionals, and some cases report positive dechallenge.\n- **Weaknesses:** a few cases are confounded by co-suspect drugs, notably amiodarone, and no supporting source gives a mechanism.\n\nThe assessment should rely on pharmacoepidemiological data rather than spontaneous reports."
+   },
+   "verdict": {
+    "final_verdict": "VALIDATED_SIGNAL",
+    "reason_code": "NONE",
+    "overrides": []
+   },
+   "report": {
+    "title": "Signal assessment: semaglutide and optic ischaemic neuropathy (NAION), as of 2024-09-30",
+    "summary": {
+     "text": "FAERS contains 32 semaglutide reports of optic ischaemic neuropathy against 4.9483 expected (ROR 6.55, 95% CI 4.62\u20139.28), but 24 of these arrived in the quarter ending 2024-09-30, after the Hathaway JAMA Ophthalmology cohort study (available from 2024-08-01). No US semaglutide label in force on the as-of date mentions the event. All 20 sampled cases were serious. The signal is assessed as a VALIDATED_SIGNAL (medium confidence) warranting formal assessment. This rests mainly on the serious, unlabelled nature of the event and the published observational evidence, not on the publicity-driven disproportionality.",
+     "evidence_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E10"
+     ]
+    },
+    "sections": [
+     {
+      "heading": "Statistical evidence",
+      "paragraphs": [
+       {
+        "text": "As of 2024-09-30, FAERS holds 32 reports of optic ischaemic neuropathy with semaglutide, against 4.9483 expected. The ROR is 6.55 (95% CI 4.62\u20139.28), the PRR 6.54, the IC 2.5766 and the IC025 1.9869. The SDR criteria (ROR lower 95% CI > 1 and n >= 5) are met, and so are the MHRA criteria.",
+        "evidence_ids": [
+         "E1"
+        ]
+       },
+       {
+        "text": "From 2022-12-31 through 2024-06-30 the cumulative count ranged from 4 to 8 and the ROR lower bound stayed below 1 (0.531\u20130.966). The first quarter with an SDR was the one ending 2024-09-30, which added 24 new reports.",
+        "evidence_ids": [
+         "E3"
+        ]
+       },
+       {
+        "text": "A spike test anchored at 2024-07-03 compared the periods before and after. New reports averaged 0.67 per quarter over the 6 prior quarters and 24.0 in the 1 quarter after, an after-to-before ratio of 36.0.",
+        "evidence_ids": [
+         "E12",
+         "E11"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Label status as of date",
+      "paragraphs": [
+       {
+        "text": "Three US labels were in force on 2024-09-30: Ozempic (NDA209637, 2023-09-25), Ozempic/Rybelsus tablets (NDA213051, 2024-01-25) and Wegovy (NDA215256, 2024-03-08). None mentions ischaemic optic neuropathy, NAION, optic neuropathy, vision loss or blindness. The event is therefore not labelled.",
+        "evidence_ids": [
+         "E2"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Case series",
+      "paragraphs": [
+       {
+        "text": "Of 20 sampled cases, all 20 were serious and none were fatal. Healthcare professionals reported 11 and consumers 9. Five contain positive dechallenge information, 2 list more than one suspect drug, and no possible duplicates were identified.",
+        "evidence_ids": [
+         "E4"
+        ]
+       },
+       {
+        "text": "Several cases report blindness or unilateral blindness. In three cases the listed suspect drug is not semaglutide: droxidopa, leuprolide acetate and amiodarone. One case lists sildenafil citrate as a co-suspect. Many cases received in 2024 give no therapy start date or action taken.",
+        "evidence_ids": [
+         "E4"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Literature as of date",
+      "paragraphs": [
+       {
+        "text": "A literature search restricted to 2024-09-30 retrieved four items. The first is a JAMA Ophthalmology journal article by Hathaway JT, 'Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide', available from 2024-08-01. The second is a JAMA Ophthalmology comment by Mollan SP. The third is an editorial by Singh AK in J Assoc Physicians India. The fourth is a letter by Klonoff DC in J Diabetes Sci Technol, a real-world evidence assessment, available from 2024-07-30. The effect sizes of these publications were not verified in the retrieved material.",
+        "evidence_ids": [
+         "E10",
+         "E13"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Alternative explanations considered",
+      "paragraphs": [
+       {
+        "text": "Stimulated reporting (notoriety) is the main alternative explanation and is conceded. The SDR emerged only in the quarter after the cohort publication, and that quarter accounts for 24 of the 32 reports. The FAERS disproportionality therefore largely echoes the publication rather than independently confirming it.",
+        "evidence_ids": [
+         "E3",
+         "E12",
+         "E10"
+        ]
+       },
+       {
+        "text": "Comparators used for similar conditions show no SDR. Liraglutide has n=9 with ROR 1.50 (lower bound 0.78), and empagliflozin has n=6 with ROR 0.86 (lower bound 0.38). Dulaglutide and tirzepatide each returned n=0 with zero total drug reports, so those two comparisons are not informative.",
+        "evidence_ids": [
+         "E9",
+         "E5",
+         "E6",
+         "E7",
+         "E8"
+        ]
+       },
+       {
+        "text": "Co-suspect drugs partly confound the case series. Examples are amiodarone, droxidopa and leuprolide as the listed suspect, and sildenafil citrate as a co-suspect. However, only 2 of the 20 sampled cases list more than one suspect drug.",
+        "evidence_ids": [
+         "E4"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Assessment",
+      "paragraphs": [
+       {
+        "text": "Verdict: VALIDATED_SIGNAL, medium confidence, with case quality moderate. Three points support this verdict: the event is serious and unlabelled, published observational literature independently raises the question, and no SDR is seen for liraglutide or empagliflozin. Two factors weaken it: the FAERS disproportionality is largely publicity-driven, and some cases have confounding co-suspect drugs. No retrieved source addressed biological plausibility. Formal assessment should rely on pharmacoepidemiological data rather than spontaneous reports.",
+        "evidence_ids": [
+         "E1",
+         "E2",
+         "E3",
+         "E4",
+         "E6",
+         "E8",
+         "E10",
+         "E12"
+        ]
+       }
+      ]
+     }
+    ],
+    "key_numbers": [
+     {
+      "label": "Semaglutide reports of optic ischaemic neuropathy (FAERS, cumulative)",
+      "value": "32 (expected 4.9483)",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "ROR (95% CI)",
+      "value": "6.55 (4.62\u20139.28)",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "New reports in quarter ending 2024-09-30 (first SDR quarter)",
+      "value": "24",
+      "evidence_id": "E3"
+     },
+     {
+      "label": "After-to-before new-report ratio around 2024-07-03",
+      "value": "36.0",
+      "evidence_id": "E12"
+     },
+     {
+      "label": "Serious cases among sampled",
+      "value": "20 of 20",
+      "evidence_id": "E4"
+     },
+     {
+      "label": "Liraglutide comparator ROR (lower bound)",
+      "value": "1.50 (0.78)",
+      "evidence_id": "E6"
+     }
+    ],
+    "recommended_action": "Refer for formal signal assessment. Review the Hathaway cohort and related publications, and seek pharmacoepidemiological evidence in place of FAERS disproportionality. In the case series, exclude or down-weight cases where another drug (for example amiodarone) is the primary suspect. Fix the comparator queries for dulaglutide and tirzepatide, which returned zero drug reports, and re-run them.",
+    "limitations": [
+     "Spontaneous reports cannot establish causality; disproportionality reflects reporting patterns, not incidence or risk.",
+     "The SDR is largely driven by stimulated reporting after the cohort publication: 24 of 32 reports arrived in a single quarter, so FAERS does not independently corroborate the literature.",
+     "The case series is a sample of 20 cases. Several cases list a different primary suspect drug or co-suspect, and many recent reports lack therapy start dates or action taken.",
+     "Dulaglutide and tirzepatide comparator queries returned zero total drug reports, which likely reflects a retrieval or mapping issue rather than true absence. Only liraglutide and empagliflozin provide usable comparisons.",
+     "Effect sizes and methods of the retrieved publications were not verified. One literature query reported 5 total hits, but only 4 papers were listed.",
+     "Label status was checked only for US labels; non-US labels were not assessed.",
+     "No retrieved source addressed mechanism, so biological plausibility was not assessed.",
+     "Confounding by indication was not adjusted for in the disproportionality analysis. Underlying conditions in treated patients may be risk factors."
+    ]
+   },
+   "grounding": {
+    "passed": true,
+    "failures": [],
+    "claims_checked": 18,
+    "ledger_chain_valid": true
+   }
+  }
+ ],
+ "cursor": {
+  "candidate": 0,
+  "phase": "WRITE"
+ },
+ "events": [
+  {
+   "t": "2026-12-11T16:51:10+00:00",
+   "type": "step",
+   "name": "Detector: screening FAERS as of 2024-09-30"
+  },
+  {
+   "t": "2026-12-11T16:51:10+00:00",
+   "type": "candidate",
+   "pts": [
+    "OPTIC ISCHAEMIC NEUROPATHY"
+   ],
+   "evidence_id": "E1",
+   "sdr": true
+  },
+  {
+   "t": "2026-12-11T16:51:10+00:00",
+   "type": "step",
+   "name": "Validate: OPTIC ISCHAEMIC NEUROPATHY"
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "label_check",
+   "args": {
+    "terms": [
+     "ischemic optic neuropathy",
+     "ischaemic optic neuropathy",
+     "NAION",
+     "optic neuropathy",
+     "vision loss",
+     "blindness"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "label_check",
+   "evidence_id": "E2"
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "args": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "evidence_id": "E3"
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "case_series",
+   "args": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "case_series",
+   "evidence_id": "E4"
+  },
+  {
+   "t": "2026-12-11T16:51:18+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "comparator_disproportionality",
+   "args": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "comparators": [
+     "dulaglutide",
+     "liraglutide",
+     "tirzepatide",
+     "empagliflozin",
+     "sitagliptin"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T16:51:32+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "comparator_disproportionality",
+   "evidence_id": "E9"
+  },
+  {
+   "t": "2026-12-11T16:51:32+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "literature_search",
+   "args": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\" OR \"ischaemic optic neuropathy\")"
+   }
+  },
+  {
+   "t": "2026-12-11T16:51:35+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "literature_search",
+   "evidence_id": "E10"
+  },
+  {
+   "t": "2026-12-11T16:51:56+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 5930,
+    "output_tokens": 2609,
+    "cache_read_tokens": 3973,
+    "cache_write_tokens": 3973,
+    "calls": 2,
+    "seconds": 45.5,
+    "cost_usd": 0.0966,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:52:08+00:00",
+   "type": "step",
+   "name": "Challenge: OPTIC ISCHAEMIC NEUROPATHY"
+  },
+  {
+   "t": "2026-12-11T16:52:12+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "args": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "event_date": "2024-07-03"
+   }
+  },
+  {
+   "t": "2026-12-11T16:52:12+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "evidence_id": "E12"
+  },
+  {
+   "t": "2026-12-11T16:52:12+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "literature_search",
+   "args": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\")"
+   }
+  },
+  {
+   "t": "2026-12-11T16:52:12+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "literature_search",
+   "evidence_id": "E13"
+  },
+  {
+   "t": "2026-12-11T16:52:21+00:00",
+   "type": "agent_done",
+   "agent": "skeptic",
+   "usage": {
+    "input_tokens": 6558,
+    "output_tokens": 1047,
+    "cache_read_tokens": 2118,
+    "cache_write_tokens": 2118,
+    "calls": 2,
+    "seconds": 13.0,
+    "cost_usd": 0.0582,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:52:21+00:00",
+   "type": "step",
+   "name": "Resolve: OPTIC ISCHAEMIC NEUROPATHY"
+  },
+  {
+   "t": "2026-12-11T16:52:38+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 2795,
+    "output_tokens": 2019,
+    "cache_read_tokens": 3973,
+    "cache_write_tokens": 0,
+    "calls": 1,
+    "seconds": 17.2,
+    "cost_usd": 0.0524,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:52:38+00:00",
+   "type": "verdict",
+   "pts": [
+    "OPTIC ISCHAEMIC NEUROPATHY"
+   ],
+   "final_verdict": "VALIDATED_SIGNAL",
+   "reason_code": "NONE",
+   "overrides": []
+  },
+  {
+   "t": "2026-12-11T16:52:38+00:00",
+   "type": "step",
+   "name": "Write: OPTIC ISCHAEMIC NEUROPATHY"
+  },
+  {
+   "t": "2026-12-11T16:53:10+00:00",
+   "type": "agent_done",
+   "agent": "writer",
+   "usage": {
+    "input_tokens": 11752,
+    "output_tokens": 3704,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 1137,
+    "calls": 1,
+    "seconds": 32.1,
+    "cost_usd": 0.1268,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T16:53:10+00:00",
+   "type": "grounding",
+   "pts": [
+    "OPTIC ISCHAEMIC NEUROPATHY"
+   ],
+   "passed": true,
+   "claims_checked": 18
+  }
+ ],
+ "ledger": [
+  {
+   "id": "E1",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 32,
+    "b": 38480,
+    "c": 2329,
+    "d": 18334555,
+    "ror": 6.5466,
+    "ror_lo": 4.6179,
+    "ror_hi": 9.2808,
+    "prr": 6.542,
+    "chi2": 142.7896,
+    "ic": 2.5766,
+    "ic025": 1.9869,
+    "expected": 4.9483,
+    "n_drug": 38512,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "d4a118ccaf524d2a2c749bb646a565e4454f2b0aada33b1d117fed2d6ef98d94",
+   "fetched_at": "2026-12-11T16:51:10+00:00",
+   "cached": true,
+   "prev_hash": "",
+   "hash": "f61c5bfc7aca8a816f7dd396940c89bfb2dce99fc2cc886764ac00b505868b2e"
+  },
+  {
+   "id": "E2",
+   "tool": "label_as_of",
+   "request": {
+    "drug": "semaglutide",
+    "terms": [
+     "ischemic optic neuropathy",
+     "ischaemic optic neuropathy",
+     "NAION",
+     "optic neuropathy",
+     "vision loss",
+     "blindness"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drug": "semaglutide",
+    "as_of": "2024-09-30",
+    "terms": [
+     "ischemic optic neuropathy",
+     "ischaemic optic neuropathy",
+     "NAION",
+     "optic neuropathy",
+     "vision loss",
+     "blindness"
+    ],
+    "labels_checked": [
+     {
+      "application": "NDA209637",
+      "brands": [
+       "OZEMPIC"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-09-25",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+      "matches": {},
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA213051",
+      "brands": [
+       "OZEMPIC",
+       "RYBELSUS"
+      ],
+      "forms": [
+       "TABLET"
+      ],
+      "label_date": "2024-01-25",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213051s018lbl.pdf",
+      "matches": {},
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA215256",
+      "brands": [
+       "WEGOVY",
+       "WEGOVY FLEXTOUCH",
+       "WEGOVY HD"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2024-03-08",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215256s011lbl.pdf",
+      "matches": {},
+      "boxed_warning_present": true
+     }
+    ],
+    "labels_found": 3,
+    "mentioned_in_any_label": false,
+    "note": ""
+   },
+   "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+   "as_of": "2024-09-30",
+   "evidence_date": "2024-03-08",
+   "response_sha256": "e60783db96cf62253e06f14b1e4f8c8f18d41b343cd714fb4e01e767b8dedcf9",
+   "fetched_at": "2026-12-11T16:51:18+00:00",
+   "cached": true,
+   "prev_hash": "f61c5bfc7aca8a816f7dd396940c89bfb2dce99fc2cc886764ac00b505868b2e",
+   "hash": "3c6366ed02173737e5b333a0fbac5b25c0474a3893d302cfe8885375715eaaa3"
+  },
+  {
+   "id": "E3",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "quarters": [
+     {
+      "date": "2022-12-31",
+      "n": 4,
+      "n_drug": 17175,
+      "ror": 1.753,
+      "ror_lo": 0.657,
+      "sdr": false,
+      "new_n": 4
+     },
+     {
+      "date": "2023-03-31",
+      "n": 5,
+      "n_drug": 20110,
+      "ror": 1.882,
+      "ror_lo": 0.782,
+      "sdr": false,
+      "new_n": 1
+     },
+     {
+      "date": "2023-06-30",
+      "n": 5,
+      "n_drug": 21464,
+      "ror": 1.785,
+      "ror_lo": 0.742,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2023-09-30",
+      "n": 5,
+      "n_drug": 25114,
+      "ror": 1.54,
+      "ror_lo": 0.64,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2023-12-31",
+      "n": 5,
+      "n_drug": 26681,
+      "ror": 1.454,
+      "ror_lo": 0.605,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2024-03-31",
+      "n": 5,
+      "n_drug": 30637,
+      "ror": 1.278,
+      "ror_lo": 0.531,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2024-06-30",
+      "n": 8,
+      "n_drug": 32655,
+      "ror": 1.934,
+      "ror_lo": 0.966,
+      "sdr": false,
+      "new_n": 3
+     },
+     {
+      "date": "2024-09-30",
+      "n": 32,
+      "n_drug": 38512,
+      "ror": 6.547,
+      "ror_lo": 4.618,
+      "sdr": true,
+      "new_n": 24
+     }
+    ],
+    "first_sdr_quarter": "2024-09-30"
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20221231%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "fdfc30b9835bb2cfa93610e50e688fac5ef723252faf6ba0a1cdfc3f1b5e7602",
+   "fetched_at": "2026-12-11T16:51:18+00:00",
+   "cached": true,
+   "prev_hash": "3c6366ed02173737e5b333a0fbac5b25c0474a3893d302cfe8885375715eaaa3",
+   "hash": "5ce1c6b2d7e9fcabc7b1c89e7d57c4fab131ce6f5e9edf0b6664fa011e9f384e"
+  },
+  {
+   "id": "E4",
+   "tool": "faers_case_series",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "sample": 20
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "aggregate": {
+     "sampled": 20,
+     "physician_or_hcp_reported": 11,
+     "consumer_reported": 9,
+     "serious": 20,
+     "deaths": 0,
+     "positive_dechallenge_info": 5,
+     "multiple_suspects": 2,
+     "possible_duplicates": 0
+    },
+    "cases": [
+     {
+      "report_id": "17063962",
+      "received": "20191122",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "55",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "201906"
+      ],
+      "reactions": [
+       "Blindness",
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "US-NOVOPROD-696843"
+     },
+     {
+      "report_id": "17264507",
+      "received": "20200113",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "60",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "4"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "2019"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "US-NOVOPROD-705787"
+     },
+     {
+      "report_id": "18762545",
+      "received": "20210119",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": null,
+      "hospitalisation": null,
+      "age": "69",
+      "sex": "1",
+      "suspect_drugs": [
+       "droxidopa"
+      ],
+      "concomitant_count": 9,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic atrophy",
+       "Optic ischaemic neuropathy",
+       "Eye swelling",
+       "Iris haemorrhage",
+       "Visual impairment"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "21256965",
+      "received": "20220826",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "US-NOVOPROD-951786"
+     },
+     {
+      "report_id": "22158942",
+      "received": "20230331",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": null,
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Colour blindness"
+      ],
+      "companynumb": "US-NOVOPROD-1044284"
+     },
+     {
+      "report_id": "23733981",
+      "received": "20240412",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "62",
+      "sex": "1",
+      "suspect_drugs": [
+       "leuprolide acetate"
+      ],
+      "concomitant_count": 5,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Cerebral small vessel ischaemic disease",
+       "Optic discs blurred",
+       "Inflammation",
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "US-TOLMAR, INC.-24US048217"
+     },
+     {
+      "report_id": "23805243",
+      "received": "20240502",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "80",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 9,
+      "target_actiondrug": [
+       "4"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "202211"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Blindness unilateral"
+      ],
+      "companynumb": "US-NOVOPROD-1211981"
+     },
+     {
+      "report_id": "23857433",
+      "received": "20240513",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "75",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 1,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20240311"
+      ],
+      "reactions": [
+       "Optic neuritis",
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24055501",
+      "received": "20240703",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "67",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 8,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24060610",
+      "received": "20240705",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "83",
+      "sex": "1",
+      "suspect_drugs": [
+       "amiodarone"
+      ],
+      "concomitant_count": 12,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Papilloedema",
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24061209",
+      "received": "20240705",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "48",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide",
+       "wegovy"
+      ],
+      "concomitant_count": 6,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Papilloedema",
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24084071",
+      "received": "20240711",
+      "country": "US",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "78",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 28,
+      "target_actiondrug": [
+       null
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Blindness",
+       "Therapy cessation"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24107520",
+      "received": "20240718",
+      "country": "BR",
+      "reporter_qualification": "5",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "43",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 3,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20221126"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Hypovitaminosis",
+       "Pharyngitis",
+       "Vision blurred",
+       "Dry mouth",
+       "Headache",
+       "Blood pressure decreased",
+       "Blood glucose decreased",
+       "Gastrooesophageal reflux disease",
+       "Constipation"
+      ],
+      "companynumb": "BR-NOVOPROD-1254679"
+     },
+     {
+      "report_id": "24116269",
+      "received": "20240722",
+      "country": "US",
+      "reporter_qualification": "3",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "43",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20220301"
+      ],
+      "reactions": [
+       "Blindness unilateral",
+       "Optic ischaemic neuropathy",
+       "Off label use"
+      ],
+      "companynumb": "US-NOVOPROD-1254485"
+     },
+     {
+      "report_id": "24154557",
+      "received": "20240731",
+      "country": "EU",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "42",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "4"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20230622"
+      ],
+      "reactions": [
+       "Optic atrophy",
+       "Optic ischaemic neuropathy",
+       "Papilloedema",
+       "Visual impairment",
+       "Vision blurred",
+       "Visual impairment"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24171873",
+      "received": "20240805",
+      "country": "EU",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "60",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide",
+       "sildenafil citrate"
+      ],
+      "concomitant_count": 2,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20181127"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Visual field defect",
+       "Visual impairment"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24192015",
+      "received": "20240809",
+      "country": "EU",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "1",
+      "age": "54",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "4"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20210423"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Blindness"
+      ],
+      "companynumb": null
+     },
+     {
+      "report_id": "24192029",
+      "received": "20240809",
+      "country": "BE",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "56",
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 2,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [
+       "20210621"
+      ],
+      "reactions": [
+       "Optic ischaemic neuropathy",
+       "Off label use"
+      ],
+      "companynumb": "BE-NOVOPROD-1251144"
+     },
+     {
+      "report_id": "24192117",
+      "received": "20240809",
+      "country": "DE",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": "62",
+      "sex": "1",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "5"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "DE-NOVOPROD-1264515"
+     },
+     {
+      "report_id": "24198772",
+      "received": "20240812",
+      "country": "US",
+      "reporter_qualification": "1",
+      "serious": "1",
+      "death": "2",
+      "hospitalisation": "2",
+      "age": null,
+      "sex": "2",
+      "suspect_drugs": [
+       "oral semaglutide"
+      ],
+      "concomitant_count": 0,
+      "target_actiondrug": [
+       "1"
+      ],
+      "target_rechallenge": [
+       null
+      ],
+      "target_start": [],
+      "reactions": [
+       "Optic ischaemic neuropathy"
+      ],
+      "companynumb": "US-NOVOPROD-1265569"
+     }
+    ]
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=20",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "c373f2d636905a8a762bd9d55d79272f544d9dbef7aea2e95e3d3c4c68d2eebe",
+   "fetched_at": "2026-12-11T16:51:18+00:00",
+   "cached": true,
+   "prev_hash": "5ce1c6b2d7e9fcabc7b1c89e7d57c4fab131ce6f5e9edf0b6664fa011e9f384e",
+   "hash": "522796c8995a2f76d537207624a1919b5395eb19c42e36d968b17c24a9939cf9"
+  },
+  {
+   "id": "E5",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 0,
+    "b": 0,
+    "c": 2361,
+    "d": 18373035,
+    "ror": null,
+    "ror_lo": null,
+    "ror_hi": null,
+    "prr": null,
+    "chi2": null,
+    "ic": 0.0,
+    "ic025": -10.3238,
+    "expected": 0.0,
+    "n_drug": 0,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22dulaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "b08b5f00e1fee8a8d2887595e44d78b7248c2ce518e52c48b4e290f0af33c0e0",
+   "fetched_at": "2026-12-11T16:51:26+00:00",
+   "cached": false,
+   "prev_hash": "522796c8995a2f76d537207624a1919b5395eb19c42e36d968b17c24a9939cf9",
+   "hash": "4b4cadb3ab86223f6ceeaf62d636222ee63fb79b5d87b40af8d12b5119ea7890"
+  },
+  {
+   "id": "E6",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 9,
+    "b": 46794,
+    "c": 2352,
+    "d": 18326241,
+    "ror": 1.4986,
+    "ror_lo": 0.7787,
+    "ror_hi": 2.884,
+    "prr": 1.4985,
+    "chi2": 1.0308,
+    "ic": 0.5445,
+    "ic025": -0.5945,
+    "expected": 6.0136,
+    "n_drug": 46803,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22liraglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "b2a21ca421a4c0a63e623cf2d9feb8d0ba5083fca7d1afa0eff8799f8f221910",
+   "fetched_at": "2026-12-11T16:51:28+00:00",
+   "cached": false,
+   "prev_hash": "4b4cadb3ab86223f6ceeaf62d636222ee63fb79b5d87b40af8d12b5119ea7890",
+   "hash": "494ff53e6ce55b635117cfcc33a45c6d92e88b9994a60487f5ac1c247f27319d"
+  },
+  {
+   "id": "E7",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "tirzepatide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "tirzepatide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 0,
+    "b": 0,
+    "c": 2361,
+    "d": 18373035,
+    "ror": null,
+    "ror_lo": null,
+    "ror_hi": null,
+    "prr": null,
+    "chi2": null,
+    "ic": 0.0,
+    "ic025": -10.3238,
+    "expected": 0.0,
+    "n_drug": 0,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22tirzepatide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "b08b5f00e1fee8a8d2887595e44d78b7248c2ce518e52c48b4e290f0af33c0e0",
+   "fetched_at": "2026-12-11T16:51:29+00:00",
+   "cached": false,
+   "prev_hash": "494ff53e6ce55b635117cfcc33a45c6d92e88b9994a60487f5ac1c247f27319d",
+   "hash": "5d8acd2ecba1d6b2f72a7db5e93e1454c2182540654b53120aed03a56a6aa651"
+  },
+  {
+   "id": "E8",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "empagliflozin"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "empagliflozin"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "a": 6,
+    "b": 54539,
+    "c": 2355,
+    "d": 18318496,
+    "ror": 0.8557,
+    "ror_lo": 0.384,
+    "ror_hi": 1.9068,
+    "prr": 0.8558,
+    "chi2": 0.037,
+    "ic": -0.2081,
+    "ic025": -1.6231,
+    "expected": 7.0083,
+    "n_drug": 54545,
+    "n_event": 2361,
+    "n_total": 18375396,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22empagliflozin%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20240930%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "48261518bf9dbfbe52a0b837e35f0e8c22773865f4153f9dd73a24def2a1670a",
+   "fetched_at": "2026-12-11T16:51:32+00:00",
+   "cached": false,
+   "prev_hash": "5d8acd2ecba1d6b2f72a7db5e93e1454c2182540654b53120aed03a56a6aa651",
+   "hash": "879c746899efdd37d42161553c12e170a993f573049872cadc824d4b39e88437"
+  },
+  {
+   "id": "E9",
+   "tool": "comparator_summary",
+   "request": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "comparators": [
+     "dulaglutide",
+     "liraglutide",
+     "tirzepatide",
+     "empagliflozin"
+    ]
+   },
+   "summary": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "comparators": [
+     {
+      "drug": "dulaglutide",
+      "evidence_id": "E5",
+      "n": 0,
+      "ror": null,
+      "ror_lo": null,
+      "sdr": false
+     },
+     {
+      "drug": "liraglutide",
+      "evidence_id": "E6",
+      "n": 9,
+      "ror": 1.4986,
+      "ror_lo": 0.7787,
+      "sdr": false
+     },
+     {
+      "drug": "tirzepatide",
+      "evidence_id": "E7",
+      "n": 0,
+      "ror": null,
+      "ror_lo": null,
+      "sdr": false
+     },
+     {
+      "drug": "empagliflozin",
+      "evidence_id": "E8",
+      "n": 6,
+      "ror": 0.8557,
+      "ror_lo": 0.384,
+      "sdr": false
+     }
+    ]
+   },
+   "source_url": "https://api.fda.gov/drug/event.json",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "98811e1d128de90bd9a3a4fc49d80a553a2ffb06fcd8dd7b84f0f566a697712e",
+   "fetched_at": "2026-12-11T16:51:32+00:00",
+   "cached": false,
+   "prev_hash": "879c746899efdd37d42161553c12e170a993f573049872cadc824d4b39e88437",
+   "hash": "4720caad7557326c59f2fa1bb897c1a6394806afb60dfbfe595acf72d8c78917"
+  },
+  {
+   "id": "E10",
+   "tool": "literature_as_of",
+   "request": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\" OR \"ischaemic optic neuropathy\")",
+    "as_of": "2024-09-30",
+    "max_results": 10
+   },
+   "summary": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\" OR \"ischaemic optic neuropathy\")",
+    "as_of": "2024-09-30",
+    "total_hits": 5,
+    "papers": [
+     {
+      "pmid": "38958939",
+      "title": "Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide.",
+      "journal": "JAMA Ophthalmol",
+      "pubdate": "2024 Aug 1",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Hathaway JT",
+      "pubtype": [
+       "Journal Article"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38958939/"
+     },
+     {
+      "pmid": "39163055",
+      "title": "Nonarteritic Anterior Ischemic Optic Neuropathy and Semaglutide: What is This All About?",
+      "journal": "J Assoc Physicians India",
+      "pubdate": "2024 Aug",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Singh AK",
+      "pubtype": [
+       "Editorial"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39163055/"
+     },
+     {
+      "pmid": "38958953",
+      "title": "Semaglutide and Nonarteritic Anterior Ischemic Optic Neuropathy.",
+      "journal": "JAMA Ophthalmol",
+      "pubdate": "2024 Aug 1",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Mollan SP",
+      "pubtype": [
+       "Journal Article",
+       "Research Support, Non-U.S. Gov't",
+       "Comment"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38958953/"
+     },
+     {
+      "pmid": "39080859",
+      "title": "Real-World Evidence Assessment of the Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide.",
+      "journal": "J Diabetes Sci Technol",
+      "pubdate": "2024 Nov",
+      "epubdate": "2024 Jul 30",
+      "available_from": "2024-07-30",
+      "first_author": "Klonoff DC",
+      "pubtype": [
+       "Letter"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39080859/"
+     }
+    ]
+   },
+   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=semaglutide+AND+%28NAION+OR+%22ischemic+optic+neuropathy%22+OR+%22ischaemic+optic+neuropathy%22%29&retmode=json&retmax=50&datetype=edat&mindate=1900%2F01%2F01&maxdate=2024%2F09%2F30&sort=relevance",
+   "as_of": "2024-09-30",
+   "evidence_date": "2024-08-01",
+   "response_sha256": "a5c7fc99881ea1a38e9b2bb92c7b7204bb2b69483ea2732dd9161f5a16a70f39",
+   "fetched_at": "2026-12-11T16:51:35+00:00",
+   "cached": false,
+   "prev_hash": "4720caad7557326c59f2fa1bb897c1a6394806afb60dfbfe595acf72d8c78917",
+   "hash": "20b3a1172dd6e93ab8265f10d9e5c7e09c6b13a85e72eb11c7ff75b608a9f6ff"
+  },
+  {
+   "id": "E11",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "as_of": "2024-09-30",
+    "quarters": [
+     {
+      "date": "2022-12-31",
+      "n": 4,
+      "n_drug": 17175,
+      "ror": 1.753,
+      "ror_lo": 0.657,
+      "sdr": false,
+      "new_n": 4
+     },
+     {
+      "date": "2023-03-31",
+      "n": 5,
+      "n_drug": 20110,
+      "ror": 1.882,
+      "ror_lo": 0.782,
+      "sdr": false,
+      "new_n": 1
+     },
+     {
+      "date": "2023-06-30",
+      "n": 5,
+      "n_drug": 21464,
+      "ror": 1.785,
+      "ror_lo": 0.742,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2023-09-30",
+      "n": 5,
+      "n_drug": 25114,
+      "ror": 1.54,
+      "ror_lo": 0.64,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2023-12-31",
+      "n": 5,
+      "n_drug": 26681,
+      "ror": 1.454,
+      "ror_lo": 0.605,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2024-03-31",
+      "n": 5,
+      "n_drug": 30637,
+      "ror": 1.278,
+      "ror_lo": 0.531,
+      "sdr": false,
+      "new_n": 0
+     },
+     {
+      "date": "2024-06-30",
+      "n": 8,
+      "n_drug": 32655,
+      "ror": 1.934,
+      "ror_lo": 0.966,
+      "sdr": false,
+      "new_n": 3
+     },
+     {
+      "date": "2024-09-30",
+      "n": 32,
+      "n_drug": 38512,
+      "ror": 6.547,
+      "ror_lo": 4.618,
+      "sdr": true,
+      "new_n": 24
+     }
+    ],
+    "first_sdr_quarter": "2024-09-30"
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20221231%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": null,
+   "response_sha256": "fdfc30b9835bb2cfa93610e50e688fac5ef723252faf6ba0a1cdfc3f1b5e7602",
+   "fetched_at": "2026-12-11T16:52:12+00:00",
+   "cached": true,
+   "prev_hash": "20b3a1172dd6e93ab8265f10d9e5c7e09c6b13a85e72eb11c7ff75b608a9f6ff",
+   "hash": "2c8031c9be2b44ce7ba0a5742908ee1d97a1e89b01f91cb934fe81ee6660603e"
+  },
+  {
+   "id": "E12",
+   "tool": "spike_test",
+   "request": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "event_date": "2024-07-03"
+   },
+   "summary": {
+    "pts": [
+     "OPTIC ISCHAEMIC NEUROPATHY"
+    ],
+    "event_date": "2024-07-03",
+    "trend_evidence": "E11",
+    "mean_new_reports_per_quarter_before": 0.67,
+    "mean_new_reports_per_quarter_after": 24.0,
+    "after_to_before_ratio": 36.0,
+    "quarters_before": 6,
+    "quarters_after": 1
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22OPTIC+ISCHAEMIC+NEUROPATHY%22%29+AND+receivedate%3A%5B20040101+TO+20221231%5D&limit=1",
+   "as_of": "2024-09-30",
+   "evidence_date": "2024-07-03",
+   "response_sha256": "39cceb290010ed5996154832be897fae9b5f2847e5ae5f79e20f3ec8c0589737",
+   "fetched_at": "2026-12-11T16:52:12+00:00",
+   "cached": false,
+   "prev_hash": "2c8031c9be2b44ce7ba0a5742908ee1d97a1e89b01f91cb934fe81ee6660603e",
+   "hash": "7fe147023b372078579fcf94450995ca20adac63418ef8081e33b2d4b9d15334"
+  },
+  {
+   "id": "E13",
+   "tool": "literature_as_of",
+   "request": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\")",
+    "as_of": "2024-09-30",
+    "max_results": 10
+   },
+   "summary": {
+    "query": "semaglutide AND (NAION OR \"ischemic optic neuropathy\")",
+    "as_of": "2024-09-30",
+    "total_hits": 4,
+    "papers": [
+     {
+      "pmid": "38958939",
+      "title": "Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide.",
+      "journal": "JAMA Ophthalmol",
+      "pubdate": "2024 Aug 1",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Hathaway JT",
+      "pubtype": [
+       "Journal Article"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38958939/"
+     },
+     {
+      "pmid": "39163055",
+      "title": "Nonarteritic Anterior Ischemic Optic Neuropathy and Semaglutide: What is This All About?",
+      "journal": "J Assoc Physicians India",
+      "pubdate": "2024 Aug",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Singh AK",
+      "pubtype": [
+       "Editorial"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39163055/"
+     },
+     {
+      "pmid": "38958953",
+      "title": "Semaglutide and Nonarteritic Anterior Ischemic Optic Neuropathy.",
+      "journal": "JAMA Ophthalmol",
+      "pubdate": "2024 Aug 1",
+      "epubdate": "",
+      "available_from": "2024-08-01",
+      "first_author": "Mollan SP",
+      "pubtype": [
+       "Journal Article",
+       "Research Support, Non-U.S. Gov't",
+       "Comment"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38958953/"
+     },
+     {
+      "pmid": "39080859",
+      "title": "Real-World Evidence Assessment of the Risk of Nonarteritic Anterior Ischemic Optic Neuropathy in Patients Prescribed Semaglutide.",
+      "journal": "J Diabetes Sci Technol",
+      "pubdate": "2024 Nov",
+      "epubdate": "2024 Jul 30",
+      "available_from": "2024-07-30",
+      "first_author": "Klonoff DC",
+      "pubtype": [
+       "Letter"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39080859/"
+     }
+    ]
+   },
+   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=semaglutide+AND+%28NAION+OR+%22ischemic+optic+neuropathy%22%29&retmode=json&retmax=50&datetype=edat&mindate=1900%2F01%2F01&maxdate=2024%2F09%2F30&sort=relevance",
+   "as_of": "2024-09-30",
+   "evidence_date": "2024-08-01",
+   "response_sha256": "717808db5df2de818882062ca6e8fd301e4d4b5b1b3bff562dc1fc986b32f4f6",
+   "fetched_at": "2026-12-11T16:52:12+00:00",
+   "cached": true,
+   "prev_hash": "7fe147023b372078579fcf94450995ca20adac63418ef8081e33b2d4b9d15334",
+   "hash": "53cf3e24df71b151e915329d16f6a8c761c240280f848e65dfc723b1ff8a3eb9"
+  }
+ ],
+ "usage": {
+  "input_tokens": 27035,
+  "output_tokens": 9379,
+  "cache_read_tokens": 10064,
+  "cost_usd": 0.334,
+  "agent_seconds": 107.8
+ },
+ "decision": null,
+ "error": null,
+ "created_at": "2026-12-11T16:51:10+00:00",
+ "updated_at": "2026-12-11T16:53:10+00:00"
+}

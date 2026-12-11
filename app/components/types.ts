@@ -67,6 +67,8 @@ export type Run = {
   decision: { reviewer: string; decision: string; note: string; at: string; ledger_head: string } | null;
   error: string | null;
   busy?: boolean;
+  replay_of?: string;
+  created_at?: string;
 };
 
 export type Sample = {

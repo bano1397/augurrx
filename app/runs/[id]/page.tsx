@@ -62,7 +62,10 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
     <div className="space-y-6">
       <header className="flex flex-wrap items-end gap-x-6 gap-y-2">
         <div>
-          <p className="text-sm text-muted">Investigation {run.id}{run.blinded ? " · blinded mode" : ""}</p>
+          <p className="text-sm text-muted">
+            Investigation {run.id}{run.blinded ? " · blinded mode" : ""}
+            {run.replay_of && <> · replay of saved real run <span className="font-mono">{run.replay_of}</span> (recorded {run.created_at?.slice(0, 10)}, no new AI calls)</>}
+          </p>
           <h1 className="text-3xl font-semibold capitalize tracking-tight">{run.drugs.join(", ")}</h1>
         </div>
         <AsOf date={run.as_of} />
