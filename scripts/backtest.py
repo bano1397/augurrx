@@ -152,8 +152,9 @@ def run_agent(n: int) -> None:
         raise SystemExit("ANTHROPIC_API_KEY is not set")
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     pairs = _select_agent_pairs(n)
-    cases, cost = [], 0.0
-    for p in pairs:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(p: dict) -> dict:
         slug = f'{p["drug"]}-{p["event"]}'.lower().replace(" ", "-").replace("/", "-")[:60]
         path = RUNS_DIR / f"{slug}.json"
         if path.exists():
@@ -168,11 +169,14 @@ def run_agent(n: int) -> None:
             path.write_text(json.dumps(run, default=str))
         c = run["candidates"][0] if run["candidates"] else {}
         verdict = c.get("verdict", {}).get("final_verdict", "FAILED")
-        cost += run["usage"]["cost_usd"]
-        cases.append({"drug": p["drug"], "event": p["event"], "truth": p["truth"], "sdr": p["sdr5"], "n": p["n"],
-                      "verdict": verdict, "reason": c.get("verdict", {}).get("reason_code", run.get("error") or ""),
-                      "cost_usd": run["usage"]["cost_usd"]})
         print(f'{p["truth"]} {p["drug"]:15} {p["event"][:30]:30} sdr={p["sdr5"]} -> {verdict}  ${run["usage"]["cost_usd"]:.2f}', flush=True)
+        return {"drug": p["drug"], "event": p["event"], "truth": p["truth"], "sdr": p["sdr5"], "n": p["n"],
+                "verdict": verdict, "reason": c.get("verdict", {}).get("reason_code", run.get("error") or ""),
+                "cost_usd": run["usage"]["cost_usd"], "run_file": f"data/backtest/runs/{slug}.json"}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        cases = list(pool.map(one, pairs))
+    cost = sum(c["cost_usd"] for c in cases)
     pred = lambda v: True if v == "VALIDATED_SIGNAL" else (None if v in ("NEEDS_MORE_DATA", "FAILED") else False)  # noqa: E731
     agent_rows = [(c["truth"], pred(c["verdict"])) for c in cases]
     d = load()
