@@ -78,5 +78,7 @@ export type Sample = {
   drugs: string[];
   as_of: string;
   focus_pts: string[][];
-  outcome: { truth: string; summary: string; date: string; source: string };
 };
+
+// Revealed only after a human decision: GET /api/samples/{id}/outcome?run_id=...
+export type Outcome = { truth: "positive" | "negative" | string; summary: string; date: string; source: string };

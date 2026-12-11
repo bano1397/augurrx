@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Abbr } from "../components/Abbr";
+import { reasonLabel, titleCaseKeepAcronyms, verdictLabel } from "../components/format";
 
-type Metrics = { sensitivity: number | null; specificity: number | null; ppv: number | null; tp: number; fn: number; fp: number; tn: number; undecided?: number };
+type CI = [number, number];
+type Metrics = {
+  sensitivity: number | null; specificity: number | null; ppv: number | null; tp: number; fn: number; fp: number; tn: number; undecided?: number;
+  ci?: Partial<Record<"sensitivity" | "specificity" | "ppv", CI | null>>;
+};
 type Result = {
   generated_at: string;
   reference: string;
@@ -41,6 +47,12 @@ export default function Backtest() {
       {err && <p className="rounded-lg bg-signal-soft p-4 text-sm text-signal">{err}</p>}
       {data && (
         <>
+          {data.agent && <Takeaway e={data.agent} />}
+          <p className="max-w-3xl text-sm text-muted">
+            <strong className="text-ink">How to read the numbers.</strong> <em>Sensitivity</em>: share of real side effects the method kept
+            flagged. <em>Specificity</em>: share of non-side-effects it correctly cleared. <em>PPV</em>: share of its alerts that turned out
+            real. <span className="num">TP/FN/FP/TN</span>: real signals caught / missed, false alarms raised / correctly cleared.
+          </p>
           <section className="grid gap-4 lg:grid-cols-3">
             <ScoreCard title="Statistics only" subtitle={`${data.baseline.rule} · ${data.baseline.n_pairs} pairs · as of ${data.baseline.as_of}`} m={data.baseline.metrics} />
             {data.agent && (
@@ -56,7 +68,9 @@ export default function Backtest() {
           </section>
           <p className="max-w-3xl text-sm text-muted">
             Read it like a safety team would: statistics raise alerts; AugurRx clears the false ones (specificity) and keeps real ones
-            under review. &ldquo;Stats&rdquo; under each figure is the statistical rule on the <em>same</em> pairs. The reference set uses
+            under review. &ldquo;Stats&rdquo; under each figure is the statistical rule on the <em>same</em> pairs. The held-out subsets
+            deliberately oversample statistical false alarms (pairs where the <Abbr k="SDR" /> rule fires but no label change followed), so
+            their absolute numbers differ from the {data.baseline.n_pairs}-pair statistics-only baseline. The reference set uses
             2013 FDA label changes; some of these updated warnings that already existed (e.g. bradycardia was already in the 2012
             lacosamide label AugurRx retrieved), which AugurRx reports as already labelled — and which this scoring counts as a miss.
           </p>
@@ -75,9 +89,9 @@ export default function Backtest() {
                       <tr key={e.tag} className="border-b border-line last:border-0 align-top">
                         <td className="p-3 font-mono">{e.tag}</td>
                         <td className="num p-3">{e.n_pairs}</td>
-                        <td className="num p-3 font-mono">{tri(e.metrics_follow_up)}</td>
-                        <td className="num p-3 font-mono">{tri(e.metrics)}</td>
-                        <td className="num p-3 font-mono">{tri(e.baseline_on_same_pairs)}</td>
+                        <td className="num p-3 font-mono"><Tri m={e.metrics_follow_up} /></td>
+                        <td className="num p-3 font-mono"><Tri m={e.metrics} /></td>
+                        <td className="num p-3 font-mono"><Tri m={e.baseline_on_same_pairs} /></td>
                         <td className="num p-3 font-mono">${e.cost_usd.toFixed(2)}</td>
                         <td className="p-3 text-muted">{EVAL_NOTES[e.tag] ?? ""}</td>
                       </tr>
@@ -102,7 +116,7 @@ export default function Backtest() {
                   <tbody>
                     {data.curated.map((c) => (
                       <tr key={c.id} className="border-b border-line last:border-0 align-top">
-                        <td className="p-3"><strong className="capitalize">{c.drug}</strong><br /><span className="text-muted">{c.event}</span></td>
+                        <td className="p-3"><strong className="capitalize">{c.drug}</strong><br /><span className="text-muted">{titleCaseKeepAcronyms(c.event)}</span></td>
                         <td className="p-3">{c.action}<br /><span className="num font-mono text-xs text-muted">{c.action_date} · {c.truth}</span></td>
                         <td className="num p-3 font-mono">{c.first_sdr ?? "none"}</td>
                         <td className="num p-3 font-mono">{c.lead_months != null ? `${c.lead_months} mo` : "—"}</td>
@@ -151,10 +165,10 @@ export default function Backtest() {
                   <tbody>
                     {data.agent.cases.map((c, i) => (
                       <tr key={i} className="border-b border-line last:border-0">
-                        <td className="p-3">{c.drug}</td><td className="p-3">{c.event}</td>
+                        <td className="p-3">{c.drug}</td><td className="p-3">{titleCaseKeepAcronyms(c.event)}</td>
                         <td className="p-3">{c.truth ? "label change" : "negative control"}</td>
                         <td className="p-3">{c.sdr ? "signal" : "no signal"}</td>
-                        <td className="p-3">{c.verdict.replaceAll("_", " ").toLowerCase()}{c.reason !== "NONE" ? ` (${c.reason})` : ""}</td>
+                        <td className="p-3">{verdictLabel(c.verdict)}{c.reason !== "NONE" ? <span className="text-muted"> ({reasonLabel(c.reason).toLowerCase()})</span> : ""}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -168,8 +182,43 @@ export default function Backtest() {
   );
 }
 
-function tri(m?: Metrics) {
-  return m ? `${pct(m.sensitivity)} / ${pct(m.specificity)} / ${pct(m.ppv)}` : "—";
+function ciText(ci?: CI | null) {
+  return ci && ci.length === 2 ? `${pct(ci[0])}–${pct(ci[1])}` : "";
+}
+
+function Takeaway({ e }: { e: Evaluation }) {
+  const fu = e.metrics_follow_up ?? e.metrics;
+  const base = e.baseline_on_same_pairs;
+  // Statistical false alarms: the SDR rule fired but regulators made no label change.
+  const alarms = e.cases.filter((c) => c.sdr && !c.truth);
+  const cleared = alarms.filter((c) => c.verdict === "NOT_A_NEW_SIGNAL").length;
+  const clearedText = alarms.length
+    ? cleared === alarms.length ? `cleared all ${alarms.length} statistical false alarms` : `cleared ${cleared} of ${alarms.length} statistical false alarms`
+    : "screened every case";
+  return (
+    <section aria-label="Headline result" className="rounded-xl border-2 border-signal bg-signal-soft p-5">
+      <p className="text-lg font-medium leading-snug">
+        On <span className="num">{e.n_pairs}</span> held-out cases, AugurRx {clearedText} (<span className="num">{pct(fu.specificity)}</span> specificity
+        vs <span className="num">{pct(base.specificity)}</span> for statistics) while keeping <span className="num">{pct(fu.sensitivity)}</span> of
+        real signals under review.
+      </p>
+    </section>
+  );
+}
+
+function Tri({ m }: { m?: Metrics }) {
+  if (!m) return <>—</>;
+  const ci = m.ci;
+  return (
+    <>
+      {pct(m.sensitivity)} / {pct(m.specificity)} / {pct(m.ppv)}
+      {ci && (ci.sensitivity || ci.specificity || ci.ppv) && (
+        <span className="block text-[11px] text-muted">
+          95% CI {ciText(ci.sensitivity) || "—"} / {ciText(ci.specificity) || "—"} / {ciText(ci.ppv) || "—"}
+        </span>
+      )}
+    </>
+  );
 }
 
 function pct(x: number | null | undefined) {
@@ -187,6 +236,7 @@ function ScoreCard({ title, subtitle, m, compare }: { title: string; subtitle: s
           <div key={k}>
             <dt className="text-xs text-muted">{label}</dt>
             <dd className="num font-mono text-2xl">{pct(m[k] as number | null)}</dd>
+            {m.ci?.[k as "sensitivity"] && <dd className="num font-mono text-[11px] text-muted">95% CI {ciText(m.ci[k as "sensitivity"])}</dd>}
             {compare && <dd className="num font-mono text-xs text-muted">stats: {pct(compare[k] as number | null)}</dd>}
           </div>
         ))}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { Abbr } from "./components/Abbr";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main id="main" className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <footer className="mx-auto max-w-6xl px-4 pb-10 pt-4 text-xs leading-relaxed text-muted">
-          Decision support for drug-safety professionals, not medical advice. FAERS data via openFDA: &ldquo;Do not rely on
+          Decision support for drug-safety professionals, not medical advice. <Abbr k="FAERS" /> data via openFDA: &ldquo;Do not rely on
           openFDA to make decisions regarding medical care.&rdquo; Spontaneous reports cannot establish causality. MIT licensed ·
           Built by Shehar Bano for Agent Stack 48.
         </footer>

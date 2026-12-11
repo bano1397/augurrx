@@ -5,6 +5,18 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Sample } from "./components/types";
 import { VerdictChip } from "./components/VerdictChip";
+import { Abbr } from "./components/Abbr";
+import { capitalize, humanDate } from "./components/format";
+
+// Neutral titles: the card must not hint at what regulators later decided.
+const SAMPLE_TITLES: Record<string, string> = {
+  naion: "Semaglutide & sudden vision loss (NAION)",
+  thyroid: "Semaglutide & thyroid cancer",
+  suicidality: "Semaglutide & suicidal thoughts",
+};
+const STATUS_TEXT: Record<string, string> = {
+  SCREEN: "screening", INVESTIGATE: "investigating", AWAIT_HUMAN: "awaiting decision", DONE: "decided", FAILED: "stopped",
+};
 
 type SampleWithRun = Sample & { saved_run_id?: string | null };
 type RunRow = { id: string; status: string; label: string | null; drugs: string[]; as_of: string; verdicts: (string | null)[] };
@@ -18,6 +30,7 @@ export default function Home() {
   const [event, setEvent] = useState("");
   const [blinded, setBlinded] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [opening, setOpening] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
@@ -52,16 +65,21 @@ export default function Home() {
             literature and case reports, lets a Skeptic agent attack it, and writes a report where every number is traced
             to its source. Then a human decides.
           </p>
+          <p className="mt-4 max-w-xl border-l-2 border-signal pl-3 text-sm font-medium">
+            Flagged the Ozempic vision-loss signal 8 months before Europe&rsquo;s regulator · cleared all 6 statistical false alarms
+            in a held-out backtest.{" "}
+            <Link href="/backtest" className="whitespace-nowrap font-normal text-accent underline underline-offset-2">See the backtest</Link>
+          </p>
         </div>
         <ol className="space-y-2 rounded-xl border border-line bg-card p-5 text-sm" aria-label="How it works">
           {[
-            ["Detect", "Deterministic statistics (ROR, PRR, IC) on FAERS, point-in-time"],
+            ["Detect", <>Deterministic statistics (<Abbr k="ROR" />, <Abbr k="PRR" />, IC) on <Abbr k="FAERS" />, point-in-time</>],
             ["Validate", "Claude agent checks label, literature, cases, confounders"],
             ["Challenge", "Skeptic agent hunts for notoriety, confounding, bias"],
             ["Prove", "Every claim grounded in a hash-chained evidence ledger"],
             ["Decide", "A human approves or rejects; then reveal what regulators did"],
           ].map(([t, d], i) => (
-            <li key={t} className="flex gap-3">
+            <li key={String(t)} className="flex gap-3">
               <span className="num mt-0.5 font-mono text-xs text-muted">0{i + 1}</span>
               <span><strong>{t}.</strong> <span className="text-muted">{d}</span></span>
             </li>
@@ -77,27 +95,38 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-3">
           {samples.map((s) => (
             <article key={s.id} className="flex flex-col rounded-xl border border-line bg-card p-5">
-              <h3 className="font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm text-muted">{s.subtitle}</p>
+              <h3 className="font-semibold">{SAMPLE_TITLES[s.id] ?? s.title}</h3>
+              <p className="mt-1 text-sm text-muted">
+                Data frozen at <span className="num">{humanDate(s.as_of)}</span>. Was it a real side effect? You decide, then see.
+              </p>
               <div className="mt-auto flex flex-wrap gap-2 pt-4">
                 {s.saved_run_id && (
                   <button
                     disabled={busy}
+                    aria-busy={opening === s.id}
                     onClick={async () => {
                       setBusy(true);
-                      const r = await fetch(`/api/samples/${s.id}/open`, { method: "POST" });
-                      if (r.ok) router.push(`/runs/${(await r.json()).id}`);
-                      else { setErr("Saved run unavailable — try Run live."); setBusy(false); }
+                      setOpening(s.id);
+                      setErr(null);
+                      try {
+                        const r = await fetch(`/api/samples/${s.id}/open`, { method: "POST" });
+                        if (!r.ok) throw new Error();
+                        router.push(`/runs/${(await r.json()).id}`);
+                      } catch {
+                        setErr("Saved run unavailable — try Run live.");
+                        setBusy(false);
+                        setOpening(null);
+                      }
                     }}
                     className="rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper disabled:opacity-50"
                   >
-                    Open saved real run (instant)
+                    {opening === s.id ? "Opening…" : "Open the real investigation (instant)"}
                   </button>
                 )}
                 <button
                   disabled={busy}
                   onClick={() => start({ drugs: s.drugs, as_of: s.as_of, focus_pts: s.focus_pts, screen: false, sample_id: s.id })}
-                  className="rounded-lg border border-line px-3 py-2 text-sm font-medium hover:bg-paper disabled:opacity-50"
+                  className="rounded-lg border border-field px-3 py-2 text-sm font-medium hover:bg-paper disabled:opacity-50"
                 >
                   Run live (~3–5 min)
                 </button>
@@ -121,24 +150,24 @@ export default function Home() {
           <label className="text-sm">
             <span className="mb-1 block font-medium">Drug (generic name)</span>
             <input value={drug} onChange={(e) => setDrug(e.target.value)} required maxLength={60}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
+              className="w-full rounded-lg border border-field bg-paper px-3 py-2" />
           </label>
           <label className="text-sm">
             <span className="mb-1 block font-medium">As of date</span>
             <input type="date" value={asOf} min="2005-01-01" onChange={(e) => setAsOf(e.target.value)} required
-              className="num w-full rounded-lg border border-line bg-paper px-3 py-2" />
+              className="num w-full rounded-lg border border-field bg-paper px-3 py-2" />
           </label>
           <label className="text-sm">
             <span className="mb-1 block font-medium">Event (optional MedDRA term)</span>
             <input value={event} onChange={(e) => setEvent(e.target.value)} placeholder="Leave empty to screen all"
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
+              className="w-full rounded-lg border border-field bg-paper px-3 py-2" />
           </label>
           <div className="flex flex-col justify-end gap-2 text-sm">
             <label className="flex items-center gap-2">
-              <input type="checkbox" checked={blinded} onChange={(e) => setBlinded(e.target.checked)} />
+              <input type="checkbox" checked={blinded} onChange={(e) => setBlinded(e.target.checked)} className="h-4 w-4 accent-signal" />
               Blinded mode (hide names from the AI)
             </label>
-            <button disabled={busy} className="rounded-lg bg-signal px-4 py-2 font-medium text-white disabled:opacity-50">
+            <button disabled={busy} aria-busy={busy} className="rounded-lg bg-signal px-4 py-2 font-medium text-on-fill disabled:opacity-50">
               {busy ? "Starting…" : "Investigate"}
             </button>
           </div>
@@ -154,9 +183,9 @@ export default function Home() {
             {recent.map((r) => (
               <li key={r.id}>
                 <Link href={`/runs/${r.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm hover:bg-paper">
-                  <span className="font-medium">{r.drugs.join(", ")}</span>
+                  <span className="font-medium">{capitalize(r.drugs.join(", "))}</span>
                   <span className="num font-mono text-muted">as of {r.as_of}</span>
-                  <span className="ml-auto text-xs text-muted">{r.status.replace("_", " ").toLowerCase()}</span>
+                  <span className="ml-auto text-xs text-muted">{STATUS_TEXT[r.status] ?? r.status.replaceAll("_", " ").toLowerCase()}</span>
                   {r.verdicts.filter(Boolean).map((v, i) => <VerdictChip key={i} v={v!} />)}
                 </Link>
               </li>

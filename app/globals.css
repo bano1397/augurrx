@@ -5,6 +5,8 @@
   --color-paper: #f7f5f0;
   --color-card: #ffffff;
   --color-line: #e3ded3;
+  --color-field: #857f73; /* form control borders: >= 3:1 against card and paper */
+  --color-on-fill: #ffffff; /* text on bg-signal / bg-validated buttons */
   --color-muted: #5d6675;
   --color-signal: #b45309;
   --color-signal-soft: #fef3c7;
@@ -25,6 +27,8 @@
     --color-paper: #0d1420;
     --color-card: #141d2b;
     --color-line: #263246;
+    --color-field: #66768d;
+    --color-on-fill: #0d1420;
     --color-muted: #9aa6b8;
     --color-signal: #f59e0b;
     --color-signal-soft: #3b2a0b;
@@ -39,7 +43,7 @@
 }
 
 html { background: var(--color-paper); color: var(--color-ink); }
-body { font-feature-settings: "tnum" 1, "cv11" 1; }
+body { font-feature-settings: "cv11" 1; }
 .num { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

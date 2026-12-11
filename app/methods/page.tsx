@@ -1,3 +1,5 @@
+import { Abbr } from "../components/Abbr";
+
 export const metadata = { title: "Methods & limits — AugurRx" };
 
 export default function Methods() {
@@ -17,7 +19,7 @@ export default function Methods() {
       <section>
         <h2 className="text-xl font-semibold">Point-in-time data (the temporal firewall)</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
-          <li><strong>FAERS</strong> (openFDA): every count is restricted to reports with <code>receivedate ≤ as-of</code>.</li>
+          <li><strong><Abbr k="FAERS" /></strong> (openFDA): every count is restricted to reports with <code>receivedate ≤ as-of</code>.</li>
           <li><strong>US labels</strong>: the latest Drugs@FDA label PDF dated on or before the as-of date, for every application of the drug.</li>
           <li><strong>Literature</strong>: PubMed records added on or before the as-of date; papers whose earliest known date is later are dropped.</li>
           <li>Tools are bound to the run&rsquo;s date — the AI cannot request a later one — and the grounding check rejects any report that mentions a later date or cites later evidence.</li>
