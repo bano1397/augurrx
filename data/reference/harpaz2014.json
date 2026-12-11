@@ -1,0 +1,2362 @@
+{
+ "source": "Harpaz R. et al. A time-indexed reference standard of adverse drug reactions. Sci Data 1, 140043 (2014). Data: figshare collection 1133904, CC0.",
+ "pairs": [
+  {
+   "drug": "Pantoprazole",
+   "event": "Taste disorders",
+   "truth": 1,
+   "pts_narrow": [
+    "Ageusia",
+    "Dysgeusia",
+    "Hypogeusia",
+    "Hypergeusia"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Pantoprazole",
+   "event": "Hematopoietic disorders",
+   "truth": 1,
+   "pts_narrow": [
+    "Agranulocytosis",
+    "Aplastic anaemia",
+    "Bone marrow failure",
+    "Febrile bone marrow aplasia",
+    "Febrile neutropenia",
+    "Neutropenic colitis",
+    "Neutropenic infection",
+    "Neutropenic sepsis",
+    "Pancytopenia",
+    "Panmyelopathy",
+    "Pure white cell aplasia"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Dalfampridine",
+   "event": "Anaphylaxis",
+   "truth": 1,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "Anaphylaxis",
+   "truth": 1,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Ketoconazole",
+   "event": "Anaphylaxis",
+   "truth": 1,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Fidaxomicin",
+   "event": "Angioedema",
+   "truth": 1,
+   "pts_narrow": [
+    "Angioedema",
+    "Circumoral oedema",
+    "Conjunctival oedema",
+    "Corneal oedema",
+    "Epiglottic oedema",
+    "Eye oedema",
+    "Eye swelling",
+    "Eyelid oedema",
+    "Face oedema",
+    "Gingival oedema",
+    "Gingival swelling",
+    "Oedema mouth",
+    "Oropharyngeal swelling",
+    "Palatal oedema",
+    "Periorbital oedema",
+    "Pharyngeal oedema",
+    "Scleral oedema",
+    "Swelling face",
+    "Swollen tongue",
+    "Tongue oedema",
+    "Tracheal oedema",
+    "Laryngeal oedema",
+    "Laryngotracheal oedema",
+    "Lip oedema",
+    "Lip swelling"
+   ],
+   "label": {
+    "label_change_month_2013": 4,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Atrial fibrillation",
+   "truth": 1,
+   "pts_narrow": [
+    "Atrial fibrillation"
+   ],
+   "label": {
+    "label_change_month_2013": 10,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Lacosamide",
+   "event": "Bradycardia",
+   "truth": 1,
+   "pts_narrow": [
+    "Bradyarrhythmia",
+    "Heart rate decreased",
+    "Sinus bradycardia",
+    "Bradycardia"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Sunitinib",
+   "event": "Biliary tract disorders",
+   "truth": 1,
+   "pts_narrow": [
+    "Cholecystitis",
+    "Cholecystitis acute",
+    "Cholecystitis chronic"
+   ],
+   "label": {
+    "label_change_month_2013": 8,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Niacin",
+   "event": "Coronary Heart Disease",
+   "truth": 1,
+   "pts_narrow": [
+    "Coronary artery disease",
+    "Microvascular coronary artery disease",
+    "Coronary artery aneurysm",
+    "Arteriospasm coronary",
+    "Coronary artery thrombosis",
+    "Subclavian coronary steal syndrome",
+    "Arteriosclerosis coronary artery",
+    "Coronary artery stenosis",
+    "Coronary artery occlusion",
+    "Coronary artery restenosis"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "warnings"
+    ]
+   }
+  },
+  {
+   "drug": "Terbinafine",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 1,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 1,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 1,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": {
+    "label_change_month_2013": 9,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Levalbuterol",
+   "event": "Dysphonia",
+   "truth": 1,
+   "pts_narrow": [
+    "Dysphonia",
+    "Spasmodic dysphonia",
+    "Aphonia"
+   ],
+   "label": {
+    "label_change_month_2013": 9,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Fidaxomicin",
+   "event": "Dyspnea",
+   "truth": 1,
+   "pts_narrow": [
+    "Dyspnoea"
+   ],
+   "label": {
+    "label_change_month_2013": 4,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Eosinophilic pneumonia",
+   "truth": 1,
+   "pts_narrow": [
+    "Eosinophilic pneumonia",
+    "Eosinophilic pneumonia acute",
+    "Eosinophilic pneumonia chronic"
+   ],
+   "label": {
+    "label_change_month_2013": 9,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Amphetamine",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Dextroamphetamine",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Methylphenidate",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "warnings",
+     "adverse_reactions",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Methamphetamine",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Dexmethylphenidate",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Lisdexamfetamine",
+   "event": "Priapism",
+   "truth": 1,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Levalbuterol",
+   "event": "Gastrooesophageal reflux disease (GERD)",
+   "truth": 1,
+   "pts_narrow": [
+    "Gastrooesophageal reflux disease"
+   ],
+   "label": {
+    "label_change_month_2013": 9,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Guanfacine",
+   "event": "Hallucinations",
+   "truth": 1,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": {
+    "label_change_month_2013": 8,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Lacosamide",
+   "event": "Hallucinations",
+   "truth": 1,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Lisinopril",
+   "event": "Hallucinations",
+   "truth": 1,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": {
+    "label_change_month_2013": 11,
+    "sections": [
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Hemophilia A",
+   "truth": 1,
+   "pts_narrow": [
+    "Factor VIII deficiency",
+    "Haemophilia A with anti factor VIII"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Anastrozole",
+   "event": "Hypercalcemia",
+   "truth": 1,
+   "pts_narrow": [
+    "Blood calcium increased",
+    "Hypercalcaemia"
+   ],
+   "label": {
+    "label_change_month_2013": 5,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Oxcarbazepine",
+   "event": "Hypothyroidism",
+   "truth": 1,
+   "pts_narrow": [
+    "Generalised resistance to thyroid hormone",
+    "Hypothyroidic goitre",
+    "Hypothyroidism",
+    "Myxoedema",
+    "Myxoedema coma",
+    "Post procedural hypothyroidism",
+    "Primary hypothyroidism",
+    "Secondary hypothyroidism",
+    "Tertiary hypothyroidism",
+    "Thyroid atrophy"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Atazanavir",
+   "event": "Interstitial nephritis",
+   "truth": 1,
+   "pts_narrow": [
+    "Tubulointerstitial nephritis"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Ketoconazole",
+   "event": "Liver damage",
+   "truth": 1,
+   "pts_narrow": [
+    "Biliary tract disorder",
+    "Hepatic pain",
+    "Hepatorenal syndrome",
+    "Coma hepatic",
+    "Hepatic congestion",
+    "Hepatic necrosis",
+    "Jaundice",
+    "Bilirubin excretion disorder",
+    "Liver disorder",
+    "Hepatic infarction",
+    "Liver function test abnormal",
+    "Hepatic enzyme increased",
+    "Hepatitis",
+    "Hepatomegaly",
+    "Hepatotoxicity",
+    "Hepatic cirrhosis",
+    "Hepatic fibrosis",
+    "Hepatic steatosis",
+    "Hepatic failure",
+    "Liver injury",
+    "Hyperbilirubinaemia",
+    "Icterus index increased",
+    "Jaundice hepatocellular",
+    "Mixed liver injury",
+    "Ocular icterus",
+    "Yellow skin",
+    "Alanine aminotransferase abnormal",
+    "Alanine aminotransferase increased",
+    "Aspartate aminotransferase abnormal",
+    "Aspartate aminotransferase increased",
+    "Bilirubin conjugated abnormal",
+    "Bilirubin conjugated increased",
+    "Biopsy liver abnormal",
+    "Blood bilirubin abnormal",
+    "Blood bilirubin increased",
+    "Blood bilirubin unconjugated increased",
+    "Hepatic enzyme abnormal",
+    "Hepatic enzyme decreased",
+    "Hepatic function abnormal",
+    "Hypertransaminasaemia",
+    "Transaminases abnormal"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "boxed_warning",
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Ursodeoxycholate",
+   "event": "Liver damage",
+   "truth": 1,
+   "pts_narrow": [
+    "Biliary tract disorder",
+    "Hepatic pain",
+    "Hepatorenal syndrome",
+    "Coma hepatic",
+    "Hepatic congestion",
+    "Hepatic necrosis",
+    "Jaundice",
+    "Bilirubin excretion disorder",
+    "Liver disorder",
+    "Hepatic infarction",
+    "Liver function test abnormal",
+    "Hepatic enzyme increased",
+    "Hepatitis",
+    "Hepatomegaly",
+    "Hepatotoxicity",
+    "Hepatic cirrhosis",
+    "Hepatic fibrosis",
+    "Hepatic steatosis",
+    "Hepatic failure",
+    "Liver injury",
+    "Hyperbilirubinaemia",
+    "Icterus index increased",
+    "Jaundice hepatocellular",
+    "Mixed liver injury",
+    "Ocular icterus",
+    "Yellow skin",
+    "Alanine aminotransferase abnormal",
+    "Alanine aminotransferase increased",
+    "Aspartate aminotransferase abnormal",
+    "Aspartate aminotransferase increased",
+    "Bilirubin conjugated abnormal",
+    "Bilirubin conjugated increased",
+    "Biopsy liver abnormal",
+    "Blood bilirubin abnormal",
+    "Blood bilirubin increased",
+    "Blood bilirubin unconjugated increased",
+    "Hepatic enzyme abnormal",
+    "Hepatic enzyme decreased",
+    "Hepatic function abnormal",
+    "Hypertransaminasaemia",
+    "Transaminases abnormal"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Levetiracetam",
+   "event": "Movement disorders",
+   "truth": 1,
+   "pts_narrow": [
+    "Movement disorder",
+    "Myoclonus",
+    "Oculogyric crisis",
+    "Dystonia",
+    "Extrapyramidal disorder",
+    "Choreoathetosis",
+    "Dyskinesia"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Levocetirizine",
+   "event": "Movement disorders",
+   "truth": 1,
+   "pts_narrow": [
+    "Movement disorder",
+    "Myoclonus",
+    "Oculogyric crisis",
+    "Dystonia",
+    "Extrapyramidal disorder",
+    "Choreoathetosis",
+    "Dyskinesia"
+   ],
+   "label": {
+    "label_change_month_2013": 11,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Emtricitabine",
+   "event": "Nephrotic Syndrome",
+   "truth": 1,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Rilpivirine",
+   "event": "Nephrotic Syndrome",
+   "truth": 1,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Tenofovir Disoproxil",
+   "event": "Nephrotic Syndrome",
+   "truth": 1,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Zaleplon",
+   "event": "Nightmares",
+   "truth": 1,
+   "pts_narrow": [
+    "Nightmare"
+   ],
+   "label": {
+    "label_change_month_2013": 4,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Clozapine",
+   "event": "Nocturnal enuresis",
+   "truth": 1,
+   "pts_narrow": [
+    "Urinary incontinence",
+    "Enuresis"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Ponatinib",
+   "event": "Ocular Toxicity",
+   "truth": 1,
+   "pts_narrow": [
+    "Ocular toxicity",
+    "Vision blurred",
+    "Visual acuity reduced",
+    "Visual impairment",
+    "Cystoid macular oedema",
+    "Macular oedema",
+    "Retinal vein occlusion",
+    "Retinal vein thrombosis",
+    "Eye haemorrhage",
+    "Retinal haemorrhage",
+    "Corneal endotheliitis",
+    "Dry eye",
+    "Eye pain",
+    "Glaucoma",
+    "Cataract",
+    "Cataract nuclear",
+    "Cataract subcapsular",
+    "Glaucomatous optic disc atrophy",
+    "Angle closure glaucoma",
+    "Borderline glaucoma",
+    "Diabetic glaucoma",
+    "Normal tension glaucoma",
+    "Ocular hypertension",
+    "Open angle glaucoma",
+    "Phacolytic glaucoma",
+    "Pigmentary glaucoma",
+    "Iritis",
+    "Iridocyclitis",
+    "Ulcerative keratitis"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Sorafenib",
+   "event": "Osteonecrosis of the jaw",
+   "truth": 1,
+   "pts_narrow": [
+    "Osteonecrosis of jaw"
+   ],
+   "label": {
+    "label_change_month_2013": 10,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Palpitations",
+   "truth": 1,
+   "pts_narrow": [
+    "Palpitations"
+   ],
+   "label": {
+    "label_change_month_2013": 10,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Amphetamine",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Dextroamphetamine",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Methylphenidate",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings"
+    ]
+   }
+  },
+  {
+   "drug": "Methamphetamine",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 8,
+    "sections": [
+     "warnings"
+    ]
+   }
+  },
+  {
+   "drug": "Dexmethylphenidate",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings"
+    ]
+   }
+  },
+  {
+   "drug": "Lisdexamfetamine",
+   "event": "Peripheral vascular disorder",
+   "truth": 1,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": {
+    "label_change_month_2013": 6,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Exemestane",
+   "event": "Pruritis",
+   "truth": 1,
+   "pts_narrow": [
+    "Eye pruritus",
+    "Pruritus",
+    "Anal pruritus",
+    "Pruritus genital",
+    "Senile pruritus",
+    "Aquagenic pruritus",
+    "Pruritus generalised",
+    "Ear pruritus",
+    "Eyelids pruritus",
+    "Injection site pruritus",
+    "Application site pruritus",
+    "Gingival pruritus",
+    "Oral pruritus",
+    "Brachioradial pruritus",
+    "Cholestatic pruritus",
+    "Lip pruritus",
+    "Pruritus allergic",
+    "Tongue pruritus",
+    "Uraemic pruritus",
+    "Vulvovaginal pruritus"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Trimethoprim",
+   "event": "QT prolongation",
+   "truth": 1,
+   "pts_narrow": [
+    "Long QT syndrome",
+    "Electrocardiogram QT prolonged",
+    "Torsade de pointes",
+    "Electrocardiogram QT interval abnormal"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Sulfamethoxazole",
+   "event": "QT prolongation",
+   "truth": 1,
+   "pts_narrow": [
+    "Long QT syndrome",
+    "Electrocardiogram QT prolonged",
+    "Torsade de pointes",
+    "Electrocardiogram QT interval abnormal"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Fenofibrate",
+   "event": "Severely depressed HDL cholesterol",
+   "truth": 1,
+   "pts_narrow": [
+    "Hypo HDL cholesterolaemia"
+   ],
+   "label": {
+    "label_change_month_2013": 1,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Olmesartan",
+   "event": "Sprue-like enteropathy",
+   "truth": 1,
+   "pts_narrow": [
+    "Intestinal villi atrophy",
+    "Malabsorption",
+    "Coeliac disease"
+   ],
+   "label": {
+    "label_change_month_2013": 7,
+    "sections": [
+     "warnings",
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "Severe bullous dermatitis",
+   "truth": 1,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Vigabatrin",
+   "event": "Severe bullous dermatitis",
+   "truth": 1,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": {
+    "label_change_month_2013": 10,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Ondansetron",
+   "event": "Severe bullous dermatitis",
+   "truth": 1,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": {
+    "label_change_month_2013": 12,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Tachycardia",
+   "truth": 1,
+   "pts_narrow": [
+    "Tachycardia",
+    "Heart rate increased",
+    "Tachyarrhythmia",
+    "Tachycardia paroxysmal",
+    "Sinus tachycardia",
+    "Supraventricular tachycardia",
+    "Ventricular tachycardia",
+    "Atrial tachycardia",
+    "Ventricular tachyarrhythmia"
+   ],
+   "label": {
+    "label_change_month_2013": 10,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Rosuvastatin",
+   "event": "Thrombocytopenia",
+   "truth": 1,
+   "pts_narrow": [
+    "Thrombocytopenia",
+    "Platelet count decreased",
+    "Platelet production decreased",
+    "Platelet destruction increased",
+    "Thrombotic thrombocytopenic purpura",
+    "Idiopathic thrombocytopenic purpura",
+    "Autoimmune thrombocytopenia",
+    "Thrombocytopenic purpura"
+   ],
+   "label": {
+    "label_change_month_2013": 8,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Alfuzosin",
+   "event": "Thrombocytopenia",
+   "truth": 1,
+   "pts_narrow": [
+    "Thrombocytopenia",
+    "Platelet count decreased",
+    "Platelet production decreased",
+    "Platelet destruction increased",
+    "Thrombotic thrombocytopenic purpura",
+    "Idiopathic thrombocytopenic purpura",
+    "Autoimmune thrombocytopenia",
+    "Thrombocytopenic purpura"
+   ],
+   "label": {
+    "label_change_month_2013": 5,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Pazopanib",
+   "event": "Thrombotic microangiopathy",
+   "truth": 1,
+   "pts_narrow": [
+    "Thrombotic microangiopathy",
+    "Haemolytic uraemic syndrome",
+    "Thrombotic thrombocytopenic purpura"
+   ],
+   "label": {
+    "label_change_month_2013": 8,
+    "sections": [
+     "warnings",
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Exemestane",
+   "event": "Urticaria",
+   "truth": 1,
+   "pts_narrow": [
+    "Urticaria",
+    "Urticaria pigmentosa",
+    "Urticaria cholinergic",
+    "Idiopathic urticaria",
+    "Urticaria vibratory",
+    "Cold urticaria",
+    "Urticaria vesiculosa",
+    "Urticaria thermal",
+    "Urticaria contact",
+    "Urticaria aquagenic",
+    "Urticaria chronic",
+    "Urticaria papular",
+    "Solar urticaria",
+    "Urticaria physical",
+    "Injection site urticaria",
+    "Chronic spontaneous urticaria",
+    "Haemorrhagic urticaria",
+    "Urticaria pressure"
+   ],
+   "label": {
+    "label_change_month_2013": 2,
+    "sections": [
+     "postmarketing"
+    ]
+   }
+  },
+  {
+   "drug": "Nitrofurantoin",
+   "event": "Vasculitis",
+   "truth": 1,
+   "pts_narrow": [
+    "Vasculitis",
+    "Allergic granulomatous angiitis",
+    "Anti-neutrophil cytoplasmic antibody positive vasculitis",
+    "Aortitis",
+    "Arteritis",
+    "Arteritis coronary",
+    "Behcet's syndrome",
+    "Capillaritis",
+    "Cerebral arteritis",
+    "Cogan's syndrome",
+    "Cutaneous vasculitis",
+    "Diffuse vasculitis",
+    "Erythema induratum",
+    "Henoch-Schonlein purpura",
+    "Injection site vasculitis",
+    "Kawasaki's disease",
+    "Leukocytoclastic vasculitis",
+    "Lupus vasculitis",
+    "Microscopic polyangiitis",
+    "Nodular vasculitis",
+    "Ocular vasculitis",
+    "Polyarteritis nodosa",
+    "Polymyalgia rheumatica",
+    "Pseudovasculitis",
+    "Pulmonary vasculitis",
+    "Renal arteritis",
+    "Renal vasculitis",
+    "Retinal vasculitis",
+    "Rheumatoid vasculitis",
+    "Segmented hyalinising vasculitis",
+    "Takayasu's arteritis",
+    "Temporal arteritis",
+    "Thromboangiitis obliterans",
+    "Vascular purpura",
+    "Vasculitic rash",
+    "Vasculitis cerebral",
+    "Vasculitis gastrointestinal",
+    "Vasculitis necrotising"
+   ],
+   "label": {
+    "label_change_month_2013": 9,
+    "sections": [
+     "adverse_reactions"
+    ]
+   }
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "Taste disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Ageusia",
+    "Dysgeusia",
+    "Hypogeusia",
+    "Hypergeusia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Taste disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Ageusia",
+    "Dysgeusia",
+    "Hypogeusia",
+    "Hypergeusia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ketoconazole",
+   "event": "Hematopoietic disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Agranulocytosis",
+    "Aplastic anaemia",
+    "Bone marrow failure",
+    "Febrile bone marrow aplasia",
+    "Febrile neutropenia",
+    "Neutropenic colitis",
+    "Neutropenic infection",
+    "Neutropenic sepsis",
+    "Pancytopenia",
+    "Panmyelopathy",
+    "Pure white cell aplasia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levalbuterol",
+   "event": "Hematopoietic disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Agranulocytosis",
+    "Aplastic anaemia",
+    "Bone marrow failure",
+    "Febrile bone marrow aplasia",
+    "Febrile neutropenia",
+    "Neutropenic colitis",
+    "Neutropenic infection",
+    "Neutropenic sepsis",
+    "Pancytopenia",
+    "Panmyelopathy",
+    "Pure white cell aplasia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Fenofibrate",
+   "event": "Anaphylaxis",
+   "truth": 0,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Atazanavir",
+   "event": "Anaphylaxis",
+   "truth": 0,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ursodeoxycholate",
+   "event": "Anaphylaxis",
+   "truth": 0,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lacosamide",
+   "event": "Anaphylaxis",
+   "truth": 0,
+   "pts_narrow": [
+    "Anaphylactic reaction",
+    "Anaphylactic shock",
+    "Anaphylactic transfusion reaction",
+    "Kounis syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Pazopanib",
+   "event": "Angioedema",
+   "truth": 0,
+   "pts_narrow": [
+    "Angioedema",
+    "Circumoral oedema",
+    "Conjunctival oedema",
+    "Corneal oedema",
+    "Epiglottic oedema",
+    "Eye oedema",
+    "Eye swelling",
+    "Eyelid oedema",
+    "Face oedema",
+    "Gingival oedema",
+    "Gingival swelling",
+    "Oedema mouth",
+    "Oropharyngeal swelling",
+    "Palatal oedema",
+    "Periorbital oedema",
+    "Pharyngeal oedema",
+    "Scleral oedema",
+    "Swelling face",
+    "Swollen tongue",
+    "Tongue oedema",
+    "Tracheal oedema",
+    "Laryngeal oedema",
+    "Laryngotracheal oedema",
+    "Lip oedema",
+    "Lip swelling"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Vigabatrin",
+   "event": "Atrial fibrillation",
+   "truth": 0,
+   "pts_narrow": [
+    "Atrial fibrillation"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Nitrofurantoin",
+   "event": "Bradycardia",
+   "truth": 0,
+   "pts_narrow": [
+    "Bradyarrhythmia",
+    "Heart rate decreased",
+    "Sinus bradycardia",
+    "Bradycardia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Biliary tract disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Cholecystitis",
+    "Cholecystitis acute",
+    "Cholecystitis chronic"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dalfampridine",
+   "event": "Coronary Heart Disease",
+   "truth": 0,
+   "pts_narrow": [
+    "Coronary artery disease",
+    "Microvascular coronary artery disease",
+    "Coronary artery aneurysm",
+    "Arteriospasm coronary",
+    "Coronary artery thrombosis",
+    "Subclavian coronary steal syndrome",
+    "Arteriosclerosis coronary artery",
+    "Coronary artery stenosis",
+    "Coronary artery occlusion",
+    "Coronary artery restenosis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Methamphetamine",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 0,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Rilpivirine",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 0,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Vigabatrin",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 0,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ponatinib",
+   "event": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+   "truth": 0,
+   "pts_narrow": [
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Dapsone syndrome"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lisdexamfetamine",
+   "event": "Dysphonia",
+   "truth": 0,
+   "pts_narrow": [
+    "Dysphonia",
+    "Spasmodic dysphonia",
+    "Aphonia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Olmesartan",
+   "event": "Dysphonia",
+   "truth": 0,
+   "pts_narrow": [
+    "Dysphonia",
+    "Spasmodic dysphonia",
+    "Aphonia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levetiracetam",
+   "event": "Dyspnea",
+   "truth": 0,
+   "pts_narrow": [
+    "Dyspnoea"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Pantoprazole",
+   "event": "Dyspnea",
+   "truth": 0,
+   "pts_narrow": [
+    "Dyspnoea"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levalbuterol",
+   "event": "Eosinophilic pneumonia",
+   "truth": 0,
+   "pts_narrow": [
+    "Eosinophilic pneumonia",
+    "Eosinophilic pneumonia acute",
+    "Eosinophilic pneumonia chronic"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Exemestane",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Fidaxomicin",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Sunitinib",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Anastrozole",
+   "event": "Priapism",
+   "truth": 0,
+   "pts_narrow": [
+    "Priapism",
+    "Erection increased",
+    "Spontaneous penile erection"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lacosamide",
+   "event": "Gastrooesophageal reflux disease (GERD)",
+   "truth": 0,
+   "pts_narrow": [
+    "Gastrooesophageal reflux disease"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Rilpivirine",
+   "event": "Hallucinations",
+   "truth": 0,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "Hallucinations",
+   "truth": 0,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Niacin",
+   "event": "Hallucinations",
+   "truth": 0,
+   "pts_narrow": [
+    "Hallucination",
+    "Hallucination, auditory",
+    "Hallucination, visual",
+    "Hallucination, olfactory",
+    "Hallucination, gustatory",
+    "Hallucination, tactile",
+    "Somatic hallucination",
+    "Hallucinations, mixed"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Amphetamine",
+   "event": "Hemophilia A",
+   "truth": 0,
+   "pts_narrow": [
+    "Factor VIII deficiency",
+    "Haemophilia A with anti factor VIII"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Sulfamethoxazole",
+   "event": "Hemophilia A",
+   "truth": 0,
+   "pts_narrow": [
+    "Factor VIII deficiency",
+    "Haemophilia A with anti factor VIII"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Clopidogrel",
+   "event": "Hypercalcemia",
+   "truth": 0,
+   "pts_narrow": [
+    "Blood calcium increased",
+    "Hypercalcaemia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Methamphetamine",
+   "event": "Hypercalcemia",
+   "truth": 0,
+   "pts_narrow": [
+    "Blood calcium increased",
+    "Hypercalcaemia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lisinopril",
+   "event": "Hypothyroidism",
+   "truth": 0,
+   "pts_narrow": [
+    "Generalised resistance to thyroid hormone",
+    "Hypothyroidic goitre",
+    "Hypothyroidism",
+    "Myxoedema",
+    "Myxoedema coma",
+    "Post procedural hypothyroidism",
+    "Primary hypothyroidism",
+    "Secondary hypothyroidism",
+    "Tertiary hypothyroidism",
+    "Thyroid atrophy"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Methylphenidate",
+   "event": "Hypothyroidism",
+   "truth": 0,
+   "pts_narrow": [
+    "Generalised resistance to thyroid hormone",
+    "Hypothyroidic goitre",
+    "Hypothyroidism",
+    "Myxoedema",
+    "Myxoedema coma",
+    "Post procedural hypothyroidism",
+    "Primary hypothyroidism",
+    "Secondary hypothyroidism",
+    "Tertiary hypothyroidism",
+    "Thyroid atrophy"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dexmethylphenidate",
+   "event": "Interstitial nephritis",
+   "truth": 0,
+   "pts_narrow": [
+    "Tubulointerstitial nephritis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dalfampridine",
+   "event": "Liver damage",
+   "truth": 0,
+   "pts_narrow": [
+    "Biliary tract disorder",
+    "Hepatic pain",
+    "Hepatorenal syndrome",
+    "Coma hepatic",
+    "Hepatic congestion",
+    "Hepatic necrosis",
+    "Jaundice",
+    "Bilirubin excretion disorder",
+    "Liver disorder",
+    "Hepatic infarction",
+    "Liver function test abnormal",
+    "Hepatic enzyme increased",
+    "Hepatitis",
+    "Hepatomegaly",
+    "Hepatotoxicity",
+    "Hepatic cirrhosis",
+    "Hepatic fibrosis",
+    "Hepatic steatosis",
+    "Hepatic failure",
+    "Liver injury",
+    "Hyperbilirubinaemia",
+    "Icterus index increased",
+    "Jaundice hepatocellular",
+    "Mixed liver injury",
+    "Ocular icterus",
+    "Yellow skin",
+    "Alanine aminotransferase abnormal",
+    "Alanine aminotransferase increased",
+    "Aspartate aminotransferase abnormal",
+    "Aspartate aminotransferase increased",
+    "Bilirubin conjugated abnormal",
+    "Bilirubin conjugated increased",
+    "Biopsy liver abnormal",
+    "Blood bilirubin abnormal",
+    "Blood bilirubin increased",
+    "Blood bilirubin unconjugated increased",
+    "Hepatic enzyme abnormal",
+    "Hepatic enzyme decreased",
+    "Hepatic function abnormal",
+    "Hypertransaminasaemia",
+    "Transaminases abnormal"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lisdexamfetamine",
+   "event": "Liver damage",
+   "truth": 0,
+   "pts_narrow": [
+    "Biliary tract disorder",
+    "Hepatic pain",
+    "Hepatorenal syndrome",
+    "Coma hepatic",
+    "Hepatic congestion",
+    "Hepatic necrosis",
+    "Jaundice",
+    "Bilirubin excretion disorder",
+    "Liver disorder",
+    "Hepatic infarction",
+    "Liver function test abnormal",
+    "Hepatic enzyme increased",
+    "Hepatitis",
+    "Hepatomegaly",
+    "Hepatotoxicity",
+    "Hepatic cirrhosis",
+    "Hepatic fibrosis",
+    "Hepatic steatosis",
+    "Hepatic failure",
+    "Liver injury",
+    "Hyperbilirubinaemia",
+    "Icterus index increased",
+    "Jaundice hepatocellular",
+    "Mixed liver injury",
+    "Ocular icterus",
+    "Yellow skin",
+    "Alanine aminotransferase abnormal",
+    "Alanine aminotransferase increased",
+    "Aspartate aminotransferase abnormal",
+    "Aspartate aminotransferase increased",
+    "Bilirubin conjugated abnormal",
+    "Bilirubin conjugated increased",
+    "Biopsy liver abnormal",
+    "Blood bilirubin abnormal",
+    "Blood bilirubin increased",
+    "Blood bilirubin unconjugated increased",
+    "Hepatic enzyme abnormal",
+    "Hepatic enzyme decreased",
+    "Hepatic function abnormal",
+    "Hypertransaminasaemia",
+    "Transaminases abnormal"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Rosuvastatin",
+   "event": "Movement disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Movement disorder",
+    "Myoclonus",
+    "Oculogyric crisis",
+    "Dystonia",
+    "Extrapyramidal disorder",
+    "Choreoathetosis",
+    "Dyskinesia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Alfuzosin",
+   "event": "Movement disorders",
+   "truth": 0,
+   "pts_narrow": [
+    "Movement disorder",
+    "Myoclonus",
+    "Oculogyric crisis",
+    "Dystonia",
+    "Extrapyramidal disorder",
+    "Choreoathetosis",
+    "Dyskinesia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Amphetamine",
+   "event": "Nephrotic Syndrome",
+   "truth": 0,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Zaleplon",
+   "event": "Nephrotic Syndrome",
+   "truth": 0,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Nephrotic Syndrome",
+   "truth": 0,
+   "pts_narrow": [
+    "Nephrotic syndrome",
+    "Focal segmental glomerulosclerosis",
+    "Glomerulonephritis membranoproliferative",
+    "Glomerulonephritis minimal lesion"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dextroamphetamine",
+   "event": "Nightmares",
+   "truth": 0,
+   "pts_narrow": [
+    "Nightmare"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Methylphenidate",
+   "event": "Nightmares",
+   "truth": 0,
+   "pts_narrow": [
+    "Nightmare"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ondansetron",
+   "event": "Nocturnal enuresis",
+   "truth": 0,
+   "pts_narrow": [
+    "Urinary incontinence",
+    "Enuresis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Oxcarbazepine",
+   "event": "Nocturnal enuresis",
+   "truth": 0,
+   "pts_narrow": [
+    "Urinary incontinence",
+    "Enuresis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Trimethoprim",
+   "event": "Ocular Toxicity",
+   "truth": 0,
+   "pts_narrow": [
+    "Ocular toxicity",
+    "Vision blurred",
+    "Visual acuity reduced",
+    "Visual impairment",
+    "Cystoid macular oedema",
+    "Macular oedema",
+    "Retinal vein occlusion",
+    "Retinal vein thrombosis",
+    "Eye haemorrhage",
+    "Retinal haemorrhage",
+    "Corneal endotheliitis",
+    "Dry eye",
+    "Eye pain",
+    "Glaucoma",
+    "Cataract",
+    "Cataract nuclear",
+    "Cataract subcapsular",
+    "Glaucomatous optic disc atrophy",
+    "Angle closure glaucoma",
+    "Borderline glaucoma",
+    "Diabetic glaucoma",
+    "Normal tension glaucoma",
+    "Ocular hypertension",
+    "Open angle glaucoma",
+    "Phacolytic glaucoma",
+    "Pigmentary glaucoma",
+    "Iritis",
+    "Iridocyclitis",
+    "Ulcerative keratitis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lacosamide",
+   "event": "Osteonecrosis of the jaw",
+   "truth": 0,
+   "pts_narrow": [
+    "Osteonecrosis of jaw"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Fidaxomicin",
+   "event": "Palpitations",
+   "truth": 0,
+   "pts_narrow": [
+    "Palpitations"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Trimethoprim",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Clozapine",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Tenofovir Disoproxil",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Rosuvastatin",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Terbinafine",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Sorafenib",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ondansetron",
+   "event": "Peripheral vascular disorder",
+   "truth": 0,
+   "pts_narrow": [
+    "Peripheral vascular disorder",
+    "Peripheral artery stenosis",
+    "Peripheral arterial occlusive disease",
+    "Raynaud's phenomenon",
+    "Vasospasm",
+    "Vasoconstriction"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Lisdexamfetamine",
+   "event": "Pruritis",
+   "truth": 0,
+   "pts_narrow": [
+    "Eye pruritus",
+    "Pruritus",
+    "Anal pruritus",
+    "Pruritus genital",
+    "Senile pruritus",
+    "Aquagenic pruritus",
+    "Pruritus generalised",
+    "Ear pruritus",
+    "Eyelids pruritus",
+    "Injection site pruritus",
+    "Application site pruritus",
+    "Gingival pruritus",
+    "Oral pruritus",
+    "Brachioradial pruritus",
+    "Cholestatic pruritus",
+    "Lip pruritus",
+    "Pruritus allergic",
+    "Tongue pruritus",
+    "Uraemic pruritus",
+    "Vulvovaginal pruritus"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Mesalamine",
+   "event": "QT prolongation",
+   "truth": 0,
+   "pts_narrow": [
+    "Long QT syndrome",
+    "Electrocardiogram QT prolonged",
+    "Torsade de pointes",
+    "Electrocardiogram QT interval abnormal"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Pantoprazole",
+   "event": "QT prolongation",
+   "truth": 0,
+   "pts_narrow": [
+    "Long QT syndrome",
+    "Electrocardiogram QT prolonged",
+    "Torsade de pointes",
+    "Electrocardiogram QT interval abnormal"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dexmethylphenidate",
+   "event": "Severely depressed HDL cholesterol",
+   "truth": 0,
+   "pts_narrow": [
+    "Hypo HDL cholesterolaemia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Solifenacin",
+   "event": "Sprue-like enteropathy",
+   "truth": 0,
+   "pts_narrow": [
+    "Intestinal villi atrophy",
+    "Malabsorption",
+    "Coeliac disease"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Exemestane",
+   "event": "Severe bullous dermatitis",
+   "truth": 0,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levocetirizine",
+   "event": "Severe bullous dermatitis",
+   "truth": 0,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Zaleplon",
+   "event": "Severe bullous dermatitis",
+   "truth": 0,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levalbuterol",
+   "event": "Severe bullous dermatitis",
+   "truth": 0,
+   "pts_narrow": [
+    "Stevens-Johnson syndrome",
+    "Toxic epidermal necrolysis"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Levetiracetam",
+   "event": "Tachycardia",
+   "truth": 0,
+   "pts_narrow": [
+    "Tachycardia",
+    "Heart rate increased",
+    "Tachyarrhythmia",
+    "Tachycardia paroxysmal",
+    "Sinus tachycardia",
+    "Supraventricular tachycardia",
+    "Ventricular tachycardia",
+    "Atrial tachycardia",
+    "Ventricular tachyarrhythmia"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Dextroamphetamine",
+   "event": "Thrombocytopenia",
+   "truth": 0,
+   "pts_narrow": [
+    "Thrombocytopenia",
+    "Platelet count decreased",
+    "Platelet production decreased",
+    "Platelet destruction increased",
+    "Thrombotic thrombocytopenic purpura",
+    "Idiopathic thrombocytopenic purpura",
+    "Autoimmune thrombocytopenia",
+    "Thrombocytopenic purpura"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Anastrozole",
+   "event": "Thrombocytopenia",
+   "truth": 0,
+   "pts_narrow": [
+    "Thrombocytopenia",
+    "Platelet count decreased",
+    "Platelet production decreased",
+    "Platelet destruction increased",
+    "Thrombotic thrombocytopenic purpura",
+    "Idiopathic thrombocytopenic purpura",
+    "Autoimmune thrombocytopenia",
+    "Thrombocytopenic purpura"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Emtricitabine",
+   "event": "Thrombotic microangiopathy",
+   "truth": 0,
+   "pts_narrow": [
+    "Thrombotic microangiopathy",
+    "Haemolytic uraemic syndrome",
+    "Thrombotic thrombocytopenic purpura"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Guanfacine",
+   "event": "Urticaria",
+   "truth": 0,
+   "pts_narrow": [
+    "Urticaria",
+    "Urticaria pigmentosa",
+    "Urticaria cholinergic",
+    "Idiopathic urticaria",
+    "Urticaria vibratory",
+    "Cold urticaria",
+    "Urticaria vesiculosa",
+    "Urticaria thermal",
+    "Urticaria contact",
+    "Urticaria aquagenic",
+    "Urticaria chronic",
+    "Urticaria papular",
+    "Solar urticaria",
+    "Urticaria physical",
+    "Injection site urticaria",
+    "Chronic spontaneous urticaria",
+    "Haemorrhagic urticaria",
+    "Urticaria pressure"
+   ],
+   "label": null
+  },
+  {
+   "drug": "Ketoconazole",
+   "event": "Vasculitis",
+   "truth": 0,
+   "pts_narrow": [
+    "Vasculitis",
+    "Allergic granulomatous angiitis",
+    "Anti-neutrophil cytoplasmic antibody positive vasculitis",
+    "Aortitis",
+    "Arteritis",
+    "Arteritis coronary",
+    "Behcet's syndrome",
+    "Capillaritis",
+    "Cerebral arteritis",
+    "Cogan's syndrome",
+    "Cutaneous vasculitis",
+    "Diffuse vasculitis",
+    "Erythema induratum",
+    "Henoch-Schonlein purpura",
+    "Injection site vasculitis",
+    "Kawasaki's disease",
+    "Leukocytoclastic vasculitis",
+    "Lupus vasculitis",
+    "Microscopic polyangiitis",
+    "Nodular vasculitis",
+    "Ocular vasculitis",
+    "Polyarteritis nodosa",
+    "Polymyalgia rheumatica",
+    "Pseudovasculitis",
+    "Pulmonary vasculitis",
+    "Renal arteritis",
+    "Renal vasculitis",
+    "Retinal vasculitis",
+    "Rheumatoid vasculitis",
+    "Segmented hyalinising vasculitis",
+    "Takayasu's arteritis",
+    "Temporal arteritis",
+    "Thromboangiitis obliterans",
+    "Vascular purpura",
+    "Vasculitic rash",
+    "Vasculitis cerebral",
+    "Vasculitis gastrointestinal",
+    "Vasculitis necrotising"
+   ],
+   "label": null
+  }
+ ]
+}
