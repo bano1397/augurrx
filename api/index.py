@@ -148,7 +148,7 @@ def sample_outcome(sample_id: str, run_id: str):
 
 @app.get("/api/runs")
 def runs_list(limit: int = 20):
-    return db.list_runs(min(max(limit, 1), 50))
+    return db.list_runs(min(max(limit, 1), 50), hide_labels=frozenset(s["id"] for s in SAMPLES))
 
 
 @app.post("/api/runs")

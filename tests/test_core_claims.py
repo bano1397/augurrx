@@ -116,7 +116,13 @@ def test_shared_saved_run_cannot_be_decided(client):
 
 
 def test_public_list_hides_samples_and_replays(client):
-    c, _ = client
+    c, db = client
+    db.save_run({"id": "livesample01", "status": "AWAIT_HUMAN", "label": "naion", "drugs": ["semaglutide"],
+                 "as_of": "2024-09-30", "candidates": [{"pts": ["X"]}], "ledger": [], "events": [], "usage": {}})
+    db.save_run({"id": "liveother001", "status": "AWAIT_HUMAN", "label": None, "drugs": ["metformin"],
+                 "as_of": "2020-01-01", "candidates": [{"pts": ["X"]}], "ledger": [], "events": [], "usage": {}})
+    listed = {x["id"] for x in c.get("/api/runs").json()}
+    assert "livesample01" not in listed and "liveother001" in listed
     ids = {x["id"] for x in c.get("/api/runs").json()}
     assert "seed00000001" not in ids
     assert all(not x.get("replay_of") for x in c.get("/api/runs").json())

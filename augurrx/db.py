@@ -79,9 +79,9 @@ def load_run(run_id: str) -> dict | None:
     return json.loads(row[0]) if row else None
 
 
-def list_runs(limit: int = 20) -> list[dict]:
+def list_runs(limit: int = 20, hide_labels: frozenset[str] = frozenset()) -> list[dict]:
     """Public list of real live investigations only: no saved sample runs, no visitors' replay copies
-    (their decisions would spoil the reveal), nothing unfinished or failed."""
+    (their decisions would spoil the reveal), no re-runs of the sample cases, nothing unfinished or failed."""
     with engine().begin() as c:
         rows = c.execute(select(runs.c.id, runs.c.status, runs.c.label, runs.c.data, runs.c.updated_at)
                          .where(runs.c.status.in_(["AWAIT_HUMAN", "DONE"]))
@@ -91,7 +91,7 @@ def list_runs(limit: int = 20) -> list[dict]:
         if len(out) >= limit:
             break
         d = json.loads(r.data)
-        if d.get("seed") or d.get("replay_of") or not d.get("candidates"):
+        if d.get("seed") or d.get("replay_of") or not d.get("candidates") or r.label in hide_labels:
             continue
         out.append({"id": r.id, "status": r.status, "label": r.label, "drugs": d["drugs"], "as_of": d["as_of"],
                     "verdicts": [c.get("verdict", {}).get("final_verdict") for c in d.get("candidates", [])],
