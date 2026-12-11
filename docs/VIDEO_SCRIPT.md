@@ -23,7 +23,7 @@ the answer → we prove it on 24 more cases → other agents can use it.**
    1. https://augurrx.vercel.app (Home)
    2. https://augurrx.vercel.app/backtest
    3. https://wellknown.network/agents/augurrx
-4. **Terminal** (for scene 10)
+4. **Terminal** (for scene 11)
    - Set a large font (Cmd + `+` a few times), then run:
      `cd ~/Desktop/Shehar/AgentStack48/augurrx && clear && cat docs/wellknown_demo_output.txt`
    - Scroll to the top of the output and leave the window ready.
