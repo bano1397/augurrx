@@ -58,7 +58,7 @@ export default function Home() {
         <div>
           <p className="mb-3 text-sm font-medium uppercase tracking-wider text-signal">Pharmacovigilance agent</p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-            Would your safety team have caught it <span className="text-signal">months earlier</span>?
+            Real drug-safety signal, or <span className="text-signal">false alarm</span>?
           </h1>
           <p className="mt-3 max-w-xl text-lg font-medium">
             AI that checks whether a reported drug side effect is a real new risk, using only the data available at the time.
