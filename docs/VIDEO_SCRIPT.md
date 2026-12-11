@@ -52,8 +52,8 @@ start recording, and stop one second after the last word.
 **SHOW:** `docs/video/01-hook.png`, full screen.
 **DO:** Nothing. Let it sit.
 **SAY:**
-> "In June 2025, Europe's drug regulator concluded that Ozempic can — very rarely — cause sudden vision loss.
-> When the warning signs first appeared, could a safety team have checked them quickly, and proven its reasoning?"
+> "In June 2025, Europe's regulator concluded that Ozempic can, very rarely, cause sudden vision loss.
+> Could a safety team have checked the early warning quickly — and proven it?"
 
 ### Scene 2: The problem and the product (0:12–0:37)
 **SHOW:** the Home tab, starting at the top.
@@ -70,8 +70,8 @@ start recording, and stop one second after the last word.
 1. On **"Semaglutide & sudden vision loss (NAION)"**, click **"Open the real investigation (instant)"**.
 2. On the run page, move the mouse over the badge **"Knowledge frozen at 30 Sep 2024"**.
 **SAY:**
-> "This is a real investigation on real FDA data, frozen at the 30th of September 2024. Every tool the agent uses
-> can only see data up to that date — so every number comes from the data, not from the model's memory."
+> "This is a real investigation on real FDA data, frozen at the 30th of September 2024. The agent's tools can only
+> see data up to that date, so every number comes from the data, not the model's memory."
 
 ### Scene 4: Statistics and evidence (0:55–1:25)
 **SHOW:** the run page.
@@ -130,16 +130,16 @@ verdict, **"Not a new signal"**, then at the label evidence.
 2. Scroll quickly through **"Every evaluation we ran (nothing hidden)"**.
 **SAY:**
 > "One case proves nothing, so we backtested 24 cases not used to build the prompts, frozen at the end of 2012.
-> Statistics score fifty-fifty here by design. Across two runs, AugurRx cleared four to six of six false alarms, and
+> Statistics score fifty-fifty by design. Across two runs, AugurRx cleared four to six of six false alarms, and
 > 70 to 88 percent of its flags were real. Too few cases to be significant — we say so, and publish every version
-> we tried, including one we threw away."
+> we tried."
 
 ### Scene 10: Does the AI just remember? (3:30–3:45)
 **SHOW:** the Backtest tab.
 **DO:** Scroll to the blinded section with the cards **"Names visible"** and **"Names hidden (blinded)"**.
 **SAY:**
-> "Does the AI just remember history? With names hidden, it flagged as many real signals — two of six, not the same
-> two — but cleared fewer false alarms. Too few cases to be sure, so we publish the test."
+> "Does the AI just remember history? With names hidden, it flagged as many real signals — though not the same
+> ones — but cleared fewer false alarms. Too few cases to be sure, so we publish the test."
 
 ### Scene 11: Built for other agents, on Wellknown (3:45–4:08)
 **SHOW:** the saved terminal output of the discovery demo (`docs/wellknown_demo_output.txt`).
