@@ -125,7 +125,8 @@ verdict, **"Not a new signal"**, then at the label evidence.
 ### Scene 9: Proof on history, the backtest (3:00–3:30)
 **SHOW:** the Backtest tab.
 **DO:**
-1. Start at the top, on **"Same 24 test cases: statistics vs AugurRx"**, and point at the three score cards.
+1. Start at the top: point at the four orange tiles (**4–6 of 6** false alarms cleared, **75–92%** specificity,
+   **70–88%** of flags real, **58%** kept), each with "statistics: 50%" underneath.
 2. Scroll quickly through **"Every evaluation we ran (nothing hidden)"**.
 **SAY:**
 > "One case proves nothing, so we backtested 24 cases not used to build the prompts, frozen at the end of 2012.
