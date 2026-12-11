@@ -1,19 +1,22 @@
 PHASE 1 - discover a tool through Wellknown (https://wellknown.network/mcp)
-  [discovery] calls wellknown.resolve_agent({"need": "MCP server computing FDA FAERS adverse event disproportionality statistics (PRR, ROR) with as-of date restriction for drug safety signal validation", )
-  [discovery] <- result {   "need": "MCP server computing FDA FAERS adverse event disproportionality statistics (PRR, ROR) with as-of date restriction for drug safety signal validation",   "interpretation": {     "capabilities": [],     "protoc...
-  [discovery] calls wellknown.search_agents({"query": "FAERS adverse event disproportionality", "limit": 10})
+  [discovery] calls wellknown.resolve_agent({"need": "MCP server computing FDA FAERS adverse event disproportionality statistics (PRR, ROR) as of a past date for drug safety signal validation", "protocols)
+  [discovery] <- result {   "need": "MCP server computing FDA FAERS adverse event disproportionality statistics (PRR, ROR) as of a past date for drug safety signal validation",   "interpretation": {     "capabilities": [],     "protocols": [   ...
+  [discovery] calls wellknown.search_agents({"query": "FAERS adverse event disproportionality"})
   [discovery] <- result {   "total": 2,   "interpretation": {     "capabilities": [],     "protocols": [],     "languages": [],     "keywords": "faers adverse event disproportionality"   },   "results": [     {       "handle": "augurrx",       ...
+  [discovery] calls wellknown.check_status({"idOrHandle": "augurrx"})
+  [discovery] calls wellknown.get_agent({"idOrHandle": "augurrx"})
+  [discovery] <- result {   "handle": "augurrx",   "status": "live",   "statusReason": "Responded 44s ago.",   "lastOkAt": "2026-12-11T19:50:10.508Z",   "lastProbedAt": "2026-12-11T19:50:10.508Z",   "reliability": {     "windowDays": 30,     "p...
+  [discovery] <- result {   "$schema": "https://wellknown.network/schemas/agent-record-v1.json",   "schemaVersion": "1",   "id": "ag_u2vvjwfuk6tf",   "handle": "augurrx",   "url": "https://wellknown.network/agents/augurrx",   "links": {     "se...
 
+  Trust evidence from Wellknown: live, verified yes, success rate 100% (7/7 checks, 30 days)
   Discovered endpoint: https://augurrx.vercel.app/api/mcp
 
 PHASE 2 - use the discovered server (free data tools only)
   [augurrx] calls discovered.disproportionality({"drug": "semaglutide", "event_terms": ["Optic ischaemic neuropathy"], "as_of": "2024-09-30"})
-  [augurrx] calls discovered.label_as_of({"drug": "semaglutide", "terms": ["optic ischemic neuropathy", "NAION", "optic neuropathy"], "as_of": "2024-09-30"})
-  [augurrx] <- result {   "evidence_hash": "0dbdcb819172ae6f3908c235a455c56df055aaa07323e3b95de0d3c0f7d0c452",   "source": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient....
-  [augurrx] <- result {   "drug": "semaglutide",   "as_of": "2024-09-30",   "terms": [     "optic ischemic neuropathy",     "NAION",     "optic neuropathy"   ],   "labels_checked": [     {       "application": "NDA209637",       "brands": [  ...
+  [augurrx] calls discovered.label_as_of({"drug": "semaglutide", "terms": ["optic ischaemic neuropathy", "ischemic optic neuropathy", "NAION"], "as_of": "2024-09-30"})
+  [augurrx] <- result {   "evidence_hash": "e8cf3e041a9b6ad4b27e3e6aba7fd9c124cdeb4a79e18156820b40b60aa82e6d",   "source": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient....
+  [augurrx] <- result {   "drug": "semaglutide",   "as_of": "2024-09-30",   "terms": [     "optic ischaemic neuropathy",     "ischemic optic neuropathy",     "NAION"   ],   "labels_checked": [     {       "application": "NDA209637",       "br...
 
-1. Yes, there was a disproportionality signal: FAERS reports up to 2024-09-30 include 32 semaglutide reports of optic ischaemic neuropathy, against about 4.9 expected, giving ROR 6.55 (95% CI 4.62–9.28), PRR 6.54, χ² 142.8 and IC 2.58 (IC025 1.99), which meets both the standard ROR rule and the MHRA rule.
-2. No, the US labels in force on that date didn't mention it: Ozempic injection (2023-09-25), Rybelsus/Ozempic tablets (2024-01-25) and Wegovy (2024-03-08) had no matches for "optic ischemic neuropathy," "NAION" or "optic neuropathy."
-3. This shows the drug and event are reported together more often than expected, but that doesn't prove semaglutide causes the condition, because spontaneous FAERS reports can be skewed by reporting bias, missing exposure data and confounding factors such as diabetes.
+Yes. In FAERS reports received through 2024-09-30, semaglutide showed a disproportionality signal for optic ischaemic neuropathy, with 32 reports against about 4.9 expected (ROR 6.55, 95% CI 4.62–9.28; PRR 6.54; χ² 142.8; IC 2.58, IC025 1.99), which meets both the ROR-lower-CI>1/n≥5 rule and the MHRA criteria. None of the three US semaglutide labels in force on that date mentioned optic ischaemic neuropathy, ischemic optic neuropathy or NAION: Ozempic solution (NDA209637, 2023-09-25), Rybelsus tablets (NDA213051, 2024-01-25) and Wegovy (NDA215256, 2024-03-08). This is a statistical signal from spontaneous reports and doesn't prove semaglutide causes the condition, but on that date the US label didn't mention it.
 
-(approx. model cost $0.076)
+(approx. model cost $0.118)
