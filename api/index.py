@@ -56,6 +56,7 @@ except Exception as _e:  # never block startup on seeding
     print("seed skipped:", _e)
 
 MAX_RUNS_PER_IP_PER_DAY = int(os.getenv("AUGURRX_MAX_RUNS_PER_IP", "6"))
+MAX_OPENS_PER_IP_PER_DAY = int(os.getenv("AUGURRX_MAX_OPENS_PER_IP", "300"))  # free: no AI cost
 FAERS_MIN_DATE = date(2005, 1, 1)
 
 
@@ -118,8 +119,8 @@ def sample_open(sample_id: str, request: Request):
     """Give each visitor their own copy of a saved real run (no AI cost), so their decision and
     reveal don't change what other visitors see. The copy records which run it replays."""
     ip = (request.headers.get("x-forwarded-for") or request.client.host or "local").split(",")[0].strip()
-    if db.hit_rate_limit(f"open:{ip}:{date.today().isoformat()}", 60):
-        raise HTTPException(429, "Too many saved-run copies today from this address.")
+    if db.hit_rate_limit(f"open:{ip}:{date.today().isoformat()}", MAX_OPENS_PER_IP_PER_DAY):
+        raise HTTPException(429, "Too many saved-run copies today from this address. Try again tomorrow.")
     src_id = db.latest_finished_run(sample_id, original_only=True)
     src = db.load_run(src_id) if src_id else None
     if not src:
@@ -193,7 +194,11 @@ def runs_advance(run_id: str):
         run = db.load_run(run_id)  # reload under the lock: never repeat a step another request just finished
         if run["status"] not in ("SCREEN", "INVESTIGATE"):
             return _public(run)
-        run = pipeline.advance(run, cache=_cache())
+        # Record the attempt before the paid step starts, so a step killed by the platform timeout
+        # still counts toward the per-step cap of 2 attempts.
+        pipeline.count_attempt(run)
+        db.save_run(run)
+        run = pipeline.advance(run, cache=_cache(), counted=True)
         db.save_run(run)
     finally:
         db.unlock(run_id)
@@ -207,6 +212,8 @@ def runs_decide(run_id: str, body: DecisionIn):
         raise HTTPException(404, "run not found")
     if not body.reviewer.strip():
         raise HTTPException(422, "reviewer name is required")
+    if run.get("seed") and not run.get("replay_of"):
+        raise HTTPException(409, "This is a shared saved run. Open the sample to get your own copy, then decide.")
     try:
         run = pipeline.decide(run, body.reviewer.strip(), body.decision, body.note)
     except ValueError as e:
@@ -221,6 +228,69 @@ def backtest():
     if not p.exists():
         raise HTTPException(404, "backtest results not generated yet")
     return json.loads(p.read_text())
+
+
+# --- A2A (Agent2Agent) JSON-RPC endpoint: the free point-in-time data tools, no AI cost --------------
+A2A_TOOLS = ("disproportionality", "reporting_trend", "label_as_of", "literature_as_of")
+A2A_HELP = (
+    "AugurRx A2A endpoint. Send message/send with a data part: "
+    '{"kind": "data", "data": {"tool": "disproportionality", "arguments": {"drug": "semaglutide", '
+    '"event_terms": ["OPTIC ISCHAEMIC NEUROPATHY"], "as_of": "2024-09-30"}}}. '
+    f"Tools: {', '.join(A2A_TOOLS)}. Every tool only uses data available on or before as_of. "
+    "Full Validator/Skeptic assessments are available over MCP at https://augurrx.vercel.app/api/mcp."
+)
+
+
+def _a2a_reply(req_id, parts: list[dict]) -> JSONResponse:
+    import uuid
+
+    return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": {
+        "kind": "message", "role": "agent", "messageId": uuid.uuid4().hex, "parts": parts}})
+
+
+def _a2a_error(req_id, code: int, message: str) -> JSONResponse:
+    return JSONResponse({"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": message}})
+
+
+@app.post("/api/a2a")
+async def a2a(request: Request):
+    """Minimal A2A v0.3 server: message/send with a data part {tool, arguments} returns the tool's result
+    as a data part; plain text gets usage instructions."""
+    from mcp.server.mcpserver.exceptions import ToolError
+
+    from augurrx import mcp_server
+
+    try:
+        body = await request.json()
+    except Exception:
+        return _a2a_error(None, -32700, "Parse error")
+    req_id = body.get("id") if isinstance(body, dict) else None
+    if not isinstance(body, dict) or body.get("jsonrpc") != "2.0":
+        return _a2a_error(req_id, -32600, "Invalid Request")
+    if body.get("method") != "message/send":
+        return _a2a_error(req_id, -32601, "Method not found (supported: message/send)")
+    parts = ((body.get("params") or {}).get("message") or {}).get("parts") or []
+    call = next((p.get("data") for p in parts if isinstance(p, dict) and p.get("kind") == "data"), None)
+    if not isinstance(call, dict) or call.get("tool") not in A2A_TOOLS:
+        return _a2a_reply(req_id, [{"kind": "text", "text": A2A_HELP}])
+    args = call.get("arguments") or {}
+    if not isinstance(args, dict):
+        return _a2a_error(req_id, -32602, "arguments must be an object")
+    try:
+        result = getattr(mcp_server, call["tool"])(**args)
+    except ToolError as e:
+        return _a2a_error(req_id, -32602, str(e))
+    except TypeError:
+        return _a2a_error(req_id, -32602, f"Invalid arguments for {call['tool']}. {A2A_HELP}")
+    return _a2a_reply(req_id, [{"kind": "data", "data": result}])
+
+
+@app.get("/api/mcp")
+def mcp_get():
+    """Stateless JSON-response MCP has no server-to-client stream; answer GET at once instead of
+    holding a serverless function open."""
+    return JSONResponse({"error": "Use POST with JSON-RPC (MCP Streamable HTTP)."}, status_code=405,
+                        headers={"Allow": "POST"})
 
 
 # Mounted last so the routes above take precedence; serves POST /api/mcp

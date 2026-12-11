@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Agentmap: https://augurrx.vercel.app/.well-known/ard.json

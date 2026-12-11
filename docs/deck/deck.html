@@ -38,18 +38,19 @@
   <div class="kicker">Agent Stack 48 · Specialized AI Agents</div>
   <h1><span class="ring"></span>AugurRx</h1>
   <p style="font-size:40px; max-width: 1150px; margin-top: 10px">An AI agent that validates drug-safety signals in FDA data <em>as of any date</em> — and proves its judgment on history.</p>
+  <p class="muted" style="font-size:28px; max-width:1150px; margin-top:24px">In plain words: it checks whether a reported side effect of a medicine is a real new risk, using only what was known at the time — and a human makes the final call.</p>
   <p class="muted" style="margin-top:60px">Shehar Bano · linkedin.com/in/shehar-bano-516531276</p>
   <p class="num" style="font-size:24px">augurrx.vercel.app · github.com/bano1397/augurrx</p>
 </section>
 
 <section>
   <div class="kicker">The problem</div>
-  <h2>Safety teams drown in statistical alerts — and validation is manual</h2>
+  <h2>Statistical alerts are unreliable — and validating them is manual expert work</h2>
   <div class="grid2">
     <div>
       <ul>
         <li>Every drug maker must detect and <strong>validate</strong> safety signals (EU GVP Module IX).</li>
-        <li>Disproportionality statistics on spontaneous reports raise many false alarms and miss rare events.</li>
+        <li>Screening every drug–event pair produces many statistical alerts to triage; the statistics alone raise false alarms and miss rare events.</li>
         <li>Validation — <em>is it labelled? publicity? the disease itself?</em> — is slow expert work.</li>
       </ul>
     </div>
@@ -59,7 +60,7 @@
       <p><span class="num" style="font-size:44px;font-weight:700">15</span> false alarms · PPV <span class="num">63%</span></p>
     </div>
   </div>
-  <div class="foot"><span>Pharmacovigilance market ≈ $9–10B (2025 estimates: Precedence Research, IMARC)</span><span>2</span></div>
+  <div class="foot"><span>Whole pharmacovigilance market ≈ $9–10B (2025 estimates: Precedence Research, IMARC); signal management is a smaller part of it</span><span>2</span></div>
 </section>
 
 <section>
@@ -83,19 +84,20 @@
     <div>
       <ul>
         <li><strong>32 reports</strong> vs 4.9 expected · ROR <span class="num">6.55</span> (95% CI <span class="num">4.62–9.28</span>)</li>
-        <li>Not in any of the 3 US semaglutide labels in force · 20/20 sampled cases serious · JAMA Ophthalmology cohort (Aug 2024)</li>
-        <li><strong>Skeptic:</strong> reports jumped <span class="num">×36</span> after that study — stimulated reporting</li>
-        <li>Validator concedes, still validates: serious, unlabelled, independent support</li>
-      </ul>
+        <li>Not in any of the 3 US semaglutide labels in force · 20/20 sampled cases serious · JAMA Ophthalmology cohort (online 3 Jul 2024)</li>
+        <li><strong>Skeptic:</strong> reports rose from under 1 to <span class="num">24</span> per quarter after that study — stimulated reporting; the signal only crossed the threshold after it</li>
+        <li>Validator concedes, still validates for formal assessment: serious, unlabelled, comparators (dulaglutide, tirzepatide) show no signal</li>
+    </ul>
+    <p class="muted" style="font-size:20px; margin-top:18px">Does the model just remember? It may know this 2025 outcome — so every number here comes from date-bound tools, and slide 7 measures what it remembers.</p>
     </div>
     <div class="card" style="background: var(--soft); border-color: var(--signal)">
       <h3>Reveal</h3>
       <p>EMA's safety committee concluded NAION is a very rare side effect on <strong>6 June 2025</strong>.</p>
       <p class="big" style="font-size:80px">8 months</p>
-      <p class="muted">between the frozen date and the regulator's conclusion. Run cost: <span class="num">$0.33</span>, ~2 min.</p>
+      <p class="muted">between the frozen date and the regulator's conclusion — validation, not early detection: the signal was already public. Run cost <span class="num">$0.49</span>, ~2 min.</p>
     </div>
   </div>
-  <div class="foot"><span>Grounding check: 18 claims traced · ledger hash chain intact</span><span>4</span></div>
+  <div class="foot"><span>Grounding check: 29 claims traced · ledger hash chain intact</span><span>4</span></div>
 </section>
 
 <section>
@@ -104,22 +106,23 @@
   <table>
     <tr><th>Case (frozen at)</th><th>Statistics</th><th>AugurRx</th><th>What regulators later did</th></tr>
     <tr><td>Vision loss / NAION (2024-09-30)</td><td>signal</td><td class="ok">Validated signal</td><td>EMA: very rare side effect (Jun 2025)</td></tr>
-    <tr><td>Thyroid cancer (2023-09-30)</td><td class="bad">signal (false alarm)</td><td class="ok">Not a new signal — boxed warning already on all 3 US labels</td><td>EMA: no causal link (Oct 2023)</td></tr>
-    <tr><td>Suicidality (2023-06-30)</td><td>no signal</td><td class="ok">Not a new signal</td><td>EMA: no causal link (Apr 2024)</td></tr>
+    <tr><td>Thyroid cancer (2023-09-30)</td><td class="bad">signal</td><td class="ok">Not a new signal — boxed warning already on all 3 US labels</td><td>EMA assessed it: no causal link (Oct 2023)</td></tr>
+    <tr><td>Suicidality (2023-06-30)</td><td>no signal</td><td class="ok">Not a new signal</td><td>EMA assessed it: no causal link (Apr 2024)</td></tr>
   </table>
   <p class="muted" style="margin-top:28px">Bonus live run: ileus (2023-06-30) — AugurRx found ileus already in the Rybelsus label of Jan 2023, months before the Ozempic label added it.</p>
   <div class="foot"><span>Saved real runs ship with the app and open instantly</span><span>5</span></div>
 </section>
 
 <section>
-  <div class="kicker">Proof on history — held-out backtest</div>
-  <h2>24 cases the agent never saw (data frozen 2012-12-31)</h2>
+  <div class="kicker">Proof on history — test-set backtest (data frozen 2012-12-31)</div>
+  <h2>24 test cases, not used to build the prompts</h2>
   <div class="grid3">
     <div class="card"><h3>Statistics alone</h3><p class="num" style="font-size:30px">Sens 50% · Spec 50%</p><p class="num" style="font-size:30px">PPV 50%</p></div>
     <div class="card" style="border-color: var(--ok)"><h3>AugurRx — flag for follow-up</h3><p class="num ok" style="font-size:30px">Sens 58% · Spec 75–92%</p><p class="num ok" style="font-size:30px">PPV 70–88%</p><p class="muted" style="font-size:20px">Range over two runs on the same cases; cleared 4–6 of 6 statistical false alarms</p></div>
     <div class="card"><h3>AugurRx — validated only</h3><p class="num" style="font-size:30px">Sens 8% · Spec 100%</p><p class="num" style="font-size:30px">PPV 100%</p><p class="muted" style="font-size:20px">Strict, conservative (both runs)</p></div>
   </div>
   <p style="margin-top:30px; font-size:22px">We publish every evaluation: v1 too cautious → v2 made the GVP validation standard explicit → v2.1 = final code after a 6-tester audit (shown: the range of both runs) · a v3 rule was tested on a fresh set and <strong>reverted</strong>. 95% Wilson CIs on the site.</p>
+  <p class="muted" style="font-size:19px">The set deliberately includes 6 statistical false alarms and 6 hits, so statistics score 50/50 by design. v2.1 was re-run after earlier results were seen, so this is not strictly held out; with 12 cases per arm no difference is statistically significant.</p>
   <div class="foot"><span>Reference: Harpaz et al., Sci Data 2014 (CC0). ~ $3.4 per 24-case evaluation.</span><span>6</span></div>
 </section>
 
@@ -129,9 +132,10 @@
   <div class="grid2">
     <div>
       <ul>
-        <li>Same 12 held-out cases with drug, brand and event names hidden from the AI.</li>
-        <li><strong>Real signals caught: unchanged</strong> (2/6 both ways) → detection isn't memory.</li>
+        <li>Same 12 test cases with drug, brand and event names hidden from the AI.</li>
+        <li><strong>Real signals caught: unchanged</strong> (2/6 both ways).</li>
         <li>False alarms cleared: 6/6 → 4/6 when blinded → names give context (indication) — or memory.</li>
+      <li><strong>Too few cases to tell; some memory effect is plausible</strong> — so we publish the test.</li>
       </ul>
     </div>
     <div class="card"><h3>No-data probe</h3><p>Model says "recognised today" for <strong>83%</strong> of the real signals and 33% of negatives.</p><p class="muted">So: every number comes from point-in-time tools, never from the model — and we disclose this.</p></div>
@@ -147,8 +151,8 @@
       <p>Claude Opus 5.5 (Validator, Skeptic, Writer) · Python FastAPI · Next.js · Postgres (Neon) · Vercel · MCP Streamable HTTP server · A2A agent card</p>
       <p class="muted">Data: openFDA FAERS, Drugs@FDA label PDFs, PubMed E-utilities.</p></div>
     <div class="card"><h3>Engineering</h3>
-      <p>Run state machine (one step per request) · hash-chained evidence ledger · code rule check on verdicts · grounding checker · 15 unit tests · every run step &lt; 1 min on Vercel</p>
-      <p class="muted">For other agents: MCP tools + A2A card, verified on Wellknown — a separate Claude agent found AugurRx via Wellknown search and used it.</p></div>
+      <p>Run state machine (one step per request) · hash-chained evidence ledger · code rule check on verdicts · grounding checker · 42 tests + CI · each step is its own request on Vercel</p>
+      <p class="muted">For other agents: MCP server + A2A endpoint + ARD manifest, owner-verified on Wellknown — a separate Claude agent found AugurRx via Wellknown search, checked its observed status, and used it.</p></div>
   </div>
   <div class="foot"><span>MIT licensed · all code written 11–13 Dec 2026</span><span>8</span></div>
 </section>
@@ -158,12 +162,12 @@
   <h2>A mandatory workflow, with a missing layer of proof</h2>
   <table>
     <tr><th>Who</th><th>What they do</th><th>What AugurRx adds</th></tr>
-    <tr><td>Oracle Empirica, ArisGlobal, IQVIA</td><td>Statistical screening dashboards</td><td>Agentic validation with cited evidence</td></tr>
+    <tr><td>Oracle Empirica, ArisGlobal, IQVIA</td><td>Statistical screening and signal workflow (adding AI)</td><td>Agentic validation with cited evidence</td></tr>
     <tr><td>Veeva Safety AI agents</td><td>Case processing</td><td>Signal validation, not intake</td></tr>
     <tr><td>Graph AI ($3M seed)</td><td>AI for pharmacovigilance</td><td>Point-in-time backtest of the agent's judgment</td></tr>
     <tr><td>PHAROS (hackathon), prodrome (open source)</td><td>FAERS signal prototypes / latency of statistics</td><td>Validator + Skeptic + grounding + human sign-off</td></tr>
   </table>
-  <p style="margin-top:26px">Buyers: drug-safety teams and outsourcing providers. Model: SaaS per product portfolio; backtests as validation evidence for audits.</p>
+  <p style="margin-top:26px">Buyers: drug-safety teams at drug makers and pharmacovigilance outsourcing firms. Pricing hypothesis (not yet validated with buyers): annual licence per product portfolio; measured AI cost $0.35–0.49 per investigation. The backtests double as validation evidence for audits.</p>
   <div class="foot"><span>Competitor info from public sources; no traction claimed</span><span>9</span></div>
 </section>
 

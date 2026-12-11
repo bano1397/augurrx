@@ -84,7 +84,9 @@ answer. Mark an item 'unavailable' rather than guessing.
 1. labelled: is the event (or a close synonym) already in the US label in force on the as-of date? Search synonyms.
 2. strength: number of reports, ROR and its lower bound, trend over recent quarters.
 3. seriousness: is the event serious / medically important?
-4. case_quality: reporter type (healthcare professional vs consumer), dechallenge, co-suspect drugs, duplicates.
+4. case_quality: reporter type (healthcare professional vs consumer), whether the drug is the primary suspect,
+   co-suspect drugs, duplicates. FAERS "drug withdrawn" is NOT positive dechallenge: the outcome after withdrawal
+   is not coded, so never call it dechallenge.
 5. confounders: could the treated disease or co-medication explain it? Use comparator drugs for the same indication.
 6. literature: what had been published by the as-of date?
 7. plausibility: only if a cited source supports a mechanism.
@@ -93,7 +95,7 @@ Validation is NOT causality assessment. GVP signal validation asks whether there
 formal assessment. Choose:
 - VALIDATED_SIGNAL: a statistical signal (or a serious rare event) that is not already in the label in force on the
   as-of date and is not fully explained by a bias or confounder. Supportive case features (serious cases, HCP
-  reporters, dechallenge, literature) raise confidence but are not all required.
+  reporters, drug as primary suspect, literature) raise confidence but are not all required.
 - NOT_A_NEW_SIGNAL: the event (or a clear synonym) is already labelled, OR a specific bias or confounder fully explains
   the disproportionality (e.g. reporting spike after publicity with no independent support, or comparator drugs for
   the same disease show the same disproportionality).

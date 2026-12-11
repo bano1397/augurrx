@@ -3,7 +3,8 @@
   uv run python scripts/wellknown_discovery_demo.py
 
 Phase 1 - Claude is connected only to Wellknown's MCP server and asked to find a tool for point-in-time drug-safety
-          statistics. It searches the index and returns the MCP endpoint it found.
+          statistics. It searches the index, checks the candidate's observed liveness and ownership with Wellknown's
+          check_status before trusting it, and returns the MCP endpoint it found.
 Phase 2 - That discovered endpoint (not hard-coded) is handed to Claude as a new MCP server, restricted to AugurRx's
           free data tools, and Claude answers a pharmacovigilance question with it.
 Uses the Claude API MCP connector (beta mcp-client-2025-11-20). Costs a few cents.
@@ -47,15 +48,19 @@ r1 = client.beta.messages.create(
     output_config={"effort": "low"},
     messages=[{"role": "user", "content": (
         "I need an MCP server that computes FDA adverse-event (FAERS) disproportionality statistics restricted to a "
-        "past 'as of' date, for drug-safety signal validation. Search the Wellknown index, pick the best live match, "
-        "and reply with its MCP endpoint URL on a line starting with 'ENDPOINT: '.")}],
+        "past 'as of' date, for drug-safety signal validation. Search the Wellknown index, pick the best match, then "
+        "call check_status on it and only accept it if Wellknown observed it live and its owner is verified. Reply "
+        "with one line 'TRUST: <observed status, verified yes/no, success rate>' and its MCP endpoint URL on a line "
+        "starting with 'ENDPOINT: '.")}],
 )
 answer = show(r1, "discovery")
 m = re.search(r"ENDPOINT:\s*(https://\S+)", answer)
 if not m:
     sys.exit("No endpoint found:\n" + answer)
-endpoint = m.group(1).rstrip(".,)")
-print(f"\n  Discovered endpoint: {endpoint}\n")
+endpoint = m.group(1).rstrip(".,)`")
+t = re.search(r"TRUST:\s*(.+)", answer)
+print(f"\n  Trust evidence from Wellknown: {t.group(1).strip() if t else '(not stated)'}")
+print(f"  Discovered endpoint: {endpoint}\n")
 
 print("PHASE 2 - use the discovered server (free data tools only)")
 r2 = client.beta.messages.create(

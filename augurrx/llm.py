@@ -69,6 +69,9 @@ class AgentResult:
     model: str = MODEL
 
 
+TOOL_TIME_BUDGET_S = 160
+
+
 def run_agent(
     *,
     name: str,
@@ -101,7 +104,8 @@ def run_agent(
         )
         if tools:
             kwargs["tools"] = tools
-            if rounds >= max_tool_rounds:
+            # Finish within one serverless request (Vercel maxDuration 300 s; one call may take ~110 s).
+            if rounds >= max_tool_rounds or time.monotonic() - t0 > TOOL_TIME_BUDGET_S:
                 kwargs["tool_choice"] = {"type": "none"}
         try:
             resp = client().beta.messages.create(**kwargs)

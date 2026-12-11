@@ -35,7 +35,7 @@ export default function Home() {
 
   useEffect(() => {
     fetch("/api/samples").then((r) => r.json()).then(setSamples).catch(() => setErr("Could not reach the AugurRx API."));
-    fetch("/api/runs?limit=8").then((r) => r.json()).then(setRecent).catch(() => {});
+    fetch("/api/runs?limit=8").then((r) => r.json()).then((d) => { if (Array.isArray(d)) setRecent(d); }).catch(() => {});
   }, []);
 
   async function start(body: object) {
@@ -60,14 +60,17 @@ export default function Home() {
           <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
             Would your safety team have caught it <span className="text-signal">months earlier</span>?
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-muted">
+          <p className="mt-3 max-w-xl text-lg font-medium">
+            AI that checks whether a reported drug side effect is a real new risk, using only the data available at the time.
+          </p>
+          <p className="mt-3 max-w-xl text-base text-muted">
             AugurRx screens FDA adverse-event reports <em>as of any date</em>, validates each signal against the label,
             literature and case reports, lets a Skeptic agent attack it, and writes a report where every number is traced
             to its source. Then a human decides.
           </p>
           <p className="mt-4 max-w-xl border-l-2 border-signal pl-3 text-sm font-medium">
-            Flagged the Ozempic vision-loss signal 8 months before Europe&rsquo;s regulator · cleared 4–6 of 6 statistical false alarms
-            in two held-out backtest runs.{" "}
+            Validated the Ozempic vision-loss signal with data frozen at 30 Sep 2024 — 8 months before Europe&rsquo;s regulator
+            concluded it is a real side effect · cleared 4–6 of 6 statistical false alarms in two backtest runs.{" "}
             <Link href="/backtest" className="whitespace-nowrap font-normal text-accent underline underline-offset-2">See the backtest</Link>
           </p>
         </div>
@@ -110,10 +113,11 @@ export default function Home() {
                       setErr(null);
                       try {
                         const r = await fetch(`/api/samples/${s.id}/open`, { method: "POST" });
-                        if (!r.ok) throw new Error();
-                        router.push(`/runs/${(await r.json()).id}`);
-                      } catch {
-                        setErr("Saved run unavailable — try Run live.");
+                        const d = await r.json().catch(() => ({}));
+                        if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Saved run unavailable — try running it live.");
+                        router.push(`/runs/${d.id}`);
+                      } catch (e) {
+                        setErr(e instanceof TypeError ? "Could not reach the AugurRx API." : (e as Error).message);
                         setBusy(false);
                         setOpening(null);
                       }
@@ -126,9 +130,9 @@ export default function Home() {
                 <button
                   disabled={busy}
                   onClick={() => start({ drugs: s.drugs, as_of: s.as_of, focus_pts: s.focus_pts, screen: false, sample_id: s.id })}
-                  className="rounded-lg border border-field px-3 py-2 text-sm font-medium hover:bg-paper disabled:opacity-50"
+                  className="px-1 py-2 text-xs text-accent underline underline-offset-2 hover:no-underline disabled:opacity-50"
                 >
-                  Run live (~3–5 min)
+                  Run live with AI (~2–4 min, costs ~$0.50)
                 </button>
               </div>
             </article>
@@ -172,19 +176,19 @@ export default function Home() {
             </button>
           </div>
         </form>
-        <p className="mt-3 text-xs text-muted">Only data received on or before the date is used. Live runs call Claude Opus 5.5 and take a few minutes.</p>
+        <p className="mt-3 text-xs text-muted">Only data received on or before the date is used. Live runs call Claude Opus 5.5 and take ~2–4 min.</p>
         {err && <p role="alert" className="mt-3 rounded-lg bg-blocked-soft p-3 text-sm text-blocked">{err}</p>}
       </section>
 
       {recent.length > 0 && (
         <section aria-labelledby="recent-h">
-          <h2 id="recent-h" className="mb-3 text-xl font-semibold">Recent investigations</h2>
+          <h2 id="recent-h" className="mb-3 text-xl font-semibold">Recent live investigations by visitors</h2>
           <ul className="divide-y divide-line rounded-xl border border-line bg-card">
             {recent.map((r) => (
               <li key={r.id}>
                 <Link href={`/runs/${r.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm hover:bg-paper">
                   <span className="font-medium">{capitalize(r.drugs.join(", "))}</span>
-                  <span className="num font-mono text-muted">as of {r.as_of}</span>
+                  <span className="num text-muted">as of {humanDate(r.as_of)}</span>
                   <span className="ml-auto text-xs text-muted">{STATUS_TEXT[r.status] ?? r.status.replaceAll("_", " ").toLowerCase()}</span>
                   {r.verdicts.filter(Boolean).map((v, i) => <VerdictChip key={i} v={v!} />)}
                 </Link>

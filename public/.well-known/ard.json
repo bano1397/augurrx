@@ -1,0 +1,69 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "AugurRx",
+    "identifier": "augurrx.vercel.app",
+    "documentationUrl": "https://github.com/bano1397/augurrx"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:augurrx.vercel.app:server:augurrx",
+      "displayName": "AugurRx MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://augurrx.vercel.app/mcp/server.json",
+      "description": "Remote MCP server (Streamable HTTP): point-in-time FAERS statistics, US label and PubMed checks as of any date, and full agentic drug-safety signal assessments.",
+      "tags": [
+        "pharmacovigilance",
+        "drug safety",
+        "faers",
+        "signal detection",
+        "mcp",
+        "point-in-time"
+      ],
+      "capabilities": [
+        "disproportionality",
+        "reporting_trend",
+        "label_as_of",
+        "literature_as_of",
+        "start_assessment",
+        "advance_assessment"
+      ],
+      "representativeQueries": [
+        "is semaglutide disproportionately reported with optic neuropathy in FAERS as of 2024-09-30",
+        "was this adverse event in the US drug label on a given date",
+        "assess a drug safety signal with cited evidence"
+      ],
+      "version": "0.1.0",
+      "metadata": {
+        "endpoint": "https://augurrx.vercel.app/api/mcp",
+        "transport": "streamable-http",
+        "pricing": "free",
+        "license": "MIT"
+      }
+    },
+    {
+      "identifier": "urn:air:augurrx.vercel.app:agent:augurrx",
+      "displayName": "AugurRx A2A agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://augurrx.vercel.app/.well-known/agent-card.json",
+      "description": "A2A JSON-RPC endpoint (message/send) for the free point-in-time pharmacovigilance data tools.",
+      "tags": [
+        "pharmacovigilance",
+        "drug safety",
+        "a2a"
+      ],
+      "capabilities": [
+        "disproportionality",
+        "reporting_trend",
+        "label_as_of",
+        "literature_as_of"
+      ],
+      "version": "0.1.0",
+      "metadata": {
+        "endpoint": "https://augurrx.vercel.app/api/a2a",
+        "pricing": "free",
+        "license": "MIT"
+      }
+    }
+  ]
+}

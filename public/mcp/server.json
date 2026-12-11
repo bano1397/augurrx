@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.vercel.augurrx/augurrx",
+  "description": "Point-in-time drug-safety signal tools: FAERS disproportionality, label and literature checks as of any date, and full Validator/Skeptic signal assessments with a grounded, cited report.",
+  "version": "0.1.0",
+  "websiteUrl": "https://augurrx.vercel.app",
+  "repository": {
+    "url": "https://github.com/bano1397/augurrx",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://augurrx.vercel.app/api/mcp"
+    }
+  ],
+  "tools": [
+    "disproportionality",
+    "reporting_trend",
+    "label_as_of",
+    "literature_as_of",
+    "start_assessment",
+    "advance_assessment"
+  ],
+  "_meta": {
+    "app.vercel.augurrx": {
+      "agentCard": "https://augurrx.vercel.app/.well-known/agent-card.json",
+      "ard": "https://augurrx.vercel.app/.well-known/ard.json",
+      "a2a": "https://augurrx.vercel.app/api/a2a",
+      "license": "MIT",
+      "pricing": "free (public demo with a daily AI budget)"
+    }
+  }
+}

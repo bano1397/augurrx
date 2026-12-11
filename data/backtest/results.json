@@ -6257,5 +6257,5 @@
   ],
   "note": "Blinded: drug, brand and event names replaced by tokens in everything the AI reads; literature search disabled. Synonyms inside label snippets may still leak. Probe: no data, no tools."
  },
- "variance_note": "The same 24 held-out cases were run twice: v2 (before the audit fixes) and v2.1 (final code). Follow-up specificity was 92% and 75%, PPV 88% and 70%, sensitivity 58% both: LLM verdicts vary between runs, so we report the range and use the final code's run as the headline."
+ "variance_note": "The same 24 test-set cases were run twice: v2 (before the audit fixes) and v2.1 (final code). Follow-up specificity was 92% and 75%, PPV 88% and 70%, sensitivity 58% both: LLM verdicts vary between runs, so we report the range and use the final code's run as the headline."
 }

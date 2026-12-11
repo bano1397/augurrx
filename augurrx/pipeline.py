@@ -18,7 +18,8 @@ from .grounding import check_report
 from .ledger import Ledger
 
 # A small, curated list of rare serious events that deserve case review even with very
-# few reports (our own list, inspired by - not copied from - EMA's designated medical events).
+# few reports. This is our own short list of rare, serious event types; it is NOT EMA's official
+# Designated Medical Event (DME) or Important Medical Event (IME) list.
 # Classic rare, serious, typically drug-induced reactions. Deliberately excludes every event in our own
 # evaluation cases (audit finding: including them would let hindsight into the rule).
 DESIGNATED_MEDICAL_EVENTS = {
@@ -171,7 +172,18 @@ def _investigate(run: dict, ctx: RunContext, emit) -> None:
             run["status"] = "AWAIT_HUMAN"
 
 
-def advance(run: dict, cache=None, on_event: Callable[[dict], None] | None = None) -> dict:
+def _attempt_key(run: dict) -> str:
+    return f'{run["status"]}:{run["cursor"]["candidate"]}:{run["cursor"]["phase"]}'
+
+
+def count_attempt(run: dict) -> None:
+    """Count an attempt at the current step (call and persist before running it)."""
+    attempts = run.setdefault("attempts", {})
+    key = _attempt_key(run)
+    attempts[key] = attempts.get(key, 0) + 1
+
+
+def advance(run: dict, cache=None, on_event: Callable[[dict], None] | None = None, counted: bool = False) -> dict:
     """Execute one step of the run in place and return it."""
     if run["status"] in ("AWAIT_HUMAN", "DONE", "FAILED"):
         return run
@@ -182,10 +194,9 @@ def advance(run: dict, cache=None, on_event: Callable[[dict], None] | None = Non
         if on_event:
             on_event(e)
 
-    key = f'{run["status"]}:{run["cursor"]["candidate"]}:{run["cursor"]["phase"]}'
-    attempts = run.setdefault("attempts", {})
-    attempts[key] = attempts.get(key, 0) + 1
-    if attempts[key] > 2:
+    if not counted:
+        count_attempt(run)
+    if run["attempts"][_attempt_key(run)] > 2:
         run["status"] = "FAILED"
         run["error"] = "This step failed twice; stopped to avoid repeated cost."
         emit({"type": "error", "message": run["error"]})

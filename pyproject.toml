@@ -9,7 +9,6 @@ dependencies = [
   "httpx>=0.27",
   "pydantic>=2.8",
   "anthropic",
-  "google-genai",
   "sqlalchemy>=2.0",
   "psycopg[binary]>=3.2",
   "pypdf>=5",

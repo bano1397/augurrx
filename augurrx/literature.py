@@ -22,8 +22,10 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
-def parse_pubmed_date(s: str | None) -> date | None:
-    """'2024 Aug 1', '2024 Jul 30', '2024 Dec', '2024/07/03 00:00', '2024' -> date (earliest plausible day)."""
+def parse_pubmed_date(s: str | None, latest: bool = False) -> date | None:
+    """'2024 Aug 1', '2024 Jul 30', '2024 Dec', '2024/07/03 00:00', '2024' -> date.
+    A year-only or month-only date gives the earliest plausible day, or with latest=True the last one
+    (used by the temporal firewall so '2024' never passes as 1 Jan 2024)."""
     if not s:
         return None
     s = s.strip()
@@ -34,7 +36,13 @@ def parse_pubmed_date(s: str | None) -> date | None:
     if not m:
         return None
     y = int(m[1])
+    if latest and not m[2]:
+        return date(y, 12, 31)
     mo = _MONTHS.get((m[2] or "jan").lower()[:3], 1)
+    if latest and not m[3]:
+        import calendar
+
+        return date(y, mo, calendar.monthrange(y, mo)[1])
     d = int(m[3]) if m[3] else 1
     try:
         return date(y, mo, d)
@@ -91,8 +99,11 @@ class PubMed:
             dates = [parse_pubmed_date(x.get(k)) for k in ("epubdate", "pubdate", "sortpubdate")]
             dates = [d for d in dates if d]
             earliest = min(dates) if dates else None
-            if earliest and earliest > as_of:
-                continue  # temporal firewall
+            # Temporal firewall: a partial date ("2024", "2024 Dec") counts as its LAST possible day.
+            latest_ok = [parse_pubmed_date(x.get(k), latest=True) for k in ("epubdate", "pubdate", "sortpubdate")]
+            latest_ok = [d for d in latest_ok if d]
+            if (earliest and earliest > as_of) or (latest_ok and min(latest_ok) > as_of):
+                continue
             papers.append({
                 "pmid": pmid,
                 "title": x.get("title", "")[:300],

@@ -34,6 +34,7 @@ limits = Table(
 )
 
 _engine: Engine | None = None
+MAX_CACHE_VALUE_BYTES = 3_000_000
 
 
 def _url() -> str:
@@ -79,12 +80,19 @@ def load_run(run_id: str) -> dict | None:
 
 
 def list_runs(limit: int = 20) -> list[dict]:
+    """Public list of real live investigations only: no saved sample runs, no visitors' replay copies
+    (their decisions would spoil the reveal), nothing unfinished or failed."""
     with engine().begin() as c:
         rows = c.execute(select(runs.c.id, runs.c.status, runs.c.label, runs.c.data, runs.c.updated_at)
-                         .order_by(runs.c.updated_at.desc()).limit(limit)).all()
+                         .where(runs.c.status.in_(["AWAIT_HUMAN", "DONE"]))
+                         .order_by(runs.c.updated_at.desc()).limit(200)).all()
     out = []
     for r in rows:
+        if len(out) >= limit:
+            break
         d = json.loads(r.data)
+        if d.get("seed") or d.get("replay_of") or not d.get("candidates"):
+            continue
         out.append({"id": r.id, "status": r.status, "label": r.label, "drugs": d["drugs"], "as_of": d["as_of"],
                     "verdicts": [c.get("verdict", {}).get("final_verdict") for c in d.get("candidates", [])],
                     "updated_at": str(r.updated_at)})
@@ -126,14 +134,15 @@ def latest_finished_run(label: str, original_only: bool = False) -> str | None:
 
 
 def spend_today_usd() -> float:
-    """Sum of model cost of runs updated today (UTC). Replays carry their original cost, so skip them."""
+    """Sum of model cost of runs updated today (UTC). Replays and saved sample runs carry costs paid
+    earlier, so skip them."""
     start = _now().replace(hour=0, minute=0, second=0, microsecond=0)
     total = 0.0
     with engine().begin() as c:
         rows = c.execute(select(runs.c.data).where(runs.c.updated_at >= start)).all()
     for r in rows:
         d = json.loads(r[0])
-        if not d.get("replay_of"):
+        if not d.get("replay_of") and not d.get("seed"):
             total += float(d.get("usage", {}).get("cost_usd", 0) or 0)
     return total
 
@@ -188,7 +197,10 @@ class DBCache:
 
         h = hashlib.sha256(key.encode()).hexdigest()
         fetched = value.get("_fetched_at") or _now().isoformat(timespec="seconds")
+        blob = json.dumps(value)
+        if len(blob) > MAX_CACHE_VALUE_BYTES:
+            return  # don't let one huge response (or a flood of them) fill the database
         with engine().begin() as c:
             if c.execute(select(cache_t.c.key).where(cache_t.c.key == h)).first():
                 return
-            c.execute(cache_t.insert().values(key=h, full_key=key[:2000], value=json.dumps(value), fetched_at=fetched))
+            c.execute(cache_t.insert().values(key=h, full_key=key[:2000], value=blob, fetched_at=fetched))

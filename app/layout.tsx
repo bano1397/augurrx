@@ -7,10 +7,28 @@ import { Abbr } from "./components/Abbr";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
+const DESCRIPTION =
+  "AI that checks whether a reported drug side effect is a real new risk, using only the data available at the time. " +
+  "Claude agents validate FDA adverse-event signals point-in-time, a Skeptic agent argues back, every number is traced to " +
+  "its source, and a human decides. Backtested on a published reference set of label changes and negative controls.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://augurrx.vercel.app"),
   title: "AugurRx — drug-safety signals, proven on history",
-  description:
-    "An AI agent that validates drug-safety signals in FDA data point-in-time, argues with itself, cites every number, and is backtested against real regulator decisions.",
+  description: DESCRIPTION,
+  applicationName: "AugurRx",
+  openGraph: {
+    type: "website",
+    siteName: "AugurRx",
+    title: "AugurRx — drug-safety signals, proven on history",
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AugurRx — drug-safety signals, proven on history",
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -130,6 +130,7 @@ def _case_summary(rec: dict, drugs: list[str]) -> dict:
     pat = rec.get("patient", {}) or {}
     drugs_l = [normal.lower() for normal in drugs]
     suspect, concomitant, dechallenge, rechallenge, start = [], [], [], [], []
+    target_is_suspect = False
     for d in pat.get("drug", []) or []:
         names = [n.lower() for n in (d.get("openfda", {}) or {}).get("generic_name", [])] or [
             (d.get("medicinalproduct") or "").lower()
@@ -138,6 +139,8 @@ def _case_summary(rec: dict, drugs: list[str]) -> dict:
         label = names[0] if names else "?"
         if d.get("drugcharacterization") == "1":
             suspect.append(label)
+            if is_target:
+                target_is_suspect = True
         else:
             concomitant.append(label)
         if is_target:
@@ -158,6 +161,7 @@ def _case_summary(rec: dict, drugs: list[str]) -> dict:
         "sex": pat.get("patientsex"),
         "suspect_drugs": sorted(set(suspect))[:8],
         "concomitant_count": len(concomitant),
+        "target_is_suspect": target_is_suspect,  # FAERS drugcharacterization 1 = primary suspect
         "target_actiondrug": dechallenge[:1],  # 1 withdrawn,2 reduced,3 increased,4 unchanged
         "target_rechallenge": rechallenge[:1],
         "target_start": start[:1],
@@ -178,7 +182,10 @@ def case_series(fda: OpenFDA, ledger: Ledger, drugs: list[str], pts: list[str], 
         "consumer_reported": sum(1 for c in cases if c["reporter_qualification"] == "5"),
         "serious": sum(1 for c in cases if c["serious"] == "1"),
         "deaths": sum(1 for c in cases if c["death"] == "1"),
-        "positive_dechallenge_info": sum(1 for c in cases if c["target_actiondrug"] and c["target_actiondrug"][0] == "1"),
+        # actiondrug 1 = "drug withdrawn". It says nothing about whether the reaction then resolved,
+        # so it is NOT positive dechallenge (FAERS does not code the outcome after withdrawal).
+        "drug_withdrawn": sum(1 for c in cases if c["target_actiondrug"] and c["target_actiondrug"][0] == "1"),
+        "target_not_primary_suspect": sum(1 for c in cases if not c["target_is_suspect"]),
         "multiple_suspects": sum(1 for c in cases if len(c["suspect_drugs"]) > 1),
         "possible_duplicates": n - len({(c["age"], c["sex"], c["received"], tuple(c["reactions"][:3])) for c in cases}) if cases else 0,
     }

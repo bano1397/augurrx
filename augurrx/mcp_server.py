@@ -6,6 +6,7 @@ import os
 from datetime import date
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from . import db, faers, guards, pipeline
 from .context import default_cache
@@ -14,6 +15,7 @@ from .ledger import Ledger
 from .literature import PubMed, literature_as_of as _lit
 from .openfda import OpenFDA
 
+MAX_MCP_CALLS_PER_DAY = int(os.getenv("AUGURRX_MAX_MCP_CALLS", "3000"))  # all tools, all callers
 PUBLIC_URL = os.getenv("AUGURRX_PUBLIC_URL", "https://augurrx.vercel.app")
 
 mcp = MCPServer(
@@ -37,10 +39,12 @@ def _safe(fn):
 
     @functools.wraps(fn)
     def wrapper(*a, **k):
+        if db.hit_rate_limit(f"mcp-calls:{date.today().isoformat()}", MAX_MCP_CALLS_PER_DAY):
+            raise ToolError("Daily limit for AugurRx MCP tool calls reached. Try again tomorrow.")
         try:
             return fn(*a, **k)
         except (ValueError, guards.GuardError) as e:
-            return {"error": str(e)[:300]}
+            raise ToolError(str(e)[:300]) from e  # returned to the client with isError: true
     return wrapper
 
 

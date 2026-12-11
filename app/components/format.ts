@@ -104,11 +104,39 @@ export function capitalize(s: string) {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // "2024-09-30" -> "30 Sep 2024" (UTC, so no off-by-one from local time zones).
+// Partial dates keep their precision: "2024-07" -> "Jul 2024", "2024" -> "2024".
 export function humanDate(iso: string | null | undefined) {
   if (!iso) return "—";
-  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
+  const s = String(iso).trim();
+  const ym = s.match(/^(\d{4})-(\d{2})$/);
+  if (ym) return `${MONTHS[Number(ym[2]) - 1] ?? ym[2]} ${ym[1]}`;
+  if (/^\d{4}$/.test(s)) return s;
+  if (/^\d{8}$/.test(s)) return humanDate(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`); // FAERS "20240930"
+  if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return s;
+  const d = new Date(`${s.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return s;
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+// "2026-12-12T14:05:09Z" -> "12 Dec 2026, 14:05 UTC".
+export function humanDateTime(iso: string | null | undefined) {
+  if (!iso) return "—";
+  if (!/T\d{2}:\d{2}/.test(iso)) return humanDate(iso);
+  const d = new Date(/(Z|[+-]\d{2}:?\d{2})$/i.test(iso) ? iso : `${iso}Z`); // naive timestamps are UTC
+  if (Number.isNaN(d.getTime())) return humanDate(iso);
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${hh}:${mm} UTC`;
+}
+
+// Replace ISO dates inside free text ("as of 2024-09-30") with the display style.
+export function humanDatesIn(text: string) {
+  return text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (m) => humanDate(m));
+}
+
+// plural(1, "month") -> "1 month"; plural(8, "month") -> "8 months".
+export function plural(n: number, word: string, many?: string) {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? word : many ?? `${word}s`}`;
 }
 
 function roundCount(x: number) {

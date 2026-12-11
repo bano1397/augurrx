@@ -1,27 +1,80 @@
 {
   "protocolVersion": "0.3.0",
   "name": "AugurRx",
-  "description": "Pharmacovigilance agent: screens FDA adverse-event reports (FAERS) as of any date, validates drug-safety signals against the label, literature and case reports, challenges them with a Skeptic agent, and returns a grounded, cited assessment for human approval. All tools are point-in-time.",
-  "url": "https://augurrx.vercel.app/api/mcp",
+  "description": "Pharmacovigilance agent: screens FDA adverse-event reports (FAERS) as of any past date, validates drug-safety signals against the label, literature and case reports, challenges them with a Skeptic agent, and returns a grounded, cited assessment for human approval. This A2A endpoint serves the free point-in-time data tools; the full Validator/Skeptic assessment is available over MCP at https://augurrx.vercel.app/api/mcp.",
+  "url": "https://augurrx.vercel.app/api/a2a",
   "preferredTransport": "JSONRPC",
   "version": "0.1.0",
-  "provider": { "organization": "Shehar Bano", "url": "https://github.com/bano1397/augurrx" },
+  "provider": {
+    "organization": "Shehar Bano",
+    "url": "https://github.com/bano1397/augurrx"
+  },
   "documentationUrl": "https://github.com/bano1397/augurrx#use-it-from-any-ai-agent-mcp",
-  "capabilities": { "streaming": false, "pushNotifications": false },
-  "defaultInputModes": ["application/json", "text/plain"],
-  "defaultOutputModes": ["application/json"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
   "skills": [
-    { "id": "disproportionality", "name": "FAERS disproportionality as of a date",
+    {
+      "id": "disproportionality",
+      "name": "FAERS disproportionality as of a date",
       "description": "ROR, PRR, chi-squared and IC for a drug and MedDRA terms, counting only reports received on or before as_of.",
-      "tags": ["pharmacovigilance", "drug safety", "faers", "statistics"],
-      "examples": ["disproportionality(drug='semaglutide', event_terms=['OPTIC ISCHAEMIC NEUROPATHY'], as_of='2024-09-30')"] },
-    { "id": "label_as_of", "name": "US label in force on a date",
-      "description": "Searches the Drugs@FDA label versions in force on as_of for given terms.",
-      "tags": ["drug labels", "fda", "point-in-time"] },
-    { "id": "literature_as_of", "name": "PubMed as of a date",
-      "description": "PubMed search restricted to papers available on or before as_of.", "tags": ["literature", "pubmed"] },
-    { "id": "signal_assessment", "name": "Full signal assessment",
-      "description": "Validator + Skeptic agents (Claude Opus 5.5), code rule check and grounded report; start_assessment then advance_assessment.",
-      "tags": ["agent", "signal validation", "gvp module ix"] }
+      "tags": [
+        "pharmacovigilance",
+        "drug safety",
+        "faers",
+        "statistics",
+        "point-in-time"
+      ],
+      "examples": [
+        "{\"kind\":\"data\",\"data\":{\"tool\":\"disproportionality\",\"arguments\":{\"drug\":\"semaglutide\",\"event_terms\":[\"OPTIC ISCHAEMIC NEUROPATHY\"],\"as_of\":\"2024-09-30\"}}}"
+      ]
+    },
+    {
+      "id": "reporting_trend",
+      "name": "Quarterly reporting trend",
+      "description": "Cumulative FAERS reports and ROR at each quarter end up to as_of, showing when a signal appeared.",
+      "tags": [
+        "faers",
+        "trend",
+        "point-in-time"
+      ],
+      "examples": [
+        "{\"kind\":\"data\",\"data\":{\"tool\":\"reporting_trend\",\"arguments\":{\"drug\":\"semaglutide\",\"event_terms\":[\"OPTIC ISCHAEMIC NEUROPATHY\"],\"as_of\":\"2024-09-30\"}}}"
+      ]
+    },
+    {
+      "id": "label_as_of",
+      "name": "US label in force on a date",
+      "description": "Searches the Drugs@FDA label versions in force on as_of for given terms and returns matching snippets.",
+      "tags": [
+        "drug labels",
+        "fda",
+        "point-in-time"
+      ],
+      "examples": [
+        "{\"kind\":\"data\",\"data\":{\"tool\":\"label_as_of\",\"arguments\":{\"drug\":\"semaglutide\",\"terms\":[\"ischemic optic neuropathy\"],\"as_of\":\"2024-09-30\"}}}"
+      ]
+    },
+    {
+      "id": "literature_as_of",
+      "name": "PubMed as of a date",
+      "description": "PubMed search restricted to papers available on or before as_of.",
+      "tags": [
+        "literature",
+        "pubmed",
+        "point-in-time"
+      ],
+      "examples": [
+        "{\"kind\":\"data\",\"data\":{\"tool\":\"literature_as_of\",\"arguments\":{\"query\":\"semaglutide NAION\",\"as_of\":\"2024-09-30\"}}}"
+      ]
+    }
   ]
 }

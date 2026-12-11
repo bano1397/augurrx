@@ -35,7 +35,8 @@ TOOL_DEFS = {
     "case_series": {
         "description": (
             "Sample individual FAERS case reports for the drug and event as of the date: reporter type, seriousness, "
-            "co-suspect drugs, dechallenge info, possible duplicates."
+            "whether the drug is the primary suspect, co-suspect drugs, drug withdrawn (outcome after withdrawal is not coded), "
+            "possible duplicates."
         ),
         "input_schema": _schema({"pts": {"type": "array", "items": {"type": "string"}}}, ["pts"]),
     },
