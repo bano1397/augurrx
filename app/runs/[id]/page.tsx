@@ -134,14 +134,9 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
         </div>
         <AsOf date={run.as_of} />
         <span className="rounded-full border border-line bg-card px-3 py-1 text-sm">{STATUS_LABEL[run.status] ?? run.status}</span>
-        <dl className="ml-auto flex gap-5 text-sm">
-          <Stat label="Evidence items" value={String(run.ledger.length)} />
-          <Stat label="AI time" value={`${run.usage.agent_seconds}s`} />
-          <Stat label="Model cost" value={`$${run.usage.cost_usd.toFixed(2)}`} />
-        </dl>
       </header>
 
-      <SummaryBanner run={run} />
+      <SummaryBanner run={run} main={main} />
       <Announcer run={run} />
 
       {run.error && (
@@ -191,7 +186,7 @@ export default function RunPage({ params }: { params: Promise<{ id: string }> })
   );
 }
 
-function SummaryBanner({ run }: { run: Run }) {
+function SummaryBanner({ run, main }: { run: Run; main: Candidate | null }) {
   const decided = run.candidates.filter((c) => c.verdict);
   const one = run.candidates.length === 1 ? run.candidates[0] : null;
   let verdict: string;
@@ -202,17 +197,46 @@ function SummaryBanner({ run }: { run: Run }) {
     verdict = [...counts].map(([v, n]) => `${verdictLabel(v)} ×${n}`).join(", ");
   } else verdict = run.status === "FAILED" ? "Stopped before a verdict" : "Verdict pending";
   const showJump = run.status === "AWAIT_HUMAN" || (run.status === "DONE" && !!run.decision);
+  const code = (one ?? main)?.verdict?.final_verdict;
+  const tone = code === "VALIDATED_SIGNAL" ? "text-validated" : code === "NOT_A_NEW_SIGNAL" ? "text-refuted" : code === "NEEDS_MORE_DATA" ? "text-signal" : "text-ink";
+  const ring = code === "VALIDATED_SIGNAL" ? "border-validated/50" : code === "NEEDS_MORE_DATA" ? "border-signal/50" : "border-line";
+  const reason = (one ?? main)?.verdict?.reason_code;
+  const s = main?.stats;
+  const g = main?.grounding;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-card px-4 py-3">
-      <p className="text-base">
-        <span className="text-muted">AugurRx verdict with data as of </span><span className="num">{humanDate(run.as_of)}</span>
-        <span className="text-muted">: </span><strong className="font-semibold">{verdict}</strong>
-      </p>
-      {showJump && (
-        <a href="#decision" className="ml-auto rounded-lg border border-field px-3 py-1.5 text-sm font-medium hover:bg-paper">
-          Jump to decision <span aria-hidden>↓</span>
-        </a>
-      )}
+    <section aria-label="Verdict and key numbers" className={`rounded-2xl border ${ring} bg-card`}>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+        <div>
+          <p className="text-sm text-muted">AugurRx verdict with data as of <span className="num">{humanDate(run.as_of)}</span></p>
+          <p className={`mt-0.5 text-2xl font-semibold tracking-tight md:text-3xl ${tone}`}>
+            {verdict}
+            {reason && reason !== "NONE" && <span className="ml-3 align-middle text-base font-normal text-muted">· {reasonLabel(reason)}</span>}
+          </p>
+        </div>
+        {showJump && (
+          <a href="#decision" className="ml-auto rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90">
+            Jump to decision <span aria-hidden>↓</span>
+          </a>
+        )}
+      </div>
+      <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
+        {s?.a != null && <Tile label="Reports" value={Number(s.a).toLocaleString("en-US")} sub={s.expected != null ? `vs ~${Number(s.expected).toFixed(1)} expected` : undefined} />}
+        {s?.ror != null && <Tile label={<Abbr k="ROR" />} value={fmt(s.ror)} sub={s.ror_lo != null ? `95% CI ${fmt(s.ror_lo)}–${fmt(s.ror_hi)}` : undefined} />}
+        <Tile label="Evidence items" value={String(run.ledger.length)} sub="hash-chained ledger" />
+        <Tile label="Claims traced" value={g ? String(g.claims_checked) : "—"}
+          sub={g ? (g.passed ? "grounding check passed" : "grounding check FAILED") : "report pending"} tone={g ? (g.passed ? "text-validated" : "text-blocked") : undefined} />
+        <Tile label="AI time · cost" value={`${Math.round(run.usage.agent_seconds)}s`} sub={`$${run.usage.cost_usd.toFixed(2)} model cost`} />
+      </dl>
+    </section>
+  );
+}
+
+function Tile({ label, value, sub, tone }: { label: React.ReactNode; value: string; sub?: string; tone?: string }) {
+  return (
+    <div className="border-line px-5 py-3 [&:not(:first-child)]:border-l">
+      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
+      <dd className="num mt-0.5 font-mono text-2xl font-medium">{value}</dd>
+      {sub && <dd className={`num text-xs ${tone ?? "text-muted"}`}>{sub}</dd>}
     </div>
   );
 }
@@ -235,15 +259,6 @@ function AsOf({ date }: { date: string }) {
     <div className="rounded-lg border border-signal/40 bg-signal-soft px-3 py-1.5 text-sm">
       <span className="text-muted">Knowledge frozen at </span>
       <span className="num font-medium text-signal">{humanDate(date)}</span>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-xs text-muted">{label}</dt>
-      <dd className="num font-mono font-medium">{value}</dd>
     </div>
   );
 }
@@ -344,7 +359,7 @@ function withdrawnCount(a: CaseAggregate) {
   return a.drug_withdrawn ?? a.positive_dechallenge_info;
 }
 
-function CaseSeriesLine({ ev, drug, cite }: { ev: Evidence; drug: string; cite: (ids: string[]) => React.ReactNode }) {
+function CaseSeriesLine({ ev, drug, cite, full }: { ev: Evidence; drug: string; cite: (ids: string[]) => React.ReactNode; full: boolean }) {
   const a = ev.summary.aggregate as CaseAggregate;
   const n = a.sampled ?? 0;
   if (!n) return null;
@@ -356,9 +371,10 @@ function CaseSeriesLine({ ev, drug, cite }: { ev: Evidence; drug: string; cite: 
   if (a.multiple_suspects) parts.push(`${a.multiple_suspects} name more than one suspect drug`);
   if (withdrawn != null) parts.push(`drug withdrawn in ${withdrawn} (outcome after withdrawal is not coded, so this is not dechallenge)`);
   return (
-    <p className="border-b border-line px-5 py-3 text-sm text-muted">
-      <span className="font-medium text-ink">Case sample ({plural(n, "report")}):</span> {parts.join(" · ")}.{cite([ev.id])}
-    </p>
+    <div className="border-b border-line px-5 py-3 text-sm text-muted">
+      <p className={full ? "" : "line-clamp-1"}><span className="font-medium text-ink">Case sample ({plural(n, "report")}):</span> {parts.join(" · ")}.</p>
+      {cite([ev.id])}
+    </div>
   );
 }
 
@@ -368,6 +384,13 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
   const s = c.stats;
   const v = c.validator_final ?? c.validator_1;
   const plain = plainStats(s);
+  const [full, setFull] = useState(false);
+  const toggle = (
+    <button type="button" onClick={() => setFull(!full)} aria-expanded={full}
+      className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-xs font-medium text-accent hover:bg-paper">
+      {full ? "Show less" : "Show full reasoning"}
+    </button>
+  );
   return (
     <article className="rounded-xl border border-line bg-card">
       <header className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
@@ -381,10 +404,10 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
       {plain && (
         <p className="border-b border-line px-5 py-3 text-sm">
           <span className="num">{plain}</span>
-          <span className="text-muted"> in <Abbr k="FAERS" />, as of the frozen date. Counts include reports listing the drug in any role (suspect or concomitant).</span>
+          <span className="text-muted"> in <Abbr k="FAERS" />, as of the frozen date.{full ? " Counts include reports listing the drug in any role (suspect or concomitant)." : ""}</span>
         </p>
       )}
-      {caseSeries && <CaseSeriesLine ev={caseSeries} drug={drug} cite={cite} />}
+      {caseSeries && <CaseSeriesLine ev={caseSeries} drug={drug} cite={cite} full={full} />}
 
       <div className="grid gap-4 px-5 py-4 sm:grid-cols-5">
         <Metric label="Reports (n)" value={s.a} />
@@ -396,7 +419,10 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
 
       {v && (
         <section className="border-t border-line px-5 py-4" aria-label="Validator checklist">
-          <h3 className="mb-1 text-sm font-semibold">Validator checklist <span className="font-normal text-muted">(<Abbr k="GVP" /> Module IX validation)</span></h3>
+          <div className="mb-1 flex items-center gap-2">
+            <h3 className="text-sm font-semibold">Validator checklist <span className="font-normal text-muted">(<Abbr k="GVP" /> Module IX validation)</span></h3>
+            {toggle}
+          </div>
           <p className="mb-3 text-xs text-muted">
             <span aria-hidden>▲</span> supports the signal · <span aria-hidden>▼</span> argues against · <span aria-hidden>•</span> neutral · <span aria-hidden>?</span> unavailable
           </p>
@@ -404,7 +430,7 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
             {Object.entries(v.checklist).map(([k, item]) => (
               <div key={k} className="grid gap-1 sm:grid-cols-[150px_1fr]">
                 <dt className="font-medium capitalize">{k.replaceAll("_", " ")}<Finding f={item.finding} /></dt>
-                <dd className="text-muted">{plainEnums(item.answer)}{cite(item.evidence_ids)}</dd>
+                <dd className="text-muted"><p className={full ? "" : "line-clamp-2"}>{plainEnums(item.answer)}</p>{cite(item.evidence_ids)}</dd>
               </div>
             ))}
           </dl>
@@ -417,7 +443,10 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
 
       {c.skeptic && (
         <section className="border-t border-line bg-paper/60 px-5 py-4" aria-label="Skeptic objections">
-          <h3 className="mb-2 text-sm font-semibold">Skeptic&rsquo;s objections</h3>
+          <div className="mb-2 flex items-center gap-2">
+            <h3 className="text-sm font-semibold">Skeptic&rsquo;s objections</h3>
+            {toggle}
+          </div>
           {c.skeptic.objections.length === 0 && <p className="text-sm text-muted">No evidence-backed objection found.</p>}
           <ul className="space-y-3 text-sm">
             {c.skeptic.objections.map((o, i) => {
@@ -425,11 +454,13 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
               return (
                 <li key={i} className="rounded-lg border border-line bg-card p-3">
                   <p><Badge tone={o.severity === "fatal" ? "blocked" : o.severity === "major" ? "signal" : "refuted"}>{reasonLabel(o.code)} · {o.severity}</Badge></p>
-                  <p className="mt-1">{plainEnums(o.claim)}{cite(o.evidence_ids)}</p>
+                  <p className={`mt-1 ${full ? "" : "line-clamp-3"}`}>{plainEnums(o.claim)}</p>
+                  {cite(o.evidence_ids)}
                   {resp && (
-                    <p className="mt-2 border-l-2 border-validated pl-3 text-muted">
-                      <strong className="text-ink">Validator {resp.concede ? "concedes" : "responds"}:</strong> {plainEnums(resp.response)}{cite(resp.evidence_ids)}
-                    </p>
+                    <div className="mt-2 border-l-2 border-validated pl-3 text-muted">
+                      <p className={full ? "" : "line-clamp-2"}><strong className="text-ink">Validator {resp.concede ? "concedes" : "responds"}:</strong> {plainEnums(resp.response)}</p>
+                      {cite(resp.evidence_ids)}
+                    </div>
                   )}
                 </li>
               );
@@ -445,7 +476,7 @@ function CandidateCard({ c, cite, working, phase, drug, caseSeries }: {
         <section className="border-t border-line px-5 py-4">
           <p className="text-sm"><strong>Final verdict:</strong> <VerdictChip v={c.verdict.final_verdict} />{" "}
             {c.verdict.reason_code !== "NONE" && <span className="text-muted">Reason: {reasonLabel(c.verdict.reason_code)}</span>}</p>
-          {v?.rationale && <RichText text={v.rationale} className="mt-2 text-sm text-muted" />}
+          {v?.rationale && <div className={full ? "" : "line-clamp-3"}><RichText text={v.rationale} className="mt-2 text-sm text-muted" /></div>}
           {c.verdict.overrides.map((o, i) => (
             <p key={i} className="mt-2 rounded bg-signal-soft p-2 text-xs text-signal">Rule check override: {plainEnums(o)}</p>
           ))}
@@ -484,16 +515,26 @@ function ReportView({ c, cite }: { c: Candidate; cite: (ids: string[]) => React.
           })}
         </dl>
       )}
-      {r.sections.map((s, i) => (
-        <div key={i} className="mt-4">
-          <h4 className="font-semibold">{plainEnums(s.heading)}</h4>
-          {s.paragraphs.map((p, j) => <p key={j} className="mt-1 text-sm leading-relaxed">{plainEnums(p.text)}{cite(p.evidence_ids)}</p>)}
+      <div className="mt-4 rounded-lg border-l-4 border-signal bg-signal-soft/50 p-3">
+        <h4 className="text-xs font-semibold uppercase tracking-wide text-signal">Recommended action</h4>
+        <p className="mt-1 text-sm">{plainEnums(r.recommended_action)}</p>
+      </div>
+      <details className="group mt-4 rounded-lg border border-line">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-medium text-accent">
+          <span className="group-open:hidden">Read the full report ({plural(r.sections.length, "section")} + limitations) ▾</span>
+          <span className="hidden group-open:inline">Hide the full report ▴</span>
+        </summary>
+        <div className="border-t border-line px-4 pb-4">
+          {r.sections.map((s, i) => (
+            <div key={i} className="mt-4">
+              <h4 className="font-semibold">{plainEnums(s.heading)}</h4>
+              {s.paragraphs.map((p, j) => <p key={j} className="mt-1 text-sm leading-relaxed">{plainEnums(p.text)}{cite(p.evidence_ids)}</p>)}
+            </div>
+          ))}
+          <h4 className="mt-4 font-semibold">Limitations</h4>
+          <ul className="list-disc pl-5 text-sm text-muted">{r.limitations.map((l, i) => <li key={i}>{plainEnums(l)}</li>)}</ul>
         </div>
-      ))}
-      <h4 className="mt-4 font-semibold">Recommended action</h4>
-      <p className="text-sm">{plainEnums(r.recommended_action)}</p>
-      <h4 className="mt-4 font-semibold">Limitations</h4>
-      <ul className="list-disc pl-5 text-sm text-muted">{r.limitations.map((l, i) => <li key={i}>{plainEnums(l)}</li>)}</ul>
+      </details>
     </section>
   );
 }

@@ -76,9 +76,9 @@ start recording, and stop one second after the last word.
 ### Scene 4: Statistics and evidence (0:55–1:25)
 **SHOW:** the run page.
 **DO:**
-1. Point at the statistics row: **32 reports**, **ROR 6.55**.
+1. Point at the big verdict panel at the top: **Validated signal**, then the tiles **Reports 32** and **ROR 6.55**.
 2. Scroll to **"Validator checklist (GVP Module IX validation)"** and move slowly down it.
-3. Click one **E** chip, for example **E2** (the label), so the evidence drawer opens. Hold it for 2 seconds, then
+3. Click one **E** chip, for example **E2** under "Labelled" (the label), so the evidence drawer opens. Hold it for 2 seconds, then
    close it.
 **SAY:**
 > "32 reports where about five were expected. Then Claude Opus 5.5, as the Validator, works through the European

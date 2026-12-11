@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Sample } from "./components/types";
 import { VerdictChip } from "./components/VerdictChip";
-import { Abbr } from "./components/Abbr";
 import { capitalize, humanDate } from "./components/format";
 
 // Neutral titles: the card must not hint at what regulators later decided.
@@ -54,54 +53,53 @@ export default function Home() {
 
   return (
     <div className="space-y-12">
-      <section className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
-        <div>
-          <p className="mb-3 text-sm font-medium uppercase tracking-wider text-signal">Pharmacovigilance agent</p>
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-            Real drug-safety signal, or <span className="text-signal">false alarm</span>?
-          </h1>
-          <p className="mt-3 max-w-xl text-lg font-medium">
-            AI that checks whether a reported drug side effect is a real new risk, using only the data available at the time.
-          </p>
-          <p className="mt-3 max-w-xl text-base text-muted">
-            AugurRx screens FDA adverse-event reports <em>as of any date</em>, validates each signal against the label,
-            literature and case reports, lets a Skeptic agent attack it, and writes a report where every number is traced
-            to its source. Then a human decides.
-          </p>
-          <p className="mt-4 max-w-xl border-l-2 border-signal pl-3 text-sm font-medium">
-            Validated the Ozempic vision-loss signal with data frozen at 30 Sep 2024, after it was published and 8 months before
-            Europe&rsquo;s regulator concluded it is a real side effect · cleared 4–6 of 6 statistical false alarms in two backtest runs.{" "}
-            <Link href="/backtest" className="whitespace-nowrap font-normal text-accent underline underline-offset-2">See the backtest</Link>
-          </p>
+      <section className="relative overflow-hidden rounded-3xl border border-line bg-card px-6 py-10 md:px-10 md:py-14">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-signal/10 blur-3xl" />
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+          <div>
+            <p className="mb-3 text-sm font-medium uppercase tracking-wider text-signal">Pharmacovigilance agent</p>
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+              Real drug-safety signal, or <span className="text-signal">false alarm</span>?
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              AI that checks whether a reported drug side effect is a real new risk, using only the data available at the time.
+              Every number is traced to its source. Then a human decides.
+            </p>
+          </div>
+          <CasePreview />
         </div>
-        <ol className="space-y-2 rounded-xl border border-line bg-card p-5 text-sm" aria-label="How it works">
-          {[
-            ["Detect", <>Deterministic statistics (<Abbr k="ROR" />, <Abbr k="PRR" />, IC) on <Abbr k="FAERS" />, point-in-time</>],
-            ["Validate", "Claude agent checks label, literature, cases, confounders"],
-            ["Challenge", "Skeptic agent hunts for notoriety, confounding, bias"],
-            ["Prove", "Every claim grounded in a hash-chained evidence ledger"],
-            ["Decide", "A human approves or rejects; then reveal what regulators did"],
-          ].map(([t, d], i) => (
-            <li key={String(t)} className="flex gap-3">
-              <span className="num mt-0.5 font-mono text-xs text-muted">0{i + 1}</span>
-              <span><strong>{t}.</strong> <span className="text-muted">{d}</span></span>
-            </li>
-          ))}
-        </ol>
+        <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+          <HeroStat value="8 months" label="Ozempic vision loss: validated with Sep 2024 data (after the study was published), before Europe’s regulator concluded" />
+          <HeroStat value="4–6 of 6" label="statistical false alarms cleared in a 24-case backtest (two runs)" href="/backtest" />
+          <HeroStat value="100%" label="of report numbers traced to evidence; approval is blocked otherwise" />
+        </dl>
       </section>
+
+      <ol aria-label="How it works" className="grid gap-3 sm:grid-cols-5">
+        {[
+          ["Detect", "Statistics on FDA reports, as of a date"],
+          ["Validate", "Claude checks label, literature, cases"],
+          ["Challenge", "A Skeptic agent attacks the signal"],
+          ["Prove", "Every claim traced to hash-chained evidence"],
+          ["Decide", "A human approves, then sees what regulators did"],
+        ].map(([t, d], i) => (
+          <li key={t} className="rounded-xl border border-line bg-card p-4">
+            <span className="num inline-flex h-7 w-7 items-center justify-center rounded-full bg-signal-soft font-mono text-xs font-semibold text-signal">{i + 1}</span>
+            <p className="mt-2 font-semibold">{t}</p>
+            <p className="mt-0.5 text-sm text-muted">{d}</p>
+          </li>
+        ))}
+      </ol>
 
       <section aria-labelledby="samples-h">
         <h2 id="samples-h" className="mb-1 text-xl font-semibold">Try a real case</h2>
-        <p className="mb-4 text-sm text-muted">
-          Real FDA data, restricted to what was known on the date shown. The outcome stays hidden until after the human decision.
-        </p>
+        <p className="mb-4 text-sm text-muted">Real FDA data, frozen at a past date. The outcome stays hidden until you decide.</p>
         <div className="grid gap-4 md:grid-cols-3">
           {samples.map((s) => (
-            <article key={s.id} className="flex flex-col rounded-xl border border-line bg-card p-5">
-              <h3 className="font-semibold">{SAMPLE_TITLES[s.id] ?? s.title}</h3>
-              <p className="mt-1 text-sm text-muted">
-                Data frozen at <span className="num">{humanDate(s.as_of)}</span>. Was it a real side effect? You decide, then see.
-              </p>
+            <article key={s.id} className="flex flex-col rounded-xl border border-line bg-card p-5 transition-colors hover:border-signal/50">
+              <span className="num w-fit rounded-full bg-signal-soft px-2.5 py-0.5 text-xs font-medium text-signal">Frozen at {humanDate(s.as_of)}</span>
+              <h3 className="mt-3 text-lg font-semibold">{SAMPLE_TITLES[s.id] ?? s.title}</h3>
+              <p className="mt-1 text-sm text-muted">Real side effect or not? You decide, then see what regulators did.</p>
               <div className="mt-auto flex flex-wrap gap-2 pt-4">
                 {s.saved_run_id && (
                   <button
@@ -197,6 +195,51 @@ export default function Home() {
           </ul>
         </section>
       )}
+    </div>
+  );
+}
+
+function HeroStat({ value, label, href }: { value: string; label: string; href?: string }) {
+  return (
+    <div className="rounded-xl border border-line bg-paper/60 p-4">
+      <dt className="num font-mono text-3xl font-semibold text-signal">{value}</dt>
+      <dd className="mt-1 text-sm text-muted">
+        {label}
+        {href && <> · <Link href={href} className="text-accent underline underline-offset-2">See the backtest</Link></>}
+      </dd>
+    </div>
+  );
+}
+
+// Real numbers from the saved NAION run (data/runs/67014833768d.json); shown as a preview of the run page.
+function CasePreview() {
+  return (
+    <div aria-label="Example investigation" className="rounded-2xl border border-line bg-paper/70 p-5 shadow-2xl shadow-black/20">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold">Semaglutide → NAION</p>
+        <span className="num rounded-full bg-signal-soft px-2.5 py-0.5 text-xs font-medium text-signal">Frozen at 30 Sep 2024</span>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="rounded-lg border border-line p-3">
+          <p className="text-xs text-muted">Reports</p>
+          <p className="num font-mono text-2xl">32</p>
+          <p className="num text-xs text-muted">vs ~4.9 expected</p>
+        </div>
+        <div className="rounded-lg border border-line p-3">
+          <p className="text-xs text-muted">ROR</p>
+          <p className="num font-mono text-2xl">6.55</p>
+          <p className="num text-xs text-muted">95% CI 4.62–9.28</p>
+        </div>
+      </div>
+      <ul className="mt-4 space-y-2 text-sm">
+        <li className="flex gap-2"><span className="text-validated" aria-hidden>✓</span><span>Not on any of the 3 US labels in force</span></li>
+        <li className="flex gap-2"><span className="text-signal" aria-hidden>!</span><span>Skeptic: reports jumped after a July 2024 study</span></li>
+        <li className="flex gap-2"><span className="text-validated" aria-hidden>✓</span><span>29 claims traced to evidence</span></li>
+      </ul>
+      <div className="mt-4 flex items-center justify-between rounded-lg bg-validated-soft px-3 py-2">
+        <span className="text-sm font-semibold text-validated">Validated signal</span>
+        <span className="text-xs text-validated">awaiting human decision</span>
+      </div>
     </div>
   );
 }
