@@ -210,6 +210,65 @@ def run_agent(n: int, tag: str = "v1-dev", exclude_tag: str | None = None) -> No
     print(tag, json.dumps(e["metrics"]), "stats:", json.dumps(e["baseline_on_same_pairs"]))
 
 
+def run_blinded(n: int, source_tag: str = "v2-test") -> None:
+    """Re-run held-out cases with drug/brand/event names hidden from the AI, and ask a no-data knowledge probe.
+    Measures how much verdicts depend on what the model already 'knows'."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from augurrx.agents import knowledge_probe
+
+    src = load()["evaluations"][source_tag]["cases"]
+    pos = [c for c in src if c["truth"] == 1][: n // 2]
+    neg = [c for c in src if c["truth"] == 0][: n - len(pos)]
+    meta = {(p["drug"], p["event"]): p for p in harpaz()}
+    runs_dir = RUNS_DIR / "v2-blind"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+
+    def one(c: dict) -> dict:
+        pts = meta[(c["drug"], c["event"])]["pts_narrow"]
+        slug = f'{c["drug"]}-{c["event"]}'.lower().replace(" ", "-").replace("/", "-")[:60]
+        path = runs_dir / f"{slug}.json"
+        if path.exists():
+            run = json.loads(path.read_text())
+        else:
+            run = pipeline.new_run([c["drug"]], HARPAZ_ASOF, [pts], blinded=True, screen=False, label=f"blind:{slug}")
+            while run["status"] in ("SCREEN", "INVESTIGATE"):
+                if run["status"] == "INVESTIGATE" and run["cursor"]["phase"] == "WRITE":
+                    run["status"] = "AWAIT_HUMAN"
+                    break
+                run = pipeline.advance(run, cache=CACHE)
+            pr = knowledge_probe(c["drug"], pts, HARPAZ_ASOF.isoformat())
+            run["probe"] = {**pr.output, "cost_usd": pr.usage.cost_usd}
+            run["usage"]["cost_usd"] = round(run["usage"]["cost_usd"] + pr.usage.cost_usd, 4)
+            path.write_text(json.dumps(run, default=str))
+        cand = run["candidates"][0] if run["candidates"] else {}
+        bv = cand.get("verdict", {}).get("final_verdict", "FAILED")
+        print(f'{c["truth"]} {c["drug"]:15} {c["event"][:28]:28} unblinded={c["verdict"]:17} blinded={bv:17} probe_today={run["probe"]["recognised_today"]}', flush=True)
+        return {**c, "blinded_verdict": bv, "probe_today": run["probe"]["recognised_today"],
+                "probe_as_of": run["probe"]["recognised_as_of_date"], "blind_cost_usd": run["usage"]["cost_usd"],
+                "blind_run_file": f"data/backtest/runs/v2-blind/{slug}.json"}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows = list(pool.map(one, pos + neg))
+    flag = lambda v: v in ("VALIDATED_SIGNAL", "NEEDS_MORE_DATA")  # noqa: E731
+    d = load()
+    d["blinded"] = {
+        "source": source_tag, "n_pairs": len(rows),
+        "agreement": round(sum(1 for r in rows if r["verdict"] == r["blinded_verdict"]) / len(rows), 3),
+        "unblinded": metrics([(r["truth"], flag(r["verdict"])) for r in rows]),
+        "blinded": metrics([(r["truth"], flag(r["blinded_verdict"])) for r in rows]),
+        "probe_accuracy": round(sum(1 for r in rows if (r["probe_today"] == "yes") == bool(r["truth"])) / len(rows), 3),
+        "probe_yes_rate_pos": round(sum(1 for r in rows if r["truth"] and r["probe_today"] == "yes") / max(1, len(pos)), 3),
+        "probe_yes_rate_neg": round(sum(1 for r in rows if not r["truth"] and r["probe_today"] == "yes") / max(1, len(neg)), 3),
+        "cost_usd": round(sum(r["blind_cost_usd"] for r in rows), 2),
+        "cases": rows,
+        "note": "Blinded: drug, brand and event names replaced by tokens in everything the AI reads; literature search "
+                "disabled. Synonyms inside label snippets may still leak. Probe: no data, no tools.",
+    }
+    save(d)
+    print(json.dumps({k: v for k, v in d["blinded"].items() if k != "cases"}, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--baseline", action="store_true")
@@ -217,6 +276,7 @@ if __name__ == "__main__":
     ap.add_argument("--agent", type=int, default=0)
     ap.add_argument("--tag", default="v1-dev")
     ap.add_argument("--exclude", default=None)
+    ap.add_argument("--blinded", type=int, default=0)
     a = ap.parse_args()
     if a.baseline:
         run_baseline()
@@ -224,3 +284,5 @@ if __name__ == "__main__":
         run_curated()
     if a.agent:
         run_agent(a.agent, a.tag, a.exclude)
+    if a.blinded:
+        run_blinded(a.blinded)

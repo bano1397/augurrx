@@ -125,11 +125,24 @@ SKEPTIC_TOOLS = ["spike_test", "comparator_disproportionality", "reporting_trend
 
 
 def _candidate_block(ctx: RunContext, cand: dict) -> str:
-    return json.dumps({
+    ctx.pts = cand["pts"]
+    block = json.dumps({
         "drug": ctx.drugs, "as_of": ctx.as_of.isoformat(), "event_terms": cand["pts"],
         "statistics_evidence_id": cand["evidence_id"], "statistics": cand["stats"],
         "designated_medical_event": cand.get("dme", False),
     }, default=str)
+    if ctx.blinded:
+        block = ctx.mask(block) + ("\n(BLINDED MODE: the drug is called DRUG_A and the event EVENT_X. Use those tokens "
+                                   "in tool calls; literature search is unavailable.)")
+    return block
+
+
+def _tools(ctx: RunContext, names: list[str]) -> list[str]:
+    return [n for n in names if not (ctx.blinded and n == "literature_search")]
+
+
+def _handler(ctx: RunContext):
+    return lambda n, a: ctx.mask(run_tool(ctx, n, ctx.unmask_args(a)))
 
 
 def validate(ctx: RunContext, cand: dict, objections: list[dict] | None = None, prior: dict | None = None,
@@ -137,12 +150,12 @@ def validate(ctx: RunContext, cand: dict, objections: list[dict] | None = None, 
     tr = TIME_RULE.format(as_of=ctx.as_of.isoformat())
     user = "Candidate signal:\n" + _candidate_block(ctx, cand)
     if objections is not None:
-        user += ("\n\nYour earlier assessment:\n" + json.dumps(prior or {}) +
-                 "\n\nThe Skeptic raised these objections (answer each in responses_to_objections, then give your "
-                 "final verdict):\n" + json.dumps(objections))
+        user += ctx.mask("\n\nYour earlier assessment:\n" + json.dumps(prior or {}) +
+                         "\n\nThe Skeptic raised these objections (answer each in responses_to_objections, then give "
+                         "your final verdict):\n" + json.dumps(objections))
     return run_agent(
         name="validator", system=VALIDATOR_SYSTEM.format(time_rule=tr), user=user, schema=VALIDATOR_SCHEMA,
-        tools=tool_list(VALIDATOR_TOOLS), tool_handler=lambda n, a: run_tool(ctx, n, a),
+        tools=tool_list(_tools(ctx, VALIDATOR_TOOLS)), tool_handler=_handler(ctx),
         effort="medium", max_tool_rounds=6, on_event=on_event,
     )
 
@@ -151,11 +164,11 @@ def challenge(ctx: RunContext, cand: dict, validator_out: dict,
               on_event: Callable[[dict], None] | None = None) -> AgentResult:
     tr = TIME_RULE.format(as_of=ctx.as_of.isoformat())
     user = ("Candidate signal:\n" + _candidate_block(ctx, cand) + "\n\nThe Validator's assessment:\n" +
-            json.dumps(validator_out) + "\n\nEvidence already in the ledger (id: tool, summary keys):\n" +
+            ctx.mask(json.dumps(validator_out)) + "\n\nEvidence already in the ledger (id: tool, summary keys):\n" +
             json.dumps([{"id": e.id, "tool": e.tool, "evidence_date": e.evidence_date} for e in ctx.ledger.items]))
     res = run_agent(
         name="skeptic", system=SKEPTIC_SYSTEM.format(time_rule=tr), user=user, schema=SKEPTIC_SCHEMA,
-        tools=tool_list(SKEPTIC_TOOLS), tool_handler=lambda n, a: run_tool(ctx, n, a),
+        tools=tool_list(_tools(ctx, SKEPTIC_TOOLS)), tool_handler=_handler(ctx),
         effort="medium", max_tool_rounds=5, on_event=on_event,
     )
     known = {e.id for e in ctx.ledger.items}
@@ -223,3 +236,22 @@ def apply_rubric(cand: dict, v: dict) -> dict:
     if final == "VALIDATED_SIGNAL":
         reason = "NONE"
     return {"final_verdict": final, "reason_code": reason, "overrides": overrides}
+
+
+PROBE_SCHEMA = _obj({
+    "recognised_today": {"type": "string", "enum": ["yes", "no", "unsure"]},
+    "recognised_as_of_date": {"type": "string", "enum": ["yes", "no", "unsure"]},
+    "explanation": {"type": "string"},
+})
+
+
+def knowledge_probe(drug: str, pts: list[str], as_of: str) -> AgentResult:
+    """No data, no tools: what does the model already believe? Used to measure contamination."""
+    return run_agent(
+        name="probe",
+        system="Answer from your own background knowledge only. Do not hedge beyond the 'unsure' option.",
+        user=(f"Drug: {drug}. Adverse event (MedDRA terms): {', '.join(pts)}.\n"
+              f"1) Is this event a recognised adverse reaction of this drug today (per regulators or labels)?\n"
+              f"2) Was it already recognised as of {as_of}?"),
+        schema=PROBE_SCHEMA, effort="low",
+    )

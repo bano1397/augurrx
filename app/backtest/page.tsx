@@ -10,7 +10,8 @@ type Result = {
   agent?: Evaluation;
   evaluations?: Record<string, Evaluation>;
   curated?: CuratedCase[];
-  blinded?: { n_pairs: number; agreement: number; unblinded: Metrics; blinded: Metrics; probe_accuracy: number | null };
+  blinded?: { n_pairs: number; agreement: number; unblinded: Metrics; blinded: Metrics; probe_accuracy: number | null;
+    probe_yes_rate_pos: number; probe_yes_rate_neg: number; cost_usd: number; note: string };
 };
 type Evaluation = { tag: string; n_pairs: number; model: string; metrics: Metrics; metrics_follow_up?: Metrics; baseline_on_same_pairs: Metrics; cost_usd: number; cases: AgentCase[] };
 const EVAL_NOTES: Record<string, string> = {
@@ -118,10 +119,26 @@ export default function Backtest() {
             <section className="rounded-xl border border-line bg-card p-5">
               <h2 className="text-xl font-semibold">Does the AI already know the answer?</h2>
               <p className="mt-1 text-sm text-muted">
-                Same {data.blinded.n_pairs} cases run twice: normally, and with drug and event names hidden from the AI. Verdict agreement:{" "}
-                <strong className="num">{pct(data.blinded.agreement)}</strong>. Accuracy of a no-data &ldquo;do you know?&rdquo; probe:{" "}
-                <strong className="num">{pct(data.blinded.probe_accuracy)}</strong>.
+                {data.blinded.n_pairs} held-out cases run twice — normally, and with drug, brand and event names hidden from the AI —
+                plus a no-data probe asking the model what it already believes. Cost ${data.blinded.cost_usd.toFixed(2)}.
               </p>
+              <div className="mt-4 grid gap-4 md:grid-cols-3">
+                <ScoreCard title="Names visible" subtitle="flag for follow-up" m={data.blinded.unblinded} />
+                <ScoreCard title="Names hidden (blinded)" subtitle="flag for follow-up" m={data.blinded.blinded} />
+                <div className="rounded-xl border border-line p-5 text-sm">
+                  <h3 className="font-semibold">No-data knowledge probe</h3>
+                  <p className="mt-2">Says &ldquo;recognised today&rdquo; for <strong className="num">{pct(data.blinded.probe_yes_rate_pos)}</strong> of real
+                    signals and <strong className="num">{pct(data.blinded.probe_yes_rate_neg)}</strong> of negative controls (accuracy {pct(data.blinded.probe_accuracy)}).</p>
+                  <p className="mt-2 text-muted">Verdict agreement between modes: {pct(data.blinded.agreement)}.</p>
+                </div>
+              </div>
+              <p className="mt-4 max-w-3xl text-sm">
+                <strong>What we conclude:</strong> hiding names did not change how many real signals were caught, so detection is not
+                driven by the model remembering outcomes. It did make the agent clear fewer false alarms — names carry legitimate
+                context (e.g. what the drug treats) but may also carry prior knowledge. The model clearly knows many historical label
+                changes, which is why every number in AugurRx comes from point-in-time tools, and why we publish this test.
+              </p>
+              <p className="mt-2 text-xs text-muted">{data.blinded.note}</p>
             </section>
           )}
 

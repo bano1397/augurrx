@@ -1,0 +1,27 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "AugurRx",
+  "description": "Pharmacovigilance agent: screens FDA adverse-event reports (FAERS) as of any date, validates drug-safety signals against the label, literature and case reports, challenges them with a Skeptic agent, and returns a grounded, cited assessment for human approval. All tools are point-in-time.",
+  "url": "https://augurrx.vercel.app/api/mcp",
+  "preferredTransport": "JSONRPC",
+  "version": "0.1.0",
+  "provider": { "organization": "Shehar Bano", "url": "https://github.com/bano1397/augurrx" },
+  "documentationUrl": "https://github.com/bano1397/augurrx#use-it-from-any-ai-agent-mcp",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    { "id": "disproportionality", "name": "FAERS disproportionality as of a date",
+      "description": "ROR, PRR, chi-squared and IC for a drug and MedDRA terms, counting only reports received on or before as_of.",
+      "tags": ["pharmacovigilance", "drug safety", "faers", "statistics"],
+      "examples": ["disproportionality(drug='semaglutide', event_terms=['OPTIC ISCHAEMIC NEUROPATHY'], as_of='2024-09-30')"] },
+    { "id": "label_as_of", "name": "US label in force on a date",
+      "description": "Searches the Drugs@FDA label versions in force on as_of for given terms.",
+      "tags": ["drug labels", "fda", "point-in-time"] },
+    { "id": "literature_as_of", "name": "PubMed as of a date",
+      "description": "PubMed search restricted to papers available on or before as_of.", "tags": ["literature", "pubmed"] },
+    { "id": "signal_assessment", "name": "Full signal assessment",
+      "description": "Validator + Skeptic agents (Claude Opus 5.5), code rule check and grounded report; start_assessment then advance_assessment.",
+      "tags": ["agent", "signal validation", "gvp module ix"] }
+  ]
+}
