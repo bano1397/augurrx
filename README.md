@@ -13,6 +13,12 @@ Built solo by **Shehar Bano** for LabLab's *Agent Stack 48* (11–13 Dec 2026). 
 - **Demo video:** _link added at submission_
 - **MCP endpoint (for other AI agents):** `POST https://augurrx.vercel.app/api/mcp` · A2A card: https://augurrx.vercel.app/.well-known/agent-card.json
 
+![AugurRx investigation: semaglutide and NAION, knowledge frozen at 2024-09-30](docs/screenshots/run.png)
+
+| Home | Backtest |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Backtest](docs/screenshots/backtest.png) |
+
 ---
 
 ## Why
