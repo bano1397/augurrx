@@ -23,10 +23,29 @@ from fastapi import FastAPI, HTTPException, Request  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from pydantic import BaseModel, Field, field_validator  # noqa: E402
 
+from contextlib import asynccontextmanager  # noqa: E402
+
+from mcp.server.transport_security import TransportSecuritySettings  # noqa: E402
+
 from augurrx import db, pipeline  # noqa: E402
+from augurrx.mcp_server import mcp  # noqa: E402
 from augurrx.samples import SAMPLES  # noqa: E402
 
-app = FastAPI(title="AugurRx API", version="0.1.0")
+# MCP over Streamable HTTP, stateless (fits serverless). Public, read-only data tools; no secrets are exposed,
+# so DNS-rebinding protection (meant for local servers) is disabled for the hosted endpoint.
+_mcp_app = mcp.streamable_http_app(
+    streamable_http_path="/mcp", stateless_http=True, json_response=True,
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+)
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="AugurRx API", version="0.1.0", lifespan=lifespan)
 
 MAX_RUNS_PER_IP_PER_DAY = int(os.getenv("AUGURRX_MAX_RUNS_PER_IP", "6"))
 FAERS_MIN_DATE = date(2005, 1, 1)
@@ -164,3 +183,7 @@ def backtest():
     if not p.exists():
         raise HTTPException(404, "backtest results not generated yet")
     return json.loads(p.read_text())
+
+
+# Mounted last so the routes above take precedence; serves POST /api/mcp
+app.mount("/api", _mcp_app)
