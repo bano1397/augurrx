@@ -1,0 +1,153 @@
+"""Storage: Postgres (Neon) in production via DATABASE_URL, SQLite locally."""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, Text, create_engine, select, update
+from sqlalchemy.engine import Engine
+
+_meta = MetaData()
+runs = Table(
+    "runs", _meta,
+    Column("id", String(32), primary_key=True),
+    Column("data", Text, nullable=False),
+    Column("status", String(24)),
+    Column("label", String(200)),
+    Column("busy_until", DateTime(timezone=True)),
+    Column("created_at", DateTime(timezone=True)),
+    Column("updated_at", DateTime(timezone=True)),
+)
+cache_t = Table(
+    "cache", _meta,
+    Column("key", String(64), primary_key=True),
+    Column("full_key", Text),
+    Column("value", Text, nullable=False),
+    Column("fetched_at", String(40)),
+)
+limits = Table(
+    "rate_limits", _meta,
+    Column("bucket", String(120), primary_key=True),
+    Column("count", Integer, nullable=False),
+)
+
+_engine: Engine | None = None
+
+
+def _url() -> str:
+    url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or ""
+    if url.startswith("postgres://"):
+        url = "postgresql+psycopg://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+    if url:
+        return url
+    base = tempfile.gettempdir() if os.getenv("VERCEL") else os.path.join(os.path.dirname(__file__), "..", "data")
+    os.makedirs(base, exist_ok=True)
+    return "sqlite:///" + os.path.abspath(os.path.join(base, "augurrx.sqlite"))
+
+
+def engine() -> Engine:
+    global _engine
+    if _engine is None:
+        _engine = create_engine(_url(), pool_pre_ping=True)
+        _meta.create_all(_engine)
+    return _engine
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def save_run(run: dict) -> None:
+    data = json.dumps(run, default=str)
+    with engine().begin() as c:
+        exists = c.execute(select(runs.c.id).where(runs.c.id == run["id"])).first()
+        vals = {"data": data, "status": run["status"], "label": run.get("label"), "updated_at": _now()}
+        if exists:
+            c.execute(update(runs).where(runs.c.id == run["id"]).values(**vals))
+        else:
+            c.execute(runs.insert().values(id=run["id"], created_at=_now(), busy_until=None, **vals))
+
+
+def load_run(run_id: str) -> dict | None:
+    with engine().begin() as c:
+        row = c.execute(select(runs.c.data).where(runs.c.id == run_id)).first()
+    return json.loads(row[0]) if row else None
+
+
+def list_runs(limit: int = 20) -> list[dict]:
+    with engine().begin() as c:
+        rows = c.execute(select(runs.c.id, runs.c.status, runs.c.label, runs.c.data, runs.c.updated_at)
+                         .order_by(runs.c.updated_at.desc()).limit(limit)).all()
+    out = []
+    for r in rows:
+        d = json.loads(r.data)
+        out.append({"id": r.id, "status": r.status, "label": r.label, "drugs": d["drugs"], "as_of": d["as_of"],
+                    "verdicts": [c.get("verdict", {}).get("final_verdict") for c in d.get("candidates", [])],
+                    "updated_at": str(r.updated_at)})
+    return out
+
+
+def latest_finished_run(label: str) -> str | None:
+    with engine().begin() as c:
+        row = c.execute(select(runs.c.id).where(runs.c.label == label)
+                        .where(runs.c.status.in_(["AWAIT_HUMAN", "DONE"]))
+                        .order_by(runs.c.updated_at.desc()).limit(1)).first()
+    return row[0] if row else None
+
+
+def try_lock(run_id: str, seconds: int = 290) -> bool:
+    """Atomically mark a run busy so two browser polls never advance it twice."""
+    now = _now()
+    with engine().begin() as c:
+        res = c.execute(update(runs).where(runs.c.id == run_id)
+                        .where((runs.c.busy_until.is_(None)) | (runs.c.busy_until < now))
+                        .values(busy_until=now + timedelta(seconds=seconds)))
+        return res.rowcount == 1
+
+
+def unlock(run_id: str) -> None:
+    with engine().begin() as c:
+        c.execute(update(runs).where(runs.c.id == run_id).values(busy_until=None))
+
+
+def hit_rate_limit(bucket: str, max_count: int) -> bool:
+    """Return True if the bucket is over its limit (and count this hit)."""
+    with engine().begin() as c:
+        row = c.execute(select(limits.c.count).where(limits.c.bucket == bucket)).first()
+        if row is None:
+            c.execute(limits.insert().values(bucket=bucket, count=1))
+            return False
+        if row[0] >= max_count:
+            return True
+        c.execute(update(limits).where(limits.c.bucket == bucket).values(count=row[0] + 1))
+        return False
+
+
+class DBCache:
+    """Response cache stored in the database (survives serverless cold starts)."""
+
+    def get(self, key: str) -> dict | None:
+        import hashlib
+
+        h = hashlib.sha256(key.encode()).hexdigest()
+        with engine().begin() as c:
+            row = c.execute(select(cache_t.c.value, cache_t.c.fetched_at).where(cache_t.c.key == h)).first()
+        if not row:
+            return None
+        v = json.loads(row[0])
+        v["_fetched_at"] = row[1]
+        return v
+
+    def set(self, key: str, value: dict) -> None:
+        import hashlib
+
+        h = hashlib.sha256(key.encode()).hexdigest()
+        fetched = value.get("_fetched_at") or _now().isoformat(timespec="seconds")
+        with engine().begin() as c:
+            if c.execute(select(cache_t.c.key).where(cache_t.c.key == h)).first():
+                return
+            c.execute(cache_t.insert().values(key=h, full_key=key[:2000], value=json.dumps(value), fetched_at=fetched))
