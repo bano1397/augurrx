@@ -2,46 +2,85 @@
 
 **AugurRx is an AI agent for pharmacovigilance.** It screens FDA adverse-event reports *as of any past or present date*,
 validates each statistical signal against the drug label, the literature and the individual case reports, lets a
-**Skeptic** agent attack it, and writes a report in which **every number is traced to a hash-chained evidence ledger**.
-A named human approves or rejects. Then — for historical cases — you can **reveal what regulators actually decided**.
+**Skeptic** agent attack it, and writes a report whose numbers and citations are checked against a hash-chained
+evidence ledger. A named human approves or rejects. For historical cases you can then **reveal what regulators actually
+decided**.
 
-Built solo by **Shehar Bano** for LabLab's *Agent Stack 48* (11–13 Dec 2026). Track: Specialized AI Agents.
+Built solo by **Shehar Bano** for LabLab's *Agent Stack 48* (11–13 Dec 2026). Track: Specialized AI Agents
+(fits Human+Tech Week's *Healthspan* and *Human+AI Collaboration & Trust* themes).
 
-- Live demo: _added at deployment_
-- Demo video: _added at submission_
+- **Live demo:** https://augurrx.vercel.app — open any of the three cases instantly (saved real runs, no AI cost)
+- **Demo video:** _link added at submission_
+- **MCP endpoint (for other AI agents):** `POST https://augurrx.vercel.app/api/mcp` · A2A card: https://augurrx.vercel.app/.well-known/agent-card.json
 
 ---
 
 ## Why
 
-Drug makers and safety-outsourcing firms are legally required to detect and validate safety signals
-(EU GVP Module IX). Statistical screening floods them with alerts: on a peer-reviewed reference set of 137 drug–event
-pairs, the standard statistical rule alone caught **42% of real signals and raised 15 false alarms**
-(see [Backtest](#backtest-results)). Validation — is it already labelled? is it publicity? is it the disease? — is slow,
-manual expert work. AugurRx does that work transparently and shows its sources, and a human signs off.
+Drug makers and safety-outsourcing firms are legally required to detect and validate safety signals (EU GVP Module IX).
+Statistical screening floods them with alerts: on a peer-reviewed reference set of 137 drug–event pairs, the standard
+EudraVigilance-style rule alone (ROR lower 95% CI > 1, n ≥ 5) caught **42% of real signals and raised 15 false alarms**.
+Validation — *is it already labelled? is it publicity? is it the disease being treated?* — is slow expert work.
+AugurRx does that work transparently, shows its sources, and leaves the decision to a human.
 
 ## What makes it different
 
 1. **Point-in-time everything (temporal firewall).** Every tool is bound to the run's *as-of* date: FAERS counts use
-   `receivedate ≤ as_of`, labels come from the Drugs@FDA label in force on that date, PubMed results are cut at that date.
-   The AI cannot request later data, and the grounding check rejects any report that mentions a later date.
-2. **An agent that argues with itself.** The Skeptic may only raise typed objections (notoriety, confounding by indication,
-   already labelled, co-suspect drugs, duplicates, small n, protopathic bias, screening bias) — each must cite evidence or
-   it is discarded automatically. The Validator must answer each one with evidence or concede.
-3. **Fail-closed grounding.** Every number in the report must appear in the evidence it cites; failures are rewritten
-   once, then the report is blocked from approval.
-4. **Backtested judgment.** The agent's verdicts are scored against real regulator decisions, next to the statistics-only
-   baseline on the same cases.
+   `receivedate ≤ as_of`; labels are the Drugs@FDA label versions in force on that date; PubMed is cut at that date. The
+   AI cannot ask for later data, and the grounding check rejects reports that mention a later date or year.
+2. **An agent that argues with itself.** The Skeptic may only raise typed objections (notoriety, confounding by
+   indication, already labelled, co-suspect drugs, duplicates, small n, protopathic bias, screening bias); objections
+   that cite no ledger evidence are dropped automatically. The Validator must answer each one or concede.
+3. **Fail-closed grounding.** Every number in the title, summary, sections, key figures, recommended action and
+   limitations must match (at the precision shown) a value in the cited evidence or the ledger; every cited id must exist;
+   dates after the as-of date are rejected. Failures are rewritten once, then the report is blocked from approval.
+   (It checks that a value *appears* in the evidence, not that the sentence interprets it correctly — that is the
+   human reviewer's job.)
+4. **Backtested judgment, with contamination measured.** The agent's verdicts are scored against real regulator
+   decisions next to the statistics-only baseline, and re-run with drug names hidden to see how much the model "remembers".
 
-## The three demo cases (real data, real runs)
+## The three demo cases (real data, final code)
 
 | Case (data frozen at) | Statistics alone | AugurRx verdict | What regulators later did |
 |---|---|---|---|
-| Semaglutide + NAION / sudden vision loss (2024-09-30) | signal | **Validated** — unlabelled, serious, published cohort; Skeptic shows reports jumped ×36 after the July 2024 study | EMA PRAC: very rare side effect, 2025-06-06 |
+| Semaglutide + NAION / sudden vision loss (2024-09-30) | signal | **Validated** — not in the 3 US labels in force, all 20 sampled cases serious, published cohort study; the Skeptic shows reports jumped ×36 after that study (stimulated reporting) | EMA PRAC: very rare side effect, 2025-06-06 (**8 months later**) |
 | Semaglutide + thyroid cancer (2023-09-30) | signal (false alarm) | **Not a new signal** — thyroid C-cell tumour boxed warning on all three US labels | EMA PRAC: no causal link, Oct 2023 |
-| Semaglutide + suicidality (2023-06-30) | no signal | **Not a new signal** | EMA PRAC: no causal link, 2024-04-12 |
+| Semaglutide + suicidality (2023-06-30) | no signal | **Not a new signal** — reported less often than expected; depression/suicidality already in the Wegovy label | EMA PRAC: no causal link, 2024-04-12 |
 
-Saved runs are in [`data/runs/`](data/runs) and open instantly in the app.
+Saved runs: [`data/runs/`](data/runs) (cost $0.30–0.52 and ~2 minutes each on Claude Opus 5.5). Earlier, pre-audit
+versions are kept in [`data/runs_old/`](data/runs_old) for transparency.
+
+## Backtest results
+
+All numbers are produced by `scripts/backtest.py` into [`data/backtest/results.json`](data/backtest/results.json) and
+shown on https://augurrx.vercel.app/backtest (with 95% Wilson confidence intervals). Reference set: Harpaz et al. 2014
+time-indexed reference standard (62 FDA label changes in 2013 + 75 negative controls), data frozen at 2012-12-31.
+
+**Held-out set (24 cases never used during development).** "Flag for follow-up" = validated *or* needs-more-data.
+
+| On the same 24 held-out cases | Sensitivity | Specificity | PPV |
+|---|---|---|---|
+| Statistics alone (ROR lo > 1, n ≥ 5) | 50% | 50% | 50% |
+| **AugurRx, flag for follow-up — final code (v2.1)** | **58%** | **75%** | **70%** |
+| AugurRx, flag for follow-up — v2 run of the same cases | 58% | 92% | 88% |
+| AugurRx, validated only (both runs) | 8% | 100% | 100% |
+
+LLM verdicts vary between runs, so we report the range (specificity 75–92%). Held-out sets are stratified and
+deliberately include the statistical rule's false alarms, so absolute numbers differ from the 137-pair baseline; with
+12 positives and 12 negatives the confidence intervals are wide.
+
+**Every evaluation we ran:** v1-dev (too cautious) → v2-dev (validation standard made explicit) → v2-test (held out) →
+v3-test (a code rule, fresh held-out set, *reverted* because follow-up specificity fell to 22%) → v2.1-test (final code
+after a six-tester audit, same pairs as v2-test). Total backtest spend ≈ $19 (including the blinded test).
+
+**Does the AI just remember history?** 12 held-out cases re-run with drug, brand and event names hidden: real signals
+flagged 2/6 in both modes (detection is not driven by memory); false alarms cleared 6/6 → 4/6 when blinded (names carry
+legitimate context, or memory). A no-data probe says "recognised today" for 83% of the real signals and 33% of negatives —
+the model knows many historical label changes, which is why every number comes from point-in-time tools.
+
+**Recent regulator decisions** (curated, 9 cases): first quarter in which the statistical rule fired vs the action date —
+NAION 8 months before EMA; ileus 45 months before the Ozempic label change (AugurRx found it already in the Rybelsus
+label of Jan 2023); Fournier's gangrene and pseudoephedrine PRES/RCVS never fired in FAERS (honest misses).
 
 ## Architecture
 
@@ -68,48 +107,58 @@ flowchart LR
 - `augurrx/openfda.py`, `faers.py` — point-in-time FAERS queries, trends, case series
 - `augurrx/labels.py` — label in force on the as-of date (Drugs@FDA dated PDFs)
 - `augurrx/literature.py` — PubMed with an as-of cut-off
-- `augurrx/agents.py`, `llm.py`, `agent_tools.py` — Validator, Skeptic, Writer; verdict rule check
+- `augurrx/agents.py`, `llm.py`, `agent_tools.py` — Validator, Skeptic, Writer; verdict rule check; blinded mode
 - `augurrx/grounding.py`, `ledger.py` — fail-closed grounding; append-only hash chain
-- `augurrx/pipeline.py` — run state machine (each step < 5 minutes, for serverless)
+- `augurrx/pipeline.py` — run state machine (each step well under Vercel's 300 s limit; attempt cap)
+- `augurrx/guards.py` — input validation and a global daily AI spend cap for the public demo
 - `augurrx/mcp_server.py` — MCP tools for other agents
-- `scripts/backtest.py` — the backtest; writes `data/backtest/results.json`
-
-## Backtest results
-
-Generated by `scripts/backtest.py`; the numbers below are copied from `data/backtest/results.json`.
-_Final table filled in from the completed run before submission._
+- `scripts/backtest.py`, `scripts/run_samples.py` — backtests and demo runs
 
 ## Run it locally
 
+Prerequisites: [uv](https://docs.astral.sh/uv/), Node 20+, Python 3.12 (uv installs it).
+
 ```bash
-uv sync                 # Python 3.12 deps
-npm install             # web app
-cp .env.example .env    # add ANTHROPIC_API_KEY (required for agents), OPENFDA_API_KEY (recommended)
-uv run uvicorn api.index:app --port 8799   # API
-npm run dev                                # web app on http://localhost:3000
-uv run pytest           # tests
+uv sync && npm install
+uv run pytest                                  # 21 tests, no keys or network needed
+cp .env.example .env                           # add ANTHROPIC_API_KEY for live runs (optional for saved runs)
+uv run uvicorn api.index:app --port 8799       # API (the dev web app proxies /api to port 8799)
+npm run dev                                    # web app on http://localhost:3000
 ```
+
+**No API key?** The three saved real runs open instantly ("Open the real investigation"); only *new* live
+investigations need `ANTHROPIC_API_KEY`. `npm run build && npm run start` serves the UI without the dev proxy — use
+`npm run dev` locally, or deploy to Vercel where `/api/*` is the Python function.
 
 | Variable | Purpose |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude Opus 5.5 for the agents |
+| `ANTHROPIC_API_KEY` | Claude Opus 5.5 for the agents (live runs only) |
 | `OPENFDA_API_KEY` | raises openFDA limits (free) |
 | `NCBI_API_KEY` | optional, raises PubMed limits |
-| `GEMINI_API_KEY` | optional (cross-model test) |
 | `DATABASE_URL` | Postgres in production; SQLite locally if unset |
+| `AUGURRX_DAILY_BUDGET_USD` | global daily AI spend cap for the public demo (default 8) |
+| `AUGURRX_MODEL`, `AUGURRX_MAX_RUNS_PER_IP`, `AUGURRX_PUBLIC_URL` | optional overrides |
+
+Reproduce the backtest: `uv run python scripts/backtest.py --baseline --curated` (free), then
+`--agent 24 --tag <name>` and `--blinded 12` (these call Claude; ≈ $3.4 and ≈ $2.4).
 
 ## Use it from any AI agent (MCP)
 
-Endpoint: `POST <deployment>/api/mcp` (Streamable HTTP, stateless). Tools: `disproportionality`, `reporting_trend`,
-`label_as_of`, `literature_as_of`, `start_assessment`, `advance_assessment`.
+`POST https://augurrx.vercel.app/api/mcp` (Streamable HTTP, stateless, no auth). Tools: `disproportionality`,
+`reporting_trend`, `label_as_of`, `literature_as_of` (free data tools), and `start_assessment` / `advance_assessment`
+(full agent run; limited per day on the public deployment).
 
 ## Limitations
 
 - Spontaneous reports suffer from under-reporting, stimulated reporting and duplicates; disproportionality cannot establish causality.
-- US data only: EU-driven signals can be missed (e.g. pseudoephedrine and PRES/RCVS never showed up in FAERS).
-- "Point-in-time" uses FDA receipt dates in today's database.
+- US data only: EU-driven signals can be missed (pseudoephedrine and PRES/RCVS never fired in FAERS).
+- openFDA serves the *latest* version of each case: receipt dates are point-in-time, but follow-up information, MedDRA
+  coding and drug-name harmonisation are current. Exact point-in-time case content would need the quarterly FAERS files.
+- Drugs are matched by FDA's harmonised generic name (falling back to the reported active substance when that field is
+  missing, e.g. dulaglutide); this counts the drug in any role, not only as the suspect.
+- Case series use openFDA's first 20 matching reports, not a random sample; duplicate detection is a heuristic.
 - MedDRA hierarchies are licensed, so we work at preferred-term level.
-- Large language models may know later outcomes; the agent is instructed to ignore them, the tools cannot see them, and we report what we measured.
+- Large language models know some outcomes; tools cannot see them and we measured the effect (see Backtest), but it is not eliminated.
 - Decision support for drug-safety professionals — **not medical advice**.
 
 ## Prior art and credits
@@ -120,8 +169,10 @@ Endpoint: `POST <deployment>/api/mcp` (Streamable HTTP, stateless). Tools: `disp
 
 ## AI-assisted development disclosure
 
-Built with Claude Code (Claude Opus 5.5). Research and design were done before the event; **all code in this repository
-was written during the Agent Stack 48 build window (11–13 Dec 2026)** — see the commit history.
+Built with Claude Code (Claude Opus 5.5). Research and design were done before the event (including a feasibility check
+of the openFDA counts used in one unit test); **all code in this repository was written during the Agent Stack 48 build
+window (11–13 Dec 2026)** — see the commit history. A six-agent audit (security, statistics, claims, API, fresh clone,
+UI) was run on the finished system and its findings fixed.
 
 ## License
 

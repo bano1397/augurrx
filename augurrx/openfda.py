@@ -50,8 +50,14 @@ def _quote(v: str) -> str:
     return '"' + v.replace('"', "") + '"'
 
 
-def drug_clause(drugs: list[str]) -> str:
-    parts = [f"patient.drug.openfda.generic_name:{_quote(normalise_drug(d))}" for d in drugs]
+DRUG_FIELDS = {
+    "generic": "patient.drug.openfda.generic_name",  # FDA-harmonised generic name (preferred)
+    "substance": "patient.drug.activesubstance.activesubstancename",  # reporter's active substance (fallback)
+}
+
+
+def drug_clause(drugs: list[str], field: str = "generic") -> str:
+    parts = [f"{DRUG_FIELDS[field]}:{_quote(normalise_drug(d))}" for d in drugs]
     return "(" + " ".join(parts) + ")"
 
 

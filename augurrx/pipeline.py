@@ -83,7 +83,8 @@ def _add_usage(run: dict, res) -> None:
 def _screen(run: dict, ctx: RunContext, emit) -> None:
     from .openfda import date_clause, drug_clause
 
-    n_drug, _ = ctx.fda.event_total(f"{drug_clause(ctx.drugs)} AND {date_clause(ctx.as_of)}")
+    field = faers.drug_field(ctx.fda, ctx.drugs, ctx.as_of)
+    n_drug, _ = ctx.fda.event_total(f"{drug_clause(ctx.drugs, field)} AND {date_clause(ctx.as_of)}")
     if n_drug == 0:
         run["candidates"] = []
         run["status"] = "AWAIT_HUMAN"

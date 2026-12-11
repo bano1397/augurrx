@@ -66,8 +66,8 @@ export default function Home() {
             to its source. Then a human decides.
           </p>
           <p className="mt-4 max-w-xl border-l-2 border-signal pl-3 text-sm font-medium">
-            Flagged the Ozempic vision-loss signal 8 months before Europe&rsquo;s regulator · cleared all 6 statistical false alarms
-            in a held-out backtest.{" "}
+            Flagged the Ozempic vision-loss signal 8 months before Europe&rsquo;s regulator · cleared 4–6 of 6 statistical false alarms
+            in two held-out backtest runs.{" "}
             <Link href="/backtest" className="whitespace-nowrap font-normal text-accent underline underline-offset-2">See the backtest</Link>
           </p>
         </div>

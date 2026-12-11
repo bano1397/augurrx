@@ -14,6 +14,13 @@ def _iso(d: date) -> str:
     return d.isoformat()
 
 
+def drug_field(fda: OpenFDA, drugs: list[str], as_of: date) -> str:
+    """Use the FDA-harmonised generic name; fall back to the reported active substance when the harmonised
+    field has no reports at all (it is missing for some products, e.g. dulaglutide, tirzepatide)."""
+    n, _ = fda.event_total(f"{drug_clause(drugs, 'generic')} AND {date_clause(as_of)}")
+    return "generic" if n > 0 else "substance"
+
+
 def disproportionality(
     fda: OpenFDA,
     ledger: Ledger,
@@ -22,7 +29,8 @@ def disproportionality(
     as_of: date,
     min_cases: int = stats.DEFAULT_MIN_CASES,
 ) -> Evidence:
-    dc, ec, tc = drug_clause(drugs), event_clause(pts), date_clause(as_of)
+    field = drug_field(fda, drugs, as_of)
+    dc, ec, tc = drug_clause(drugs, field), event_clause(pts), date_clause(as_of)
     a, r1 = fda.event_total(f"{dc} AND {ec} AND {tc}")
     n_drug, r2 = fda.event_total(f"{dc} AND {tc}")
     n_event, r3 = fda.event_total(f"{ec} AND {tc}")
@@ -39,6 +47,7 @@ def disproportionality(
         "sdr": stats.is_sdr(s, min_cases),
         "sdr_rule": f"ROR lower 95% CI > 1 and n >= {min_cases}",
         "sdr_mhra": stats.is_sdr_mhra(s),
+        "drug_field": field,
     }
     raw = "\n".join(r.raw for r in (r1, r2, r3, r4))
     return ledger.add(
@@ -54,7 +63,8 @@ def disproportionality(
 
 def screen(fda: OpenFDA, ledger: Ledger, drugs: list[str], as_of: date, top_n: int = 50) -> Evidence:
     """Most-reported event terms for the drug, as of the date."""
-    terms, r = fda.event_count(f"{drug_clause(drugs)} AND {date_clause(as_of)}", PT_FIELD, limit=top_n)
+    terms, r = fda.event_count(f"{drug_clause(drugs, drug_field(fda, drugs, as_of))} AND {date_clause(as_of)}", PT_FIELD,
+                               limit=top_n)
     return ledger.add(
         tool="faers_screen",
         request={"drugs": drugs, "as_of": _iso(as_of), "top_n": top_n},
@@ -83,7 +93,7 @@ def quarter_ends(as_of: date, quarters: int) -> list[date]:
 
 def trend(fda: OpenFDA, ledger: Ledger, drugs: list[str], pts: list[str], as_of: date, quarters: int = 8) -> Evidence:
     """Cumulative n and ROR at each quarter end up to as_of (point-in-time at every step)."""
-    dc, ec = drug_clause(drugs), event_clause(pts)
+    dc, ec = drug_clause(drugs, drug_field(fda, drugs, as_of)), event_clause(pts)
     rows, raws, first_url, all_cached = [], [], None, True
     for qd in quarter_ends(as_of, quarters):
         tc = date_clause(qd)
@@ -157,7 +167,9 @@ def _case_summary(rec: dict, drugs: list[str]) -> dict:
 
 
 def case_series(fda: OpenFDA, ledger: Ledger, drugs: list[str], pts: list[str], as_of: date, sample: int = 20) -> Evidence:
-    recs, r = fda.event_records(f"{drug_clause(drugs)} AND {event_clause(pts)} AND {date_clause(as_of)}", limit=sample)
+    recs, r = fda.event_records(
+        f"{drug_clause(drugs, drug_field(fda, drugs, as_of))} AND {event_clause(pts)} AND {date_clause(as_of)}",
+        limit=sample)
     cases = [_case_summary(x, drugs) for x in recs]
     n = len(cases) or 1
     agg = {

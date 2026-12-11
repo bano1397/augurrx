@@ -15,6 +15,7 @@ type Result = {
   baseline: { rule: string; n_pairs: number; as_of: string; metrics: Metrics; by_rule: Record<string, Metrics> };
   agent?: Evaluation;
   evaluations?: Record<string, Evaluation>;
+  variance_note?: string;
   curated?: CuratedCase[];
   blinded?: { n_pairs: number; agreement: number; unblinded: Metrics; blinded: Metrics; probe_accuracy: number | null;
     probe_yes_rate_pos: number; probe_yes_rate_neg: number; cost_usd: number; note: string };
@@ -24,7 +25,8 @@ const EVAL_NOTES: Record<string, string> = {
   "v1-dev": "First version, development set. Too cautious: co-suspect drugs and small numbers were treated as refuting a signal.",
   "v2-dev": "Validation standard made explicit (GVP IX): co-suspect / duplicates / small n cannot refute a signal alone. Same development set.",
   "v2-test": "Same version as v2-dev, on 24 held-out cases never used during development.",
-  "v3-test": "Experiment: a code rule forcing such cases to 'needs more data'. Fresh held-out set. REVERTED — it pushed most negatives into 'needs more data' (follow-up specificity fell to 22%). The shipped agent is v2.",
+  "v2.1-test": "FINAL shipped code (v2 + all audit fixes) on the SAME 24 held-out cases as v2-test. Specificity 75% vs 92% in the v2 run: LLM verdicts vary between runs, so we report the range.",
+  "v3-test": "Experiment: a code rule forcing such cases to 'needs more data'. Fresh held-out set. REVERTED — it pushed most negatives into 'needs more data' (follow-up specificity fell to 22%). Not shipped.",
 };
 type AgentCase = { drug: string; event: string; truth: number; sdr: boolean; verdict: string; reason: string };
 type CuratedCase = { id: string; drug: string; event: string; truth: string; action: string; action_date: string; first_sdr: string | null; lead_months: number | null; note: string };
@@ -48,6 +50,11 @@ export default function Backtest() {
       {data && (
         <>
           {data.agent && <Takeaway e={data.agent} />}
+          {data.variance_note && (
+            <p className="max-w-3xl rounded-lg border border-signal/40 bg-signal-soft p-3 text-sm">
+              <strong>Run-to-run variation:</strong> {data.variance_note}
+            </p>
+          )}
           <p className="max-w-3xl text-sm text-muted">
             <strong className="text-ink">How to read the numbers.</strong> <em>Sensitivity</em>: share of real side effects the method kept
             flagged. <em>Specificity</em>: share of non-side-effects it correctly cleared. <em>PPV</em>: share of its alerts that turned out

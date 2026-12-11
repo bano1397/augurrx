@@ -116,10 +116,10 @@
   <h2>24 cases the agent never saw (data frozen 2012-12-31)</h2>
   <div class="grid3">
     <div class="card"><h3>Statistics alone</h3><p class="num" style="font-size:30px">Sens 50% · Spec 50%</p><p class="num" style="font-size:30px">PPV 50%</p></div>
-    <div class="card" style="border-color: var(--ok)"><h3>AugurRx — flag for follow-up</h3><p class="num ok" style="font-size:30px">Sens 58% · Spec 92%</p><p class="num ok" style="font-size:30px">PPV 88%</p><p class="muted" style="font-size:20px">Cleared all 6 statistical false alarms</p></div>
-    <div class="card"><h3>AugurRx — validated only</h3><p class="num" style="font-size:30px">Sens 8% · Spec 100%</p><p class="num" style="font-size:30px">PPV 100%</p><p class="muted" style="font-size:20px">Strict, conservative</p></div>
+    <div class="card" style="border-color: var(--ok)"><h3>AugurRx — flag for follow-up</h3><p class="num ok" style="font-size:30px">Sens 58% · Spec 75–92%</p><p class="num ok" style="font-size:30px">PPV 70–88%</p><p class="muted" style="font-size:20px">Range over two runs on the same cases; cleared 4–6 of 6 statistical false alarms</p></div>
+    <div class="card"><h3>AugurRx — validated only</h3><p class="num" style="font-size:30px">Sens 8% · Spec 100%</p><p class="num" style="font-size:30px">PPV 100%</p><p class="muted" style="font-size:20px">Strict, conservative (both runs)</p></div>
   </div>
-  <p style="margin-top:30px; font-size:22px">We publish every evaluation: v1 was too cautious; v2 made the GVP validation standard explicit (shipped); a v3 code rule was tested on a fresh set and <strong>reverted</strong>.</p>
+  <p style="margin-top:30px; font-size:22px">We publish every evaluation: v1 too cautious → v2 made the GVP validation standard explicit → v2.1 = final code after a 6-tester audit (shown: the range of both runs) · a v3 rule was tested on a fresh set and <strong>reverted</strong>. 95% Wilson CIs on the site.</p>
   <div class="foot"><span>Reference: Harpaz et al., Sci Data 2014 (CC0). ~ $3.4 per 24-case evaluation.</span><span>6</span></div>
 </section>
 
