@@ -142,10 +142,10 @@ verdict, **"Not a new signal"**, then at the label evidence.
 > two — but cleared fewer false alarms. Too few cases to be sure, so we publish the test."
 
 ### Scene 11: Built for other agents, on Wellknown (3:45–4:08)
-**SHOW:** the Wellknown tab (https://wellknown.network/agents/augurrx), then the Terminal.
+**SHOW:** the saved terminal output of the discovery demo (`docs/wellknown_demo_output.txt`).
 **DO:**
-1. On Wellknown, point at the listing and its verified / live status.
-2. Switch to the Terminal and scroll slowly through the saved output. Pause on the line **"Trust evidence from Wellknown: live, verified yes…"** and on
+1. Point at the Wellknown search and check_status lines.
+2. Scroll slowly through the saved output. Pause on the line **"Trust evidence from Wellknown: live, verified yes…"** and on
    **"Discovered endpoint: https://augurrx.vercel.app/api/mcp"**.
 **SAY:**
 > "AugurRx is also a tool for other AI agents — an MCP server and A2A agent, verified on Wellknown. In this recorded
