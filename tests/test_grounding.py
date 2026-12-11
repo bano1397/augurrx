@@ -60,3 +60,50 @@ def test_tampered_ledger_detected():
     L = _ledger()
     L.items[0].summary["a"] = 99
     assert L.verify() is False
+
+
+# ---- regression tests from the audit (11 Dec) ----
+def _l2012():
+    L = Ledger("t")
+    L.add("faers_disproportionality", {"as_of": "2012-12-31"}, {"a": 17, "ror": 2.63, "n_drug": 40}, "u", "r",
+          as_of="2012-12-31")
+    return L
+
+
+def _r(text, ids=("E1",), **extra):
+    return {"title": extra.get("title", "Assessment"), "summary": {"text": text, "evidence_ids": list(ids)},
+            "sections": [], "key_numbers": [], "recommended_action": extra.get("action", ""),
+            "limitations": extra.get("limitations", [])}
+
+
+def test_bare_future_year_fails():
+    out = check_report(_r("FDA added this to the label in 2015."), _l2012(), date(2012, 12, 31))
+    assert not out["passed"]
+
+
+def test_quarter_and_year_month_dates_checked():
+    assert dates_after("Reports rose in Q1 2013.", date(2012, 12, 31)) == ["Q1 2013"]
+    assert dates_after("by 2013-06", date(2012, 12, 31)) == ["2013-06"]
+    assert dates_after("on June 6 2013", date(2012, 12, 31)) == ["June 6 2013"]
+    assert dates_after("in 2011 and 2012", date(2012, 12, 31)) == []
+
+
+def test_rounded_integer_does_not_match_decimal():
+    out = check_report(_r("ROR was 3."), _l2012(), date(2012, 12, 31))
+    assert not out["passed"]
+
+
+def test_bare_95_is_not_free():
+    assert not check_report(_r("95 cases were serious."), _l2012(), date(2012, 12, 31))["passed"]
+    assert check_report(_r("ROR 2.63 (95% CI)."), _l2012(), date(2012, 12, 31))["passed"]
+
+
+def test_title_action_limitations_are_checked():
+    out = check_report(_r("There were 17 reports.", title="Confirmed in 2014, 8,888 cases",
+                          action="Review 999 cases", limitations=["4,812 patients affected"]),
+                       _l2012(), date(2012, 12, 31))
+    assert not out["passed"] and len(out["failures"]) >= 3
+
+
+def test_derived_percentage_allowed():
+    assert check_report(_r("17 of 40 reports (43%)."), _l2012(), date(2012, 12, 31))["passed"]

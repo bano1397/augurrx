@@ -31,6 +31,19 @@ mcp = MCPServer(
 )
 
 
+def _safe(fn):
+    """Return {'error': reason} for bad input instead of an opaque tool failure."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*a, **k):
+        try:
+            return fn(*a, **k)
+        except (ValueError, guards.GuardError) as e:
+            return {"error": str(e)[:300]}
+    return wrapper
+
+
 def _d(s: str) -> date:
     d = date.fromisoformat(s)
     if d > date.today() or d < date(2005, 1, 1):
@@ -40,6 +53,7 @@ def _d(s: str) -> date:
 
 @mcp.tool(description="Reporting odds ratio, PRR, chi-squared and IC for a drug and MedDRA event terms in FAERS, "
                       "counting only reports received on or before as_of.")
+@_safe
 def disproportionality(drug: str, event_terms: list[str], as_of: str) -> dict:
     led = Ledger("mcp")
     ev = faers.disproportionality(OpenFDA(cache=default_cache()), led, [guards.check_drug(drug)],
@@ -48,6 +62,7 @@ def disproportionality(drug: str, event_terms: list[str], as_of: str) -> dict:
 
 
 @mcp.tool(description="Cumulative FAERS reports and ROR at each quarter end up to as_of (shows when a signal appeared).")
+@_safe
 def reporting_trend(drug: str, event_terms: list[str], as_of: str, quarters: int = 8) -> dict:
     led = Ledger("mcp")
     ev = faers.trend(OpenFDA(cache=default_cache()), led, [guards.check_drug(drug)], guards.check_terms(event_terms),
@@ -56,6 +71,7 @@ def reporting_trend(drug: str, event_terms: list[str], as_of: str, quarters: int
 
 
 @mcp.tool(description="Search the US labels (Drugs@FDA) in force on as_of for the given terms; returns matching snippets.")
+@_safe
 def label_as_of(drug: str, terms: list[str], as_of: str) -> dict:
     led = Ledger("mcp")
     ev = _label_as_of(OpenFDA(cache=default_cache()), led, guards.check_drug(drug), [t[:80] for t in terms[:12]], _d(as_of))
@@ -63,6 +79,7 @@ def label_as_of(drug: str, terms: list[str], as_of: str) -> dict:
 
 
 @mcp.tool(description="PubMed search restricted to papers available on or before as_of.")
+@_safe
 def literature_as_of(query: str, as_of: str) -> dict:
     led = Ledger("mcp")
     ev = _lit(PubMed(cache=default_cache()), led, query[:400], _d(as_of))
@@ -71,6 +88,7 @@ def literature_as_of(query: str, as_of: str) -> dict:
 
 @mcp.tool(description="Start a full AugurRx signal assessment (Validator, Skeptic, rule check, grounded report). "
                       "Returns a run id; call advance_assessment repeatedly until status is AWAIT_HUMAN.")
+@_safe
 def start_assessment(drug: str, event_terms: list[str], as_of: str) -> dict:
     drug, terms = guards.check_drug(drug), guards.check_terms(event_terms)
     guards.check_budget()
@@ -83,6 +101,7 @@ def start_assessment(drug: str, event_terms: list[str], as_of: str) -> dict:
 
 @mcp.tool(description="Run the next step of an assessment (each step takes up to a few minutes). Returns progress, "
                       "and the verdict and report summary once ready. A human approves in the web app.")
+@_safe
 def advance_assessment(run_id: str) -> dict:
     run = db.load_run(run_id)
     if not run:

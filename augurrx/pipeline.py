@@ -19,12 +19,12 @@ from .ledger import Ledger
 
 # A small, curated list of rare serious events that deserve case review even with very
 # few reports (our own list, inspired by - not copied from - EMA's designated medical events).
+# Classic rare, serious, typically drug-induced reactions. Deliberately excludes every event in our own
+# evaluation cases (audit finding: including them would let hindsight into the rule).
 DESIGNATED_MEDICAL_EVENTS = {
-    "FOURNIER^S GANGRENE", "NECROTISING FASCIITIS", "TOXIC EPIDERMAL NECROLYSIS", "STEVENS-JOHNSON SYNDROME",
-    "AGRANULOCYTOSIS", "APLASTIC ANAEMIA", "ACUTE HEPATIC FAILURE", "HEPATIC FAILURE", "TORSADE DE POINTES",
-    "ANAPHYLACTIC SHOCK", "PROGRESSIVE MULTIFOCAL LEUKOENCEPHALOPATHY", "AORTIC DISSECTION",
-    "POSTERIOR REVERSIBLE ENCEPHALOPATHY SYNDROME", "REVERSIBLE CEREBRAL VASOCONSTRICTION SYNDROME",
-    "OPTIC ISCHAEMIC NEUROPATHY", "PANCREATITIS NECROTISING", "RHABDOMYOLYSIS",
+    "TOXIC EPIDERMAL NECROLYSIS", "STEVENS-JOHNSON SYNDROME", "AGRANULOCYTOSIS", "APLASTIC ANAEMIA",
+    "ACUTE HEPATIC FAILURE", "HEPATIC FAILURE", "TORSADE DE POINTES", "ANAPHYLACTIC SHOCK",
+    "PROGRESSIVE MULTIFOCAL LEUKOENCEPHALOPATHY", "PANCREATITIS NECROTISING", "RHABDOMYOLYSIS",
 }
 
 # Very common, non-specific terms that are not useful as signal candidates.
@@ -81,6 +81,15 @@ def _add_usage(run: dict, res) -> None:
 
 
 def _screen(run: dict, ctx: RunContext, emit) -> None:
+    from .openfda import date_clause, drug_clause
+
+    n_drug, _ = ctx.fda.event_total(f"{drug_clause(ctx.drugs)} AND {date_clause(ctx.as_of)}")
+    if n_drug == 0:
+        run["candidates"] = []
+        run["status"] = "AWAIT_HUMAN"
+        emit({"type": "info", "message": f"No FAERS reports found for {', '.join(ctx.drugs)} as of {run['as_of']} "
+                                         "(check the generic name). Nothing to investigate."})
+        return
     cands: list[dict] = []
     seen: set[str] = set()
     for pts in run["focus_pts"]:
@@ -134,7 +143,7 @@ def _investigate(run: dict, ctx: RunContext, emit) -> None:
     if phase in ("VALIDATE", "CHALLENGE", "RESOLVE"):
         _add_usage(run, res)
     if cur["phase"] == "VERDICT":
-        rub = apply_rubric(cand, cand["validator_final"])
+        rub = apply_rubric(cand, cand["validator_final"], {e.id for e in ctx.ledger.items})
         cand["verdict"] = rub
         emit({"type": "verdict", "pts": cand["pts"], **rub})
         cur["phase"] = "WRITE"
@@ -172,6 +181,15 @@ def advance(run: dict, cache=None, on_event: Callable[[dict], None] | None = Non
         if on_event:
             on_event(e)
 
+    key = f'{run["status"]}:{run["cursor"]["candidate"]}:{run["cursor"]["phase"]}'
+    attempts = run.setdefault("attempts", {})
+    attempts[key] = attempts.get(key, 0) + 1
+    if attempts[key] > 2:
+        run["status"] = "FAILED"
+        run["error"] = "This step failed twice; stopped to avoid repeated cost."
+        emit({"type": "error", "message": run["error"]})
+        run["updated_at"] = now()
+        return run
     ctx = _ctx(run, cache)
     try:
         if run["status"] == "SCREEN":

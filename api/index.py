@@ -21,6 +21,8 @@ if _env.exists() and not os.getenv("VERCEL"):
 
 from fastapi import FastAPI, HTTPException, Request  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
+from typing import Literal  # noqa: E402
+
 from pydantic import BaseModel, Field, field_validator  # noqa: E402
 
 from contextlib import asynccontextmanager  # noqa: E402
@@ -74,13 +76,7 @@ class RunIn(BaseModel):
     @field_validator("drugs")
     @classmethod
     def _drugs(cls, v: list[str]) -> list[str]:
-        out = []
-        for d in v:
-            d = d.strip()
-            if not d or len(d) > 60 or not all(ch.isalnum() or ch in " -," for ch in d):
-                raise ValueError("drug names must be plain text (letters, digits, spaces, hyphens)")
-            out.append(d)
-        return out
+        return [guards.check_drug(d) for d in v]
 
     @field_validator("as_of")
     @classmethod
@@ -92,7 +88,7 @@ class RunIn(BaseModel):
 
 class DecisionIn(BaseModel):
     reviewer: str = Field(min_length=1, max_length=80)
-    decision: str
+    decision: Literal["approve", "reject"]
     note: str = Field(default="", max_length=1000)
 
 
@@ -113,7 +109,8 @@ def health():
 @app.get("/api/samples")
 def samples():
     """Samples plus the latest completed real run for each (so judges can open one instantly)."""
-    return [{**s, "saved_run_id": db.latest_finished_run(s["id"])} for s in SAMPLES]
+    return [{**{k: v for k, v in s.items() if k != "outcome"},
+             "saved_run_id": db.latest_finished_run(s["id"], original_only=True)} for s in SAMPLES]
 
 
 @app.post("/api/samples/{sample_id}/open")
@@ -193,6 +190,9 @@ def runs_advance(run_id: str):
     if not db.try_lock(run_id):
         return JSONResponse({**_public(run), "busy": True}, status_code=202)
     try:
+        run = db.load_run(run_id)  # reload under the lock: never repeat a step another request just finished
+        if run["status"] not in ("SCREEN", "INVESTIGATE"):
+            return _public(run)
         run = pipeline.advance(run, cache=_cache())
         db.save_run(run)
     finally:
@@ -205,8 +205,10 @@ def runs_decide(run_id: str, body: DecisionIn):
     run = db.load_run(run_id)
     if not run:
         raise HTTPException(404, "run not found")
+    if not body.reviewer.strip():
+        raise HTTPException(422, "reviewer name is required")
     try:
-        run = pipeline.decide(run, body.reviewer, body.decision, body.note)
+        run = pipeline.decide(run, body.reviewer.strip(), body.decision, body.note)
     except ValueError as e:
         raise HTTPException(409, str(e)) from e
     db.save_run(run)

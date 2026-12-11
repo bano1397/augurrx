@@ -1,0 +1,1867 @@
+{
+ "id": "b6e107ae55cd",
+ "label": "thyroid",
+ "drugs": [
+  "semaglutide"
+ ],
+ "as_of": "2023-09-30",
+ "focus_pts": [
+  [
+   "THYROID CANCER",
+   "MEDULLARY THYROID CANCER",
+   "PAPILLARY THYROID CANCER"
+  ]
+ ],
+ "screen": false,
+ "blinded": false,
+ "status": "AWAIT_HUMAN",
+ "step": 5,
+ "candidates": [
+  {
+   "pts": [
+    "THYROID CANCER",
+    "MEDULLARY THYROID CANCER",
+    "PAPILLARY THYROID CANCER"
+   ],
+   "evidence_id": "E1",
+   "stats": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 74,
+    "b": 25040,
+    "c": 12489,
+    "d": 17021883,
+    "ror": 4.0279,
+    "ror_lo": 3.204,
+    "ror_hi": 5.0637,
+    "prr": 4.019,
+    "chi2": 163.9563,
+    "ic": 1.9717,
+    "ic025": 1.5862,
+    "expected": 18.4945,
+    "n_drug": 25114,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "focus": true,
+   "dme": false,
+   "validator_1": {
+    "checklist": {
+     "labelled": {
+      "answer": "Yes. All three semaglutide labels in force on 2023-09-30 carry a boxed warning for risk of thyroid C-cell tumours, including medullary thyroid carcinoma. These are Ozempic injection (2023-09-25), Rybelsus (2023-01-13) and Wegovy (2023-07-24). MTC or MEN2 history is a contraindication. The Medication Guide refers to thyroid tumours, including thyroid cancer, and lists symptoms such as a neck lump.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     },
+     "strength": {
+      "answer": "There are 74 reports, against 18.5 expected. ROR is 4.03 (95% CI 3.20\u20135.06) and IC025 is 1.59. The SDR has been present since Q4 2021. New reports rose in 2023, from 8 to 11 to 16 per quarter, and the ROR rose from about 3.0 to 4.0.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "Thyroid malignancy is serious and medically important.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1"
+      ]
+     },
+     "case_quality": {
+      "answer": "Not assessed. Individual cases were not reviewed because the event is already labelled.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     },
+     "confounders": {
+      "answer": "Not assessed with comparators. Possible contributors are the boxed warning prompting thyroid surveillance (detection bias) and stimulated reporting.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     },
+     "literature": {
+      "answer": "No literature search was done.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     },
+     "plausibility": {
+      "answer": "The label cites rodent C-cell tumours mediated by the GLP-1 receptor at clinically relevant exposures.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     }
+    },
+    "labelled_status": "LABELLED_SAME",
+    "case_quality": "UNKNOWN",
+    "responses_to_objections": [
+     {
+      "objection_code": "LABELLED",
+      "response": "Conceded. Thyroid C-cell tumours, MTC and thyroid cancer are already covered by the boxed warning in every semaglutide label in force on the as-of date.",
+      "concede": true,
+      "evidence_ids": [
+       "E2"
+      ]
+     }
+    ],
+    "proposed_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "confidence": "high",
+    "rationale": "This is not a new signal: the event is already labelled. The SDR is robust (n=74, ROR 4.03, lower bound 3.20) and reporting has increased through 2023. However, every US semaglutide label in force on 2023-09-30 carries a boxed warning on thyroid C-cell tumours, including MTC, and the Medication Guide also mentions thyroid cancer. Papillary thyroid cancer is not named specifically and could be watched through routine surveillance."
+   },
+   "skeptic": {
+    "objections": [
+     {
+      "code": "LABELLED",
+      "claim": "The event is already labelled. All three US semaglutide labels in force on 2023-09-30 carry a boxed warning for thyroid C-cell tumours, including MTC: Ozempic injection (2023-09-25), Ozempic/Rybelsus tablets (2023-01-13) and Wegovy (2023-07-24). Each label contraindicates use with a personal or family history of MTC or MEN2. Each Medication Guide names 'thyroid cancer' and lists neck lump, hoarseness and trouble swallowing as warning symptoms. Liraglutide, a GLP-1 receptor agonist in the same class, also shows a strong SDR (n=258, ROR 7.96), so this is a known class effect. Papillary carcinoma is not named, but the Medication Guide's general term 'thyroid cancer' covers it, so the pooled term set does not describe a new risk.",
+      "severity": "fatal",
+      "evidence_ids": [
+       "E4",
+       "E2",
+       "E6",
+       "E10"
+      ]
+     },
+     {
+      "code": "NOTORIETY",
+      "claim": "Under the spike test, mean new reports rose from 4.0 to 9.5 per quarter (ratio 2.38) after late 2022, and the ROR climbed from about 3.0 to 4.0 through 2023. This rise coincides with published work on GLP-1 receptor agonists and thyroid cancer (Bezin, Diabetes Care, Feb 2023; a semaglutide cancer meta-analysis, Jul 2023) and with heavy public attention to semaglutide. That points to stimulated reporting rather than a new risk. Total semaglutide reports also grew about 46% over the same period (17,175 to 25,114). The rise is moderate, so this objection alone does not explain the signal.",
+      "severity": "minor",
+      "evidence_ids": [
+       "E13",
+       "E5",
+       "E11"
+      ]
+     },
+     {
+      "code": "SCREENING",
+      "claim": "The boxed warning and Medication Guide tell patients and prescribers to watch for neck masses and thyroid symptoms. That extra attention can lead to incidental detection of common, slow-growing papillary cancers in treated patients. Sitagliptin, a diabetes drug from a different class with no such mechanism, also shows elevated thyroid cancer reporting (ROR 2.49, lower bound 2.13). This suggests that surveillance in the diabetes population, rather than a semaglutide-specific effect, accounts for part of the disproportionality.",
+      "severity": "minor",
+      "evidence_ids": [
+       "E4",
+       "E9",
+       "E10"
+      ]
+     }
+    ],
+    "overall": "This is not a new signal: semaglutide's link to thyroid cancer is already labelled. Every US semaglutide label in force on 2023-09-30 has a boxed warning on thyroid C-cell tumours and MTC, and the Medication Guide also names thyroid cancer in general. Liraglutide, from the same drug class, has a stronger disproportionality, which is consistent with a known class effect. The rise in reporting during 2023 (2.4-fold after late 2022) fits with recent publications and public attention. Higher thyroid cancer reporting with sitagliptin, which has no such mechanism, points to detection bias in the diabetes population. I agree with the validator's verdict (NOT_A_NEW_SIGNAL, labelled). The only open point is papillary thyroid cancer, which routine surveillance can cover.",
+    "dropped_without_evidence": []
+   },
+   "fatal_codes": [
+    "LABELLED"
+   ],
+   "validator_final": {
+    "checklist": {
+     "labelled": {
+      "answer": "Yes. All three semaglutide labels in force on 2023-09-30 carry a boxed warning for thyroid C-cell tumours, including MTC. These are Ozempic (2023-09-25), Rybelsus (2023-01-13) and Wegovy (2023-07-24). Each contraindicates use with a personal or family history of MTC or MEN2. Each Medication Guide names 'thyroid cancer' and lists symptoms such as a neck lump, hoarseness and trouble swallowing.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E2",
+       "E4"
+      ]
+     },
+     "strength": {
+      "answer": "There are 74 reports against 18.5 expected. ROR is 4.03 (95% CI 3.20\u20135.06) and IC025 is 1.59. The SDR has been present since Q4 2021, and new reports per quarter rose during 2023.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1",
+       "E3"
+      ]
+     },
+     "seriousness": {
+      "answer": "Thyroid malignancy is serious and medically important.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E1"
+      ]
+     },
+     "case_quality": {
+      "answer": "Not assessed. Individual cases were not reviewed because the event is already labelled.",
+      "finding": "unavailable",
+      "evidence_ids": []
+     },
+     "confounders": {
+      "answer": "Liraglutide, from the same class, also shows a strong SDR (ROR 7.96), consistent with a known class effect. Sitagliptin, from a different class, shows a milder elevation (ROR 2.49, lower bound 2.13). This points to some surveillance or detection bias in the diabetes population.",
+      "finding": "against_signal",
+      "evidence_ids": [
+       "E9",
+       "E10"
+      ]
+     },
+     "literature": {
+      "answer": "Published work available by the as-of date includes Bezin et al. (Diabetes Care, 2023) on GLP-1 receptor agonists and thyroid cancer, and a 2023 meta-analysis of semaglutide and cancer.",
+      "finding": "neutral",
+      "evidence_ids": [
+       "E5",
+       "E11"
+      ]
+     },
+     "plausibility": {
+      "answer": "The label cites rodent C-cell tumours mediated by the GLP-1 receptor at clinically relevant exposures.",
+      "finding": "supports_signal",
+      "evidence_ids": [
+       "E2"
+      ]
+     }
+    },
+    "labelled_status": "LABELLED_SAME",
+    "case_quality": "UNKNOWN",
+    "responses_to_objections": [
+     {
+      "objection_code": "LABELLED",
+      "response": "Conceded. Every semaglutide label in force on the as-of date covers thyroid C-cell tumours and MTC in a boxed warning, and the Medication Guides name thyroid cancer in general terms. Papillary cancer is not named specifically, but it falls under the labelled general term. Routine surveillance is enough.",
+      "concede": true,
+      "evidence_ids": [
+       "E2",
+       "E4",
+       "E6",
+       "E10"
+      ]
+     },
+     {
+      "objection_code": "NOTORIETY",
+      "response": "Partly conceded. The rise in reports in 2023 coincides with publications and public attention, and total semaglutide reporting also grew. However, the SDR was already present before then, so notoriety adds to the signal but does not explain it on its own. This does not change the verdict.",
+      "concede": false,
+      "evidence_ids": [
+       "E3",
+       "E5",
+       "E11",
+       "E13"
+      ]
+     },
+     {
+      "objection_code": "SCREENING",
+      "response": "Partly conceded. Sitagliptin's elevated ROR suggests that detection bias in the diabetes population accounts for part of the signal, especially for papillary cancer. Semaglutide's ROR is still higher, so detection bias does not fully explain it. This is moot because the event is labelled.",
+      "concede": false,
+      "evidence_ids": [
+       "E4",
+       "E9",
+       "E10"
+      ]
+     }
+    ],
+    "proposed_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "confidence": "high",
+    "rationale": "This is not a new signal because the event is already labelled. The SDR is robust (n=74, ROR 4.03, lower bound 3.20). However, every US semaglutide label in force on 2023-09-30 carries a boxed warning for thyroid C-cell tumours and MTC, and the Medication Guides also name thyroid cancer. Liraglutide shows a similar class effect. Stimulated reporting and screening bias also add to the disproportionality. Papillary thyroid cancer can be monitored through routine surveillance."
+   },
+   "verdict": {
+    "final_verdict": "NOT_A_NEW_SIGNAL",
+    "reason_code": "LABELLED",
+    "overrides": []
+   },
+   "report": {
+    "title": "Signal assessment: semaglutide and thyroid cancer (thyroid cancer, medullary thyroid cancer, papillary thyroid cancer), as of 2023-09-30",
+    "summary": {
+     "text": "FAERS shows a statistical signal of disproportionate reporting (SDR) for semaglutide and the pooled thyroid cancer terms: 74 reports against 18.49 expected, ROR 4.03 (95% CI 3.20\u20135.06), IC025 1.59. However, all three US semaglutide labels in force on 2023-09-30 carry a boxed warning for thyroid C-cell tumours, including medullary thyroid carcinoma (MTC). Their Medication Guides name thyroid cancer and list warning symptoms. Verdict: not a new signal, because the event is labelled.",
+     "evidence_ids": [
+      "E1",
+      "E2",
+      "E4"
+     ]
+    },
+    "sections": [
+     {
+      "heading": "Statistical evidence",
+      "paragraphs": [
+       {
+        "text": "In FAERS as of 2023-09-30, semaglutide had 74 reports of the pooled thyroid cancer terms against 18.49 expected, out of 25114 semaglutide reports. The ROR was 4.03 (95% CI 3.20\u20135.06), the PRR 4.02, the IC 1.97 and the IC025 1.59. The SDR criteria were met, as were the MHRA criteria.",
+        "evidence_ids": [
+         "E1"
+        ]
+       },
+       {
+        "text": "The SDR has been present since the quarter ending 2021-12-31, when the ROR was 3.14. The ROR stayed between 2.92 and 3.14 through 2022 and then rose to 3.65 in Q2 2023 and 4.03 in Q3 2023. New reports per quarter were 8, 11 and 16 across the first three quarters of 2023.",
+        "evidence_ids": [
+         "E3"
+        ]
+       },
+       {
+        "text": "A spike test anchored at 2022-11-10 found that mean new reports per quarter rose from 4.0 to 9.5. This is an after-to-before ratio of 2.38, based on 3 quarters before and 4 quarters after.",
+        "evidence_ids": [
+         "E13"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Label status as of date",
+      "paragraphs": [
+       {
+        "text": "Three US semaglutide labels were in force on the as-of date: Ozempic injection (NDA209637, 2023-09-25), Ozempic/Rybelsus tablets (NDA213051, 2023-01-13) and Wegovy (NDA215256, 2023-07-24). Each carries the boxed warning 'RISK OF THYROID C-CELL TUMORS'. Each states that semaglutide causes thyroid C-cell tumours in rodents and that it is unknown whether it causes thyroid C-cell tumours, including MTC, in humans.",
+        "evidence_ids": [
+         "E2",
+         "E4"
+        ]
+       },
+       {
+        "text": "The tablet label contraindicates use in patients with a personal or family history of MTC or with Multiple Endocrine Neoplasia syndrome type 2. Each Medication Guide names thyroid cancer and lists a lump or swelling in the neck, hoarseness, trouble swallowing and shortness of breath as possible symptoms. Papillary thyroid cancer is not named specifically, but it falls under the labelled general term 'thyroid cancer'.",
+        "evidence_ids": [
+         "E2",
+         "E4"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Case series",
+      "paragraphs": [
+       {
+        "text": "The FAERS case series comprises 74 semaglutide reports coded to thyroid cancer, medullary thyroid cancer or papillary thyroid cancer. The cumulative count grew from 24 at the quarter ending 2021-12-31 to 74 at the quarter ending 2023-09-30.",
+        "evidence_ids": [
+         "E1",
+         "E3"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Literature as of date",
+      "paragraphs": [
+       {
+        "text": "A literature search returned 76 hits. Relevant publications available by the as-of date include:\n- Bezin J et al., 'GLP-1 Receptor Agonists and the Risk of Thyroid Cancer' (Diabetes Care, 2023 Feb 1).\n- Nagendra L et al., 'Semaglutide and cancer: A systematic review and meta-analysis' (Diabetes Metab Syndr, epub 2023 Jul 26).\n- Smits MM, a review on the safety of semaglutide (Front Endocrinol, 2021).",
+        "evidence_ids": [
+         "E11"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Alternative explanations considered",
+      "paragraphs": [
+       {
+        "text": "Class effect: liraglutide, another GLP-1 receptor agonist, shows a stronger SDR for the same terms (n=258, ROR 7.96, lower 95% CI 7.04). Dulaglutide had 0 reports, and empagliflozin showed no SDR (n=25, ROR 0.77).",
+        "evidence_ids": [
+         "E6",
+         "E10"
+        ]
+       },
+       {
+        "text": "Detection or screening bias: sitagliptin, a diabetes drug from a different class, also shows an SDR (n=154, ROR 2.49, lower 95% CI 2.13). This suggests that surveillance in the diabetes population contributes to part of the disproportionality. The labelled advice to watch for neck lumps and related symptoms may also prompt detection.",
+        "evidence_ids": [
+         "E9",
+         "E10",
+         "E4"
+        ]
+       },
+       {
+        "text": "Stimulated reporting: new reports per quarter rose from a mean of 4.0 to 9.5 after 2022-11-10. This rise coincides with 2023 publications on GLP-1 receptor agonists and thyroid cancer. Total semaglutide reports also grew from 17175 to 25114 between the quarters ending 2022-12-31 and 2023-09-30. The SDR was already present from the quarter ending 2021-12-31, so stimulated reporting does not fully explain it.",
+        "evidence_ids": [
+         "E13",
+         "E11",
+         "E3"
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Assessment",
+      "paragraphs": [
+       {
+        "text": "The disproportionality is robust: 74 reports, ROR 4.03, lower 95% CI 3.20. The event is serious. Rodent C-cell tumours at clinically relevant exposures provide biological plausibility.",
+        "evidence_ids": [
+         "E1",
+         "E2"
+        ]
+       },
+       {
+        "text": "Every semaglutide label in force on 2023-09-30 already addresses thyroid C-cell tumours and MTC in a boxed warning, and the Medication Guides name thyroid cancer. The comparator results point to a known class effect plus detection bias. Conclusion: NOT A NEW SIGNAL (labelled). Continue routine surveillance.",
+        "evidence_ids": [
+         "E2",
+         "E4",
+         "E6",
+         "E9",
+         "E10"
+        ]
+       }
+      ]
+     }
+    ],
+    "key_numbers": [
+     {
+      "label": "Semaglutide reports, pooled thyroid cancer terms",
+      "value": "74",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "Semaglutide ROR (95% CI)",
+      "value": "4.03 (3.20\u20135.06)",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "Semaglutide IC025",
+      "value": "1.59",
+      "evidence_id": "E1"
+     },
+     {
+      "label": "Liraglutide ROR (class comparator)",
+      "value": "7.96",
+      "evidence_id": "E6"
+     },
+     {
+      "label": "Sitagliptin ROR (non-GLP-1 comparator)",
+      "value": "2.49",
+      "evidence_id": "E9"
+     },
+     {
+      "label": "Spike test after/before ratio of new reports per quarter",
+      "value": "2.38",
+      "evidence_id": "E13"
+     }
+    ],
+    "recommended_action": "Close as not a new signal, because the event is labelled. Continue routine pharmacovigilance and monitor the quarterly FAERS trend for thyroid cancer reports, including papillary subtypes.",
+    "limitations": [
+     "Spontaneous reports cannot establish causality. Disproportionality measures reporting patterns, not incidence or risk.",
+     "Individual case reports were not reviewed. Case quality, histological subtype distribution, time-to-onset and confounding at the case level (e.g., prior thyroid disease, MEN2) were therefore not assessed.",
+     "FAERS is subject to under-reporting, duplicate reports, stimulated reporting and incomplete data.",
+     "Comparator analyses are unadjusted and cannot separate the effect of a drug from the characteristics of the population that uses it.",
+     "Literature was identified by title only. Study findings were not appraised.",
+     "Only US labels were checked."
+    ]
+   },
+   "grounding": {
+    "passed": true,
+    "failures": [],
+    "claims_checked": 27,
+    "ledger_chain_valid": true
+   }
+  }
+ ],
+ "cursor": {
+  "candidate": 0,
+  "phase": "WRITE"
+ },
+ "events": [
+  {
+   "t": "2026-12-11T17:38:46+00:00",
+   "type": "step",
+   "name": "Detector: screening FAERS as of 2023-09-30"
+  },
+  {
+   "t": "2026-12-11T17:38:46+00:00",
+   "type": "candidate",
+   "pts": [
+    "THYROID CANCER",
+    "MEDULLARY THYROID CANCER",
+    "PAPILLARY THYROID CANCER"
+   ],
+   "evidence_id": "E1",
+   "sdr": true
+  },
+  {
+   "t": "2026-12-11T17:38:46+00:00",
+   "type": "step",
+   "name": "Validate: THYROID CANCER, MEDULLARY THYROID CANCER, PAPILLARY THYROID CANCER"
+  },
+  {
+   "t": "2026-12-11T17:38:49+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "label_check",
+   "args": {
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary thyroid"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T17:38:49+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "label_check",
+   "evidence_id": "E2"
+  },
+  {
+   "t": "2026-12-11T17:38:49+00:00",
+   "type": "tool_call",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "args": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T17:38:53+00:00",
+   "type": "tool_result",
+   "agent": "validator",
+   "tool": "reporting_trend",
+   "evidence_id": "E3"
+  },
+  {
+   "t": "2026-12-11T17:39:02+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 6119,
+    "output_tokens": 1232,
+    "cache_read_tokens": 4253,
+    "cache_write_tokens": 4253,
+    "calls": 2,
+    "seconds": 15.9,
+    "cost_usd": 0.0712,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:02+00:00",
+   "type": "step",
+   "name": "Challenge: THYROID CANCER, MEDULLARY THYROID CANCER, PAPILLARY THYROID CANCER"
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "label_check",
+   "args": {
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "label_check",
+   "evidence_id": "E4"
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "reporting_trend",
+   "args": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "reporting_trend",
+   "evidence_id": "E5"
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "comparator_disproportionality",
+   "args": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "comparators": [
+     "liraglutide",
+     "dulaglutide",
+     "empagliflozin",
+     "sitagliptin"
+    ]
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "comparator_disproportionality",
+   "evidence_id": "E10"
+  },
+  {
+   "t": "2026-12-11T17:39:06+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "literature_search",
+   "args": {
+    "query": "(semaglutide OR GLP-1 receptor agonist) AND thyroid cancer"
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:08+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "literature_search",
+   "evidence_id": "E11"
+  },
+  {
+   "t": "2026-12-11T17:39:10+00:00",
+   "type": "tool_call",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "args": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "event_date": "2022-11-10"
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:10+00:00",
+   "type": "tool_result",
+   "agent": "skeptic",
+   "tool": "spike_test",
+   "evidence_id": "E13"
+  },
+  {
+   "t": "2026-12-11T17:39:23+00:00",
+   "type": "agent_done",
+   "agent": "skeptic",
+   "usage": {
+    "input_tokens": 20767,
+    "output_tokens": 2002,
+    "cache_read_tokens": 4374,
+    "cache_write_tokens": 2187,
+    "calls": 3,
+    "seconds": 21.2,
+    "cost_usd": 0.1349,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:23+00:00",
+   "type": "step",
+   "name": "Resolve: THYROID CANCER, MEDULLARY THYROID CANCER, PAPILLARY THYROID CANCER"
+  },
+  {
+   "t": "2026-12-11T17:39:34+00:00",
+   "type": "agent_done",
+   "agent": "validator",
+   "usage": {
+    "input_tokens": 2402,
+    "output_tokens": 1452,
+    "cache_read_tokens": 4253,
+    "cache_write_tokens": 0,
+    "calls": 1,
+    "seconds": 11.4,
+    "cost_usd": 0.0395,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T17:39:34+00:00",
+   "type": "verdict",
+   "pts": [
+    "THYROID CANCER",
+    "MEDULLARY THYROID CANCER",
+    "PAPILLARY THYROID CANCER"
+   ],
+   "final_verdict": "NOT_A_NEW_SIGNAL",
+   "reason_code": "LABELLED",
+   "overrides": []
+  },
+  {
+   "t": "2026-12-11T17:39:34+00:00",
+   "type": "step",
+   "name": "Write: THYROID CANCER, MEDULLARY THYROID CANCER, PAPILLARY THYROID CANCER"
+  },
+  {
+   "t": "2026-12-11T17:40:04+00:00",
+   "type": "agent_done",
+   "agent": "writer",
+   "usage": {
+    "input_tokens": 16052,
+    "output_tokens": 3631,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 1178,
+    "calls": 1,
+    "seconds": 30.0,
+    "cost_usd": 0.1427,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T17:40:04+00:00",
+   "type": "grounding_failed",
+   "failures": [
+    "section 'Case series' para 1: no evidence cited for: 'Individual case reports were not reviewed, so case quality, histological subtype'"
+   ]
+  },
+  {
+   "t": "2026-12-11T17:40:30+00:00",
+   "type": "agent_done",
+   "agent": "writer",
+   "usage": {
+    "input_tokens": 16124,
+    "output_tokens": 3186,
+    "cache_read_tokens": 1178,
+    "cache_write_tokens": 0,
+    "calls": 1,
+    "seconds": 25.4,
+    "cost_usd": 0.1285,
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "t": "2026-12-11T17:40:30+00:00",
+   "type": "grounding",
+   "pts": [
+    "THYROID CANCER",
+    "MEDULLARY THYROID CANCER",
+    "PAPILLARY THYROID CANCER"
+   ],
+   "passed": true,
+   "claims_checked": 27
+  }
+ ],
+ "ledger": [
+  {
+   "id": "E1",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 74,
+    "b": 25040,
+    "c": 12489,
+    "d": 17021883,
+    "ror": 4.0279,
+    "ror_lo": 3.204,
+    "ror_hi": 5.0637,
+    "prr": 4.019,
+    "chi2": 163.9563,
+    "ic": 1.9717,
+    "ic025": 1.5862,
+    "expected": 18.4945,
+    "n_drug": 25114,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20230930%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "7aeb12e71795c4c1464d5f212a41a7099f47c10f4c576ff3ab469e9d32a9e18a",
+   "fetched_at": "2026-12-11T17:38:46+00:00",
+   "cached": true,
+   "prev_hash": "",
+   "hash": "8bfc6cbccccc858b8798fbd8deddd2c2a9dab6b0f8fa8d0b90277d8b760f5245"
+  },
+  {
+   "id": "E2",
+   "tool": "label_as_of",
+   "request": {
+    "drug": "semaglutide",
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary thyroid"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drug": "semaglutide",
+    "as_of": "2023-09-30",
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary thyroid"
+    ],
+    "labels_checked": [
+     {
+      "application": "NDA209637",
+      "brands": [
+       "OZEMPIC"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-09-25",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "ull prescribing information for OZEMPIC. OZEMPIC (semaglutide) injection, for subcutaneous use Initial U.S. Approval: 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether",
+        ": 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance",
+        "ribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "oxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \u2022 OZEMPIC",
+        "ion-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio",
+        "IC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use OZEMPIC if you or any of your family have ever had a type of thyroid cancer called medullary thyroid carcinom"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, OZEMPIC and medicines that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if",
+        "e may be symptoms of thyroid cancer. In studies with rodents, OZEMPIC and medicines that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do",
+        "s that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use OZEMPIC if you or any of your family have ever had a type of thyroid cance"
+       ]
+      },
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA213051",
+      "brands": [
+       "OZEMPIC",
+       "RYBELSUS"
+      ],
+      "forms": [
+       "TABLET"
+      ],
+      "label_date": "2023-01-13",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213051s012lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "ong washout period for semaglutide (8.3). See 17 for PATIENT COUNSELING INFORMATION and Medication Guide. Revised: 01/2023 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether",
+        "1/2023 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevanc",
+        "ibing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "017 \u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219CONTRAINDICATIONS\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219 \uf0b7 Personal or family history of medullary thyroid carcinoma or in patients with Multiple Endocrine Neoplasia syndrome type 2 (4). \uf0b7 Prior serious hypersensitivity reaction to semaglutide or any of th",
+        "xed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \uf0b7 RYBELSUS",
+        "on-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, RYBELSUS and medicines that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known i",
+        "may be symptoms of thyroid cancer. In studies with rodents, RYBELSUS and medicines that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known if RYBELSUS will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \uf0b7 Do",
+        "that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known if RYBELSUS will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \uf0b7 Do not use RYBELSUS if you or any of your family have ever had a type of thyroid canc"
+       ]
+      },
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA215256",
+      "brands": [
+       "WEGOVY",
+       "WEGOVY FLEXTOUCH",
+       "WEGOVY HD"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-07-24",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215256s007lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "full prescribing information for WEGOVY. WEGOVY (semaglutide) injection, for subcutaneous use Initial U.S. Approval: 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant",
+        ": 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC),",
+        "boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "glutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \u2022 WEGOVY i",
+        "tion-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio",
+        "OVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use WEGOVY if you or any of your family have ever had a type of thyroid cancer called medullary thyroid carcinoma"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, WEGOVY and medicines that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WE",
+        "ese may be symptoms of thyroid cancer. In studies with rodents, WEGOVY and medicines that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do n",
+        "nes that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use WEGOVY if you or any of your family have ever had a type of thyroid cancer"
+       ]
+      },
+      "boxed_warning_present": true
+     }
+    ],
+    "labels_found": 3,
+    "mentioned_in_any_label": true,
+    "note": ""
+   },
+   "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+   "as_of": "2023-09-30",
+   "evidence_date": "2023-09-25",
+   "response_sha256": "125bbb04ae69ffe03022686f2985d7c49190fb8ba1de7195c5337b5834f76c17",
+   "fetched_at": "2026-12-11T17:38:49+00:00",
+   "cached": true,
+   "prev_hash": "8bfc6cbccccc858b8798fbd8deddd2c2a9dab6b0f8fa8d0b90277d8b760f5245",
+   "hash": "3b4d007f9690f33fa42739273dd31d93798e03356688c4f97dc90ad4188101e9"
+  },
+  {
+   "id": "E3",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": [
+     {
+      "date": "2021-12-31",
+      "n": 24,
+      "n_drug": 10855,
+      "ror": 3.136,
+      "ror_lo": 2.1,
+      "sdr": true,
+      "new_n": 24
+     },
+     {
+      "date": "2022-03-31",
+      "n": 27,
+      "n_drug": 12796,
+      "ror": 2.917,
+      "ror_lo": 1.999,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2022-06-30",
+      "n": 32,
+      "n_drug": 13662,
+      "ror": 3.098,
+      "ror_lo": 2.189,
+      "sdr": true,
+      "new_n": 5
+     },
+     {
+      "date": "2022-09-30",
+      "n": 36,
+      "n_drug": 16122,
+      "ror": 2.929,
+      "ror_lo": 2.111,
+      "sdr": true,
+      "new_n": 4
+     },
+     {
+      "date": "2022-12-31",
+      "n": 39,
+      "n_drug": 17175,
+      "ror": 2.997,
+      "ror_lo": 2.188,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2023-03-31",
+      "n": 47,
+      "n_drug": 20110,
+      "ror": 3.119,
+      "ror_lo": 2.342,
+      "sdr": true,
+      "new_n": 8
+     },
+     {
+      "date": "2023-06-30",
+      "n": 58,
+      "n_drug": 21464,
+      "ror": 3.646,
+      "ror_lo": 2.816,
+      "sdr": true,
+      "new_n": 11
+     },
+     {
+      "date": "2023-09-30",
+      "n": 74,
+      "n_drug": 25114,
+      "ror": 4.028,
+      "ror_lo": 3.204,
+      "sdr": true,
+      "new_n": 16
+     }
+    ],
+    "first_sdr_quarter": "2021-12-31"
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20211231%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "6d275e62676df73fbb7f52ae5d5cc1cdd6a0ac19fd7a5152e9ea2c745f080463",
+   "fetched_at": "2026-12-11T17:38:53+00:00",
+   "cached": false,
+   "prev_hash": "3b4d007f9690f33fa42739273dd31d93798e03356688c4f97dc90ad4188101e9",
+   "hash": "139f044148a26fb9cd236278439a7e0649da89e0449ec45a1b141d537d9587e9"
+  },
+  {
+   "id": "E4",
+   "tool": "label_as_of",
+   "request": {
+    "drug": "semaglutide",
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drug": "semaglutide",
+    "as_of": "2023-09-30",
+    "terms": [
+     "thyroid C-cell tumor",
+     "medullary thyroid carcinoma",
+     "thyroid cancer",
+     "papillary"
+    ],
+    "labels_checked": [
+     {
+      "application": "NDA209637",
+      "brands": [
+       "OZEMPIC"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-09-25",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "ull prescribing information for OZEMPIC. OZEMPIC (semaglutide) injection, for subcutaneous use Initial U.S. Approval: 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether",
+        ": 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance",
+        "ribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "oxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \u2022 OZEMPIC",
+        "ion-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio",
+        "IC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use OZEMPIC if you or any of your family have ever had a type of thyroid cancer called medullary thyroid carcinom"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, OZEMPIC and medicines that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if",
+        "e may be symptoms of thyroid cancer. In studies with rodents, OZEMPIC and medicines that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do",
+        "s that work like OZEMPIC caused thyroid tumors, including thyroid cancer. It is not known if OZEMPIC will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use OZEMPIC if you or any of your family have ever had a type of thyroid cance"
+       ]
+      },
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA213051",
+      "brands": [
+       "OZEMPIC",
+       "RYBELSUS"
+      ],
+      "forms": [
+       "TABLET"
+      ],
+      "label_date": "2023-01-13",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213051s012lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "ong washout period for semaglutide (8.3). See 17 for PATIENT COUNSELING INFORMATION and Medication Guide. Revised: 01/2023 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether",
+        "1/2023 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevanc",
+        "ibing information for complete boxed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "017 \u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219CONTRAINDICATIONS\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219\u2219 \uf0b7 Personal or family history of medullary thyroid carcinoma or in patients with Multiple Endocrine Neoplasia syndrome type 2 (4). \uf0b7 Prior serious hypersensitivity reaction to semaglutide or any of th",
+        "xed warning. \uf0b7 In rodents, semaglutide causes thyroid C-cell tumors. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \uf0b7 RYBELSUS",
+        "on-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether RYBELSUS causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, RYBELSUS and medicines that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known i",
+        "may be symptoms of thyroid cancer. In studies with rodents, RYBELSUS and medicines that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known if RYBELSUS will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \uf0b7 Do",
+        "that work like RYBELSUS caused thyroid tumors, including thyroid cancer. It is not known if RYBELSUS will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \uf0b7 Do not use RYBELSUS if you or any of your family have ever had a type of thyroid canc"
+       ]
+      },
+      "boxed_warning_present": true
+     },
+     {
+      "application": "NDA215256",
+      "brands": [
+       "WEGOVY",
+       "WEGOVY FLEXTOUCH",
+       "WEGOVY HD"
+      ],
+      "forms": [
+       "SOLUTION"
+      ],
+      "label_date": "2023-07-24",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215256s007lbl.pdf",
+      "matches": {
+       "thyroid C-cell tumor": [
+        "full prescribing information for WEGOVY. WEGOVY (semaglutide) injection, for subcutaneous use Initial U.S. Approval: 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant",
+        ": 2017 WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC),",
+        "boxed warning. \u2022 In rodents, semaglutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not"
+       ],
+       "medullary thyroid carcinoma": [
+        "glutide causes thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined (5.1, 13.1). \u2022 WEGOVY i",
+        "tion-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautio",
+        "OVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use WEGOVY if you or any of your family have ever had a type of thyroid cancer called medullary thyroid carcinoma"
+       ],
+       "thyroid cancer": [
+        "hcare provider if you get a lump or swelling in your neck, hoarseness, trouble swallowing, or shortness of breath. These may be symptoms of thyroid cancer. In studies with rodents, WEGOVY and medicines that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WE",
+        "ese may be symptoms of thyroid cancer. In studies with rodents, WEGOVY and medicines that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do n",
+        "nes that work like WEGOVY caused thyroid tumors, including thyroid cancer. It is not known if WEGOVY will cause thyroid tumors or a type of thyroid cancer called medullary thyroid carcinoma (MTC) in people. \u2022 Do not use WEGOVY if you or any of your family have ever had a type of thyroid cancer"
+       ]
+      },
+      "boxed_warning_present": true
+     }
+    ],
+    "labels_found": 3,
+    "mentioned_in_any_label": true,
+    "note": ""
+   },
+   "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf",
+   "as_of": "2023-09-30",
+   "evidence_date": "2023-09-25",
+   "response_sha256": "125bbb04ae69ffe03022686f2985d7c49190fb8ba1de7195c5337b5834f76c17",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "139f044148a26fb9cd236278439a7e0649da89e0449ec45a1b141d537d9587e9",
+   "hash": "a7a4d410209f775591e76158ae6b74915127b3771f592e92c92241f415895878"
+  },
+  {
+   "id": "E5",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": [
+     {
+      "date": "2021-12-31",
+      "n": 24,
+      "n_drug": 10855,
+      "ror": 3.136,
+      "ror_lo": 2.1,
+      "sdr": true,
+      "new_n": 24
+     },
+     {
+      "date": "2022-03-31",
+      "n": 27,
+      "n_drug": 12796,
+      "ror": 2.917,
+      "ror_lo": 1.999,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2022-06-30",
+      "n": 32,
+      "n_drug": 13662,
+      "ror": 3.098,
+      "ror_lo": 2.189,
+      "sdr": true,
+      "new_n": 5
+     },
+     {
+      "date": "2022-09-30",
+      "n": 36,
+      "n_drug": 16122,
+      "ror": 2.929,
+      "ror_lo": 2.111,
+      "sdr": true,
+      "new_n": 4
+     },
+     {
+      "date": "2022-12-31",
+      "n": 39,
+      "n_drug": 17175,
+      "ror": 2.997,
+      "ror_lo": 2.188,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2023-03-31",
+      "n": 47,
+      "n_drug": 20110,
+      "ror": 3.119,
+      "ror_lo": 2.342,
+      "sdr": true,
+      "new_n": 8
+     },
+     {
+      "date": "2023-06-30",
+      "n": 58,
+      "n_drug": 21464,
+      "ror": 3.646,
+      "ror_lo": 2.816,
+      "sdr": true,
+      "new_n": 11
+     },
+     {
+      "date": "2023-09-30",
+      "n": 74,
+      "n_drug": 25114,
+      "ror": 4.028,
+      "ror_lo": 3.204,
+      "sdr": true,
+      "new_n": 16
+     }
+    ],
+    "first_sdr_quarter": "2021-12-31"
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20211231%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "6d275e62676df73fbb7f52ae5d5cc1cdd6a0ac19fd7a5152e9ea2c745f080463",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "a7a4d410209f775591e76158ae6b74915127b3771f592e92c92241f415895878",
+   "hash": "b85f86b06f84b7b83818662e0bda051760846bf3feeb2f615c48962c173ea54b"
+  },
+  {
+   "id": "E6",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "liraglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 258,
+    "b": 44773,
+    "c": 12305,
+    "d": 17002150,
+    "ror": 7.9621,
+    "ror_lo": 7.036,
+    "ror_hi": 9.01,
+    "prr": 7.9222,
+    "chi2": 1522.7725,
+    "ic": 2.941,
+    "ic025": 2.7352,
+    "expected": 33.1619,
+    "n_drug": 45031,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22liraglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20230930%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "0fd7461948439615c4294f6b9543ba5dce3137e3394b670f0431b5f08c70e005",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "b85f86b06f84b7b83818662e0bda051760846bf3feeb2f615c48962c173ea54b",
+   "hash": "a3eb1da9163b3df01427de99a3985444811846e22fab9b8a6c9687113ba405a8"
+  },
+  {
+   "id": "E7",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "dulaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 0,
+    "b": 0,
+    "c": 12563,
+    "d": 17046923,
+    "ror": null,
+    "ror_lo": null,
+    "ror_hi": null,
+    "prr": null,
+    "chi2": null,
+    "ic": 0.0,
+    "ic025": -10.3238,
+    "expected": 0.0,
+    "n_drug": 0,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22dulaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20230930%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "ea1d6e7ab799ef14f10e30abe607eb8b0d07be4030658c2edb8f733e4dd5bdb7",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "a3eb1da9163b3df01427de99a3985444811846e22fab9b8a6c9687113ba405a8",
+   "hash": "5da5e5276eba4377eab50f83b8216680d2b430230a4bd81bf9a0d786aaef48f2"
+  },
+  {
+   "id": "E8",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "empagliflozin"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "empagliflozin"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 25,
+    "b": 44153,
+    "c": 12538,
+    "d": 17002770,
+    "ror": 0.7678,
+    "ror_lo": 0.5186,
+    "ror_hi": 1.1369,
+    "prr": 0.768,
+    "chi2": 1.5257,
+    "ic": -0.3734,
+    "ic025": -1.0425,
+    "expected": 32.5337,
+    "n_drug": 44178,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": false,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": false
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22empagliflozin%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20230930%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "e78620df206ad98da2ef9d1bb95a5a06fbf0043a5c126dc773dd9a9d9f360bc8",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "5da5e5276eba4377eab50f83b8216680d2b430230a4bd81bf9a0d786aaef48f2",
+   "hash": "73cefd4ec1281b0490a1951e919b22070062a725924f060bf85192ab6d56cb52"
+  },
+  {
+   "id": "E9",
+   "tool": "faers_disproportionality",
+   "request": {
+    "drugs": [
+     "sitagliptin"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30"
+   },
+   "summary": {
+    "drugs": [
+     "sitagliptin"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "a": 154,
+    "b": 84475,
+    "c": 12409,
+    "d": 16962448,
+    "ror": 2.492,
+    "ror_lo": 2.1255,
+    "ror_hi": 2.9216,
+    "prr": 2.4893,
+    "chi2": 134.1548,
+    "ic": 1.2982,
+    "ic025": 1.0317,
+    "expected": 62.3228,
+    "n_drug": 84629,
+    "n_event": 12563,
+    "n_total": 17059486,
+    "sdr": true,
+    "sdr_rule": "ROR lower 95% CI > 1 and n >= 5",
+    "sdr_mhra": true
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22sitagliptin%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20230930%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "b4ec524299455d8094a140e2f60da6e015b297b087290b573b6acc483d43fe1c",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": true,
+   "prev_hash": "73cefd4ec1281b0490a1951e919b22070062a725924f060bf85192ab6d56cb52",
+   "hash": "748c48dc022aea4d101622551f98431145cf283209d6163fcceefa5a7ea395ba"
+  },
+  {
+   "id": "E10",
+   "tool": "comparator_summary",
+   "request": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "comparators": [
+     "liraglutide",
+     "dulaglutide",
+     "empagliflozin",
+     "sitagliptin"
+    ]
+   },
+   "summary": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "comparators": [
+     {
+      "drug": "liraglutide",
+      "evidence_id": "E6",
+      "n": 258,
+      "ror": 7.9621,
+      "ror_lo": 7.036,
+      "sdr": true
+     },
+     {
+      "drug": "dulaglutide",
+      "evidence_id": "E7",
+      "n": 0,
+      "ror": null,
+      "ror_lo": null,
+      "sdr": false
+     },
+     {
+      "drug": "empagliflozin",
+      "evidence_id": "E8",
+      "n": 25,
+      "ror": 0.7678,
+      "ror_lo": 0.5186,
+      "sdr": false
+     },
+     {
+      "drug": "sitagliptin",
+      "evidence_id": "E9",
+      "n": 154,
+      "ror": 2.492,
+      "ror_lo": 2.1255,
+      "sdr": true
+     }
+    ]
+   },
+   "source_url": "https://api.fda.gov/drug/event.json",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "afd70cb0472c2a2a21ea2f5ec07f6748b9c1aa0090a0958e7d57884192775fda",
+   "fetched_at": "2026-12-11T17:39:06+00:00",
+   "cached": false,
+   "prev_hash": "748c48dc022aea4d101622551f98431145cf283209d6163fcceefa5a7ea395ba",
+   "hash": "48066a60aa8138a7b45ab8080506752f65533d2ff095839d403a907b04c67091"
+  },
+  {
+   "id": "E11",
+   "tool": "literature_as_of",
+   "request": {
+    "query": "(semaglutide OR GLP-1 receptor agonist) AND thyroid cancer",
+    "as_of": "2023-09-30",
+    "max_results": 10
+   },
+   "summary": {
+    "query": "(semaglutide OR GLP-1 receptor agonist) AND thyroid cancer",
+    "as_of": "2023-09-30",
+    "total_hits": 76,
+    "papers": [
+     {
+      "pmid": "34305810",
+      "title": "Safety of Semaglutide.",
+      "journal": "Front Endocrinol (Lausanne)",
+      "pubdate": "2021",
+      "epubdate": "2021 Jul 7",
+      "available_from": "2021-01-01",
+      "first_author": "Smits MM",
+      "pubtype": [
+       "Journal Article",
+       "Research Support, Non-U.S. Gov't",
+       "Review"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34305810/"
+     },
+     {
+      "pmid": "26177483",
+      "title": "Adverse Effects of GLP-1 Receptor Agonists.",
+      "journal": "Rev Diabet Stud",
+      "pubdate": "2014 Fall-Winter",
+      "epubdate": "2015 Feb 10",
+      "available_from": "2014-01-01",
+      "first_author": "Filippatos TD",
+      "pubtype": [
+       "Journal Article",
+       "Review"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26177483/"
+     },
+     {
+      "pmid": "36356111",
+      "title": "GLP-1 Receptor Agonists and the Risk of Thyroid Cancer.",
+      "journal": "Diabetes Care",
+      "pubdate": "2023 Feb 1",
+      "epubdate": "",
+      "available_from": "2023-02-01",
+      "first_author": "Bezin J",
+      "pubtype": [
+       "Journal Article",
+       "Research Support, Non-U.S. Gov't"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36356111/"
+     },
+     {
+      "pmid": "34216571",
+      "title": "SGLT2 inhibitors and GLP-1 receptor agonists: established and emerging indications.",
+      "journal": "Lancet",
+      "pubdate": "2021 Jul 17",
+      "epubdate": "2021 Jun 30",
+      "available_from": "2021-06-30",
+      "first_author": "Brown E",
+      "pubtype": [
+       "Journal Article",
+       "Research Support, Non-U.S. Gov't",
+       "Review"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34216571/"
+     },
+     {
+      "pmid": "37531876",
+      "title": "Semaglutide and cancer: A systematic review and meta-analysis.",
+      "journal": "Diabetes Metab Syndr",
+      "pubdate": "2023 Sep",
+      "epubdate": "2023 Jul 26",
+      "available_from": "2023-07-26",
+      "first_author": "Nagendra L",
+      "pubtype": [
+       "Journal Article",
+       "Systematic Review",
+       "Meta-Analysis"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37531876/"
+     },
+     {
+      "pmid": "37047163",
+      "title": "Systematic Review and Meta-Analysis of the Impact of Bariatric Surgery on Future Cancer Risk.",
+      "journal": "Int J Mol Sci",
+      "pubdate": "2023 Mar 24",
+      "epubdate": "2023 Mar 24",
+      "available_from": "2023-03-24",
+      "first_author": "Wilson RB",
+      "pubtype": [
+       "Meta-Analysis",
+       "Systematic Review",
+       "Journal Article"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37047163/"
+     },
+     {
+      "pmid": "30291013",
+      "title": "Albiglutide and cardiovascular outcomes in patients with type 2 diabetes and cardiovascular disease (Harmony Outcomes): a double-blind, randomised placebo-controlled trial.",
+      "journal": "Lancet",
+      "pubdate": "2018 Oct 27",
+      "epubdate": "2018 Oct 2",
+      "available_from": "2018-10-02",
+      "first_author": "Hernandez AF",
+      "pubtype": [
+       "Journal Article",
+       "Multicenter Study",
+       "Randomized Controlled Trial"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30291013/"
+     },
+     {
+      "pmid": "28910237",
+      "title": "Effects of Once-Weekly Exenatide on Cardiovascular Outcomes in Type 2 Diabetes.",
+      "journal": "N Engl J Med",
+      "pubdate": "2017 Sep 28",
+      "epubdate": "2017 Sep 14",
+      "available_from": "2017-09-14",
+      "first_author": "Holman RR",
+      "pubtype": [
+       "Comparative Study",
+       "Journal Article",
+       "Multicenter Study"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28910237/"
+     },
+     {
+      "pmid": "37762856",
+      "title": "Do GLP-1 Analogs Have a Place in the Treatment of PCOS? New Insights and Promising Therapies.",
+      "journal": "J Clin Med",
+      "pubdate": "2023 Sep 12",
+      "epubdate": "2023 Sep 12",
+      "available_from": "2023-09-12",
+      "first_author": "Szczesnowicz A",
+      "pubtype": [
+       "Journal Article",
+       "Review"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37762856/"
+     },
+     {
+      "pmid": "29221659",
+      "title": "Cardiovascular outcomes with glucagon-like peptide-1 receptor agonists in patients with type 2 diabetes: a meta-analysis.",
+      "journal": "Lancet Diabetes Endocrinol",
+      "pubdate": "2018 Feb",
+      "epubdate": "2017 Dec 6",
+      "available_from": "2017-12-06",
+      "first_author": "Bethel MA",
+      "pubtype": [
+       "Journal Article",
+       "Meta-Analysis",
+       "Research Support, Non-U.S. Gov't"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29221659/"
+     }
+    ]
+   },
+   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28semaglutide+OR+GLP-1+receptor+agonist%29+AND+thyroid+cancer&retmode=json&retmax=50&datetype=edat&mindate=1900%2F01%2F01&maxdate=2023%2F09%2F30&sort=relevance",
+   "as_of": "2023-09-30",
+   "evidence_date": "2023-09-12",
+   "response_sha256": "223bf9c88abafdbe68a6d7e3c412dd4ee8f0609e2d3a114331ee7dd5a3f56210",
+   "fetched_at": "2026-12-11T17:39:08+00:00",
+   "cached": false,
+   "prev_hash": "48066a60aa8138a7b45ab8080506752f65533d2ff095839d403a907b04c67091",
+   "hash": "ca15ee9c5c312c9b1d37b0d2b58fc63ff55b0a5f5d2e0e45df36d36aa039eddd"
+  },
+  {
+   "id": "E12",
+   "tool": "faers_trend",
+   "request": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": 8
+   },
+   "summary": {
+    "drugs": [
+     "semaglutide"
+    ],
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "as_of": "2023-09-30",
+    "quarters": [
+     {
+      "date": "2021-12-31",
+      "n": 24,
+      "n_drug": 10855,
+      "ror": 3.136,
+      "ror_lo": 2.1,
+      "sdr": true,
+      "new_n": 24
+     },
+     {
+      "date": "2022-03-31",
+      "n": 27,
+      "n_drug": 12796,
+      "ror": 2.917,
+      "ror_lo": 1.999,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2022-06-30",
+      "n": 32,
+      "n_drug": 13662,
+      "ror": 3.098,
+      "ror_lo": 2.189,
+      "sdr": true,
+      "new_n": 5
+     },
+     {
+      "date": "2022-09-30",
+      "n": 36,
+      "n_drug": 16122,
+      "ror": 2.929,
+      "ror_lo": 2.111,
+      "sdr": true,
+      "new_n": 4
+     },
+     {
+      "date": "2022-12-31",
+      "n": 39,
+      "n_drug": 17175,
+      "ror": 2.997,
+      "ror_lo": 2.188,
+      "sdr": true,
+      "new_n": 3
+     },
+     {
+      "date": "2023-03-31",
+      "n": 47,
+      "n_drug": 20110,
+      "ror": 3.119,
+      "ror_lo": 2.342,
+      "sdr": true,
+      "new_n": 8
+     },
+     {
+      "date": "2023-06-30",
+      "n": 58,
+      "n_drug": 21464,
+      "ror": 3.646,
+      "ror_lo": 2.816,
+      "sdr": true,
+      "new_n": 11
+     },
+     {
+      "date": "2023-09-30",
+      "n": 74,
+      "n_drug": 25114,
+      "ror": 4.028,
+      "ror_lo": 3.204,
+      "sdr": true,
+      "new_n": 16
+     }
+    ],
+    "first_sdr_quarter": "2021-12-31"
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20211231%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": null,
+   "response_sha256": "6d275e62676df73fbb7f52ae5d5cc1cdd6a0ac19fd7a5152e9ea2c745f080463",
+   "fetched_at": "2026-12-11T17:39:10+00:00",
+   "cached": true,
+   "prev_hash": "ca15ee9c5c312c9b1d37b0d2b58fc63ff55b0a5f5d2e0e45df36d36aa039eddd",
+   "hash": "0acbd44291269aae5633518606b8ed2fd87bdf4f438b4452720d286e29229a43"
+  },
+  {
+   "id": "E13",
+   "tool": "spike_test",
+   "request": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "event_date": "2022-11-10"
+   },
+   "summary": {
+    "pts": [
+     "THYROID CANCER",
+     "MEDULLARY THYROID CANCER",
+     "PAPILLARY THYROID CANCER"
+    ],
+    "event_date": "2022-11-10",
+    "trend_evidence": "E12",
+    "mean_new_reports_per_quarter_before": 4.0,
+    "mean_new_reports_per_quarter_after": 9.5,
+    "after_to_before_ratio": 2.38,
+    "quarters_before": 3,
+    "quarters_after": 4
+   },
+   "source_url": "https://api.fda.gov/drug/event.json?search=%28patient.drug.openfda.generic_name%3A%22semaglutide%22%29+AND+%28patient.reaction.reactionmeddrapt.exact%3A%22THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22MEDULLARY+THYROID+CANCER%22+patient.reaction.reactionmeddrapt.exact%3A%22PAPILLARY+THYROID+CANCER%22%29+AND+receivedate%3A%5B20040101+TO+20211231%5D&limit=1",
+   "as_of": "2023-09-30",
+   "evidence_date": "2022-11-10",
+   "response_sha256": "b78df0812b1b256afbc7897e06c59865c3e2c71e966ac01c0c47422917c96c7e",
+   "fetched_at": "2026-12-11T17:39:10+00:00",
+   "cached": false,
+   "prev_hash": "0acbd44291269aae5633518606b8ed2fd87bdf4f438b4452720d286e29229a43",
+   "hash": "726026bfab9f5ff500b815a5022230b1e8dfbbcd03f4dbaff1d19d69dff48bf4"
+  }
+ ],
+ "usage": {
+  "input_tokens": 61464,
+  "output_tokens": 11503,
+  "cache_read_tokens": 14058,
+  "cost_usd": 0.5168,
+  "agent_seconds": 103.9
+ },
+ "decision": null,
+ "error": null,
+ "created_at": "2026-12-11T17:38:46+00:00",
+ "updated_at": "2026-12-11T17:40:30+00:00",
+ "attempts": {
+  "SCREEN:0:VALIDATE": 1,
+  "INVESTIGATE:0:VALIDATE": 1,
+  "INVESTIGATE:0:CHALLENGE": 1,
+  "INVESTIGATE:0:RESOLVE": 1,
+  "INVESTIGATE:0:WRITE": 1
+ },
+ "seed": true
+}

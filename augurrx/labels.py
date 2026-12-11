@@ -58,7 +58,7 @@ def _pdf_text(fda: OpenFDA, url: str) -> tuple[str, bool]:
     reader = PdfReader(io.BytesIO(r.content))
     text = " ".join((p.extract_text() or "") for p in reader.pages)
     # de-hyphenate line breaks ("neu-\nropathy") and normalise whitespace
-    text = re.sub(r"-\s*\n\s*", "", text)
+    text = re.sub(r"-\s*\n\s*", "-", text)
     text = re.sub(r"\s+", " ", text)
     fda.cache.set(key, {"text": text})
     return text, False
@@ -66,6 +66,10 @@ def _pdf_text(fda: OpenFDA, url: str) -> tuple[str, bool]:
 
 def _snippets(text: str, term: str, width: int = 140, max_hits: int = 3) -> list[str]:
     low, t = text.lower(), term.lower()
+    if t not in low:  # tolerate hyphenation / spacing differences from PDF extraction
+        norm = lambda x: re.sub(r"[\s\-]+", "", x)  # noqa: E731
+        if norm(t) and norm(t) in norm(low):
+            return [f"(matched ignoring hyphens/spaces) ...{term}..."]
     out, start = [], 0
     while len(out) < max_hits:
         i = low.find(t, start)

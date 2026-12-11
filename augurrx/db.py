@@ -102,8 +102,12 @@ def seed_from_dir(path: str) -> int:
         with engine().begin() as c:
             if c.execute(select(runs.c.id).where(runs.c.id == run["id"])).first():
                 continue
-        save_run(run)
-        n += 1
+        run["seed"] = True
+        try:
+            save_run(run)
+            n += 1
+        except Exception:  # another cold start inserted it first
+            pass
     return n
 
 
@@ -114,7 +118,7 @@ def latest_finished_run(label: str, original_only: bool = False) -> str | None:
                          .order_by(runs.c.created_at.desc()).limit(50)).all()
     for r in rows:
         d = json.loads(r.data)
-        if original_only and d.get("replay_of"):
+        if original_only and (d.get("replay_of") or not d.get("seed")):
             continue
         if d.get("candidates") and all(c.get("grounding", {}).get("passed") for c in d["candidates"]):
             return r.id
@@ -134,7 +138,7 @@ def spend_today_usd() -> float:
     return total
 
 
-def try_lock(run_id: str, seconds: int = 290) -> bool:
+def try_lock(run_id: str, seconds: int = 330) -> bool:
     """Atomically mark a run busy so two browser polls never advance it twice."""
     now = _now()
     with engine().begin() as c:
@@ -150,16 +154,18 @@ def unlock(run_id: str) -> None:
 
 
 def hit_rate_limit(bucket: str, max_count: int) -> bool:
-    """Return True if the bucket is over its limit (and count this hit)."""
-    with engine().begin() as c:
-        row = c.execute(select(limits.c.count).where(limits.c.bucket == bucket)).first()
-        if row is None:
-            c.execute(limits.insert().values(bucket=bucket, count=1))
-            return False
-        if row[0] >= max_count:
-            return True
-        c.execute(update(limits).where(limits.c.bucket == bucket).values(count=row[0] + 1))
-        return False
+    """Atomically count this hit; return True if the bucket is now over its limit."""
+    eng = engine()
+    if eng.dialect.name == "postgresql":
+        from sqlalchemy.dialects.postgresql import insert as dialect_insert
+    else:
+        from sqlalchemy.dialects.sqlite import insert as dialect_insert
+    stmt = dialect_insert(limits).values(bucket=bucket, count=1)
+    stmt = stmt.on_conflict_do_update(index_elements=["bucket"], set_={"count": limits.c.count + 1})
+    with eng.begin() as c:
+        c.execute(stmt)
+        count = c.execute(select(limits.c.count).where(limits.c.bucket == bucket)).scalar_one()
+    return count > max_count
 
 
 class DBCache:

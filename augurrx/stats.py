@@ -49,7 +49,7 @@ def compute(a: int, n_drug: int, n_event: int, n_total: int) -> Disproportionali
         ror_hi = math.exp(math.log(ror) + 1.96 * se)
         prr = (a / (a + b)) / (c / (c + d))
         n = a + b + c + d
-        chi2 = n * (abs(a * d - b * c) - n / 2) ** 2 / ((a + b) * (c + d) * (a + c) * (b + d))
+        chi2 = n * max(0.0, abs(a * d - b * c) - n / 2) ** 2 / ((a + b) * (c + d) * (a + c) * (b + d))
 
     expected = ic = ic025 = None
     if n_total > 0:

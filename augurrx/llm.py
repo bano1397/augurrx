@@ -24,7 +24,7 @@ _client: anthropic.Anthropic | None = None
 def client() -> anthropic.Anthropic:
     global _client
     if _client is None:
-        _client = anthropic.Anthropic(timeout=240.0, max_retries=2)
+        _client = anthropic.Anthropic(timeout=110.0, max_retries=1)  # a step must end well before Vercel's 300 s
     return _client
 
 

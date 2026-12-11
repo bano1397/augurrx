@@ -40,7 +40,8 @@ SUI = ["SUICIDAL IDEATION", "SUICIDE ATTEMPT", "COMPLETED SUICIDE", "SUICIDAL BE
 # Recent regulator decisions (verified 18-20 Nov 2026; sources in README / docs)
 CURATED = [
     ("naion", ["semaglutide"], ["OPTIC ISCHAEMIC NEUROPATHY"], "positive", "EMA PRAC: very rare side effect", "2025-06-06", ""),
-    ("ileus", ["semaglutide"], ["ILEUS", "ILEUS PARALYTIC"], "positive", "FDA Ozempic label adds ileus", "2023-09-25", ""),
+    ("ileus", ["semaglutide"], ["ILEUS", "ILEUS PARALYTIC"], "positive", "FDA Ozempic label adds ileus", "2023-09-25",
+     "AugurRx found ileus already in the oral semaglutide (Rybelsus) label of Jan 2023."),
     ("fournier", ["canagliflozin", "dapagliflozin", "empagliflozin"], ["FOURNIER^S GANGRENE"], "positive",
      "FDA safety communication", "2018-08-29", "Rare event: too few reports for statistics before the warning."),
     ("fq-aorta", ["levofloxacin", "ciprofloxacin", "moxifloxacin"], ["AORTIC ANEURYSM", "AORTIC DISSECTION", "AORTIC RUPTURE"],
@@ -66,6 +67,19 @@ def save(d: dict) -> None:
     OUT.write_text(json.dumps(d, indent=1, default=str))
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
+    """95% Wilson score interval for a proportion (small samples)."""
+    if n == 0:
+        return None
+    import math
+
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return [round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3)]
+
+
 def metrics(rows: list[tuple[int, bool | None]]) -> dict:
     tp = sum(1 for t, p in rows if t == 1 and p)
     fn = sum(1 for t, p in rows if t == 1 and not p)
@@ -74,7 +88,8 @@ def metrics(rows: list[tuple[int, bool | None]]) -> dict:
     und = sum(1 for _, p in rows if p is None)
     div = lambda a, b: round(a / b, 3) if b else None  # noqa: E731
     return {"sensitivity": div(tp, tp + fn), "specificity": div(tn, tn + fp), "ppv": div(tp, tp + fp),
-            "tp": tp, "fn": fn, "fp": fp, "tn": tn, "undecided": und}
+            "tp": tp, "fn": fn, "fp": fp, "tn": tn, "undecided": und,
+            "ci": {"sensitivity": wilson(tp, tp + fn), "specificity": wilson(tn, tn + fp), "ppv": wilson(tp, tp + fp)}}
 
 
 def harpaz() -> list[dict]:
@@ -119,13 +134,15 @@ def run_curated() -> None:
     out = []
     for cid, drugs, pts, truth, action, action_date, note in CURATED:
         ad = date.fromisoformat(action_date)
-        tr = faers.trend(fda, led, drugs, pts, ad, quarters=12)
+        tr = faers.trend(fda, led, drugs, pts, ad, quarters=24)
         q = tr.summary["quarters"]
         first = tr.summary["first_sdr_quarter"]
+        lower_bound = bool(first and q and first == q[0]["date"])  # signal already present at window start
         lead = _months(date.fromisoformat(first), ad) if first and truth == "positive" else None
-        out.append({"id": cid, "drug": ", ".join(drugs), "event": ", ".join(p.replace("^", "'").title() for p in pts),
+        out.append({"id": cid, "drug": ", ".join(drugs),
+                    "event": ", ".join(p.replace("^", "'").capitalize() for p in pts),
                     "truth": truth, "action": action, "action_date": action_date, "first_sdr": first,
-                    "lead_months": lead, "quarters": q,
+                    "lead_months": lead, "lead_is_lower_bound": lower_bound, "quarters": q,
                     "note": note or ("Statistics flag it; validation decides." if first else "No statistical signal.")})
         print(cid, first, lead, flush=True)
     d = load()
@@ -156,8 +173,9 @@ def run_agent(n: int, tag: str = "v1-dev", exclude_tag: str | None = None) -> No
         raise SystemExit("ANTHROPIC_API_KEY is not set")
     runs_dir = RUNS_DIR / tag
     runs_dir.mkdir(parents=True, exist_ok=True)
-    if tag == "v2-dev":  # same pairs as the v1 development run
-        prev = load()["evaluations"]["v1-dev"]["cases"]
+    same_as = {"v2-dev": "v1-dev", "v2.1-test": "v2-test"}.get(tag)
+    if same_as:  # re-evaluate the exact same pairs as an earlier evaluation
+        prev = load()["evaluations"][same_as]["cases"]
         keys = {(c["drug"], c["event"]) for c in prev}
         meta = {(p["drug"], p["event"]): p for p in harpaz()}
         base = {(r["drug"], r["event"]): r for r in load()["baseline"]["pairs"]}

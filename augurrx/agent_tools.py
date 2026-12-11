@@ -20,7 +20,7 @@ TOOL_DEFS = {
     "label_check": {
         "description": (
             "Search every US label (Drugs@FDA) for the run's drug that was in force on the as-of date for the given "
-            "terms. Include synonyms and spelling variants (e.g. 'ischemic optic', 'ischaemic optic', 'NAION'). "
+            "terms. Include synonyms and spelling variants (e.g. 'hepatic failure', 'liver failure', 'hepatotoxicity'). "
             "Returns which label versions were checked and matching snippets."
         ),
         "input_schema": _schema({"terms": {"type": "array", "items": {"type": "string"}}}, ["terms"]),
@@ -28,7 +28,7 @@ TOOL_DEFS = {
     "literature_search": {
         "description": (
             "Search PubMed for papers available on or before the as-of date. Use a PubMed query string, "
-            "e.g. 'semaglutide AND (NAION OR \"ischemic optic neuropathy\")'."
+            "e.g. 'atorvastatin AND (rhabdomyolysis OR myopathy)'."
         ),
         "input_schema": _schema({"query": {"type": "string"}}, ["query"]),
     },
@@ -82,9 +82,14 @@ def run_tool(ctx: RunContext, name: str, args: dict) -> str:
     pts = [p for p in args.get("pts", []) if isinstance(p, str)][:6]
     if name == "label_check":
         terms = [t for t in args.get("terms", []) if isinstance(t, str) and t.strip()][:12]
-        ev = label_as_of(ctx.fda, ctx.ledger, ctx.drugs[0], terms, ctx.as_of)
-        out = {**ev.summary, "labels_checked": [
-            {k: v for k, v in lbl.items() if k != "url"} for lbl in ev.summary["labels_checked"]]}
+        outs, ids = [], []
+        for drug in ctx.drugs[:3]:
+            e = label_as_of(ctx.fda, ctx.ledger, drug, terms, ctx.as_of)
+            ids.append(e.id)
+            outs.append({**e.summary, "evidence_id": e.id, "labels_checked": [
+                {k: v for k, v in lbl.items() if k != "url"} for lbl in e.summary["labels_checked"]]})
+        ev = ctx.ledger.get(ids[-1])
+        out = outs[0] if len(outs) == 1 else {"per_drug": outs}
     elif name == "literature_search":
         ev = literature_as_of(ctx.pubmed, ctx.ledger, str(args.get("query", ""))[:400], ctx.as_of)
         out = ev.summary
@@ -114,7 +119,7 @@ def run_tool(ctx: RunContext, name: str, args: dict) -> str:
         tr = faers.trend(ctx.fda, ctx.ledger, ctx.drugs, pts, ctx.as_of, quarters=8)
         q = tr.summary["quarters"]
         before = [r["new_n"] for r in q[1:] if date.fromisoformat(r["date"]) <= ed]
-        after = [r["new_n"] for r in q if date.fromisoformat(r["date"]) > ed + timedelta(days=0)]
+        after = [r["new_n"] for r in q[1:] if date.fromisoformat(r["date"]) > ed]
         b = sum(before) / len(before) if before else 0.0
         a = sum(after) / len(after) if after else 0.0
         summary = {

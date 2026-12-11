@@ -12,7 +12,21 @@
    "fn": 36,
    "fp": 15,
    "tn": 60,
-   "undecided": 0
+   "undecided": 0,
+   "ci": {
+    "sensitivity": [
+     0.305,
+     0.543
+    ],
+    "specificity": [
+     0.696,
+     0.875
+    ],
+    "ppv": [
+     0.481,
+     0.764
+    ]
+   }
   },
   "by_rule": {
    "ROR lo > 1, n >= 5": {
@@ -23,7 +37,21 @@
     "fn": 36,
     "fp": 15,
     "tn": 60,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.305,
+      0.543
+     ],
+     "specificity": [
+      0.696,
+      0.875
+     ],
+     "ppv": [
+      0.481,
+      0.764
+     ]
+    }
    },
    "ROR lo > 1, n >= 3": {
     "sensitivity": 0.516,
@@ -33,7 +61,21 @@
     "fn": 30,
     "fp": 15,
     "tn": 60,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.394,
+      0.636
+     ],
+     "specificity": [
+      0.696,
+      0.875
+     ],
+     "ppv": [
+      0.538,
+      0.796
+     ]
+    }
    },
    "PRR >= 2, chi2 >= 4, n >= 3": {
     "sensitivity": 0.435,
@@ -43,7 +85,21 @@
     "fn": 35,
     "fp": 10,
     "tn": 65,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.319,
+      0.559
+     ],
+     "specificity": [
+      0.772,
+      0.926
+     ],
+     "ppv": [
+      0.57,
+      0.846
+     ]
+    }
    }
   },
   "pairs": [
@@ -1830,18 +1886,127 @@
    }
   ]
  },
- "generated_at": "2026-12-11T17:28:11+00:00",
+ "generated_at": "2026-12-11T17:41:16+00:00",
  "curated": [
   {
    "id": "naion",
    "drug": "semaglutide",
-   "event": "Optic Ischaemic Neuropathy",
+   "event": "Optic ischaemic neuropathy",
    "truth": "positive",
    "action": "EMA PRAC: very rare side effect",
    "action_date": "2025-06-06",
    "first_sdr": "2024-09-30",
    "lead_months": 8,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2019-09-30",
+     "n": 0,
+     "n_drug": 2403,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-12-31",
+     "n": 1,
+     "n_drug": 2778,
+     "ror": 2.328,
+     "ror_lo": 0.328,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2020-03-31",
+     "n": 2,
+     "n_drug": 3969,
+     "ror": 3.32,
+     "ror_lo": 0.829,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2020-06-30",
+     "n": 2,
+     "n_drug": 5108,
+     "ror": 2.636,
+     "ror_lo": 0.659,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-09-30",
+     "n": 2,
+     "n_drug": 5633,
+     "ror": 2.43,
+     "ror_lo": 0.607,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-12-31",
+     "n": 2,
+     "n_drug": 6292,
+     "ror": 2.211,
+     "ror_lo": 0.552,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2021-03-31",
+     "n": 3,
+     "n_drug": 7726,
+     "ror": 2.737,
+     "ror_lo": 0.882,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2021-06-30",
+     "n": 3,
+     "n_drug": 8359,
+     "ror": 2.581,
+     "ror_lo": 0.831,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2021-09-30",
+     "n": 3,
+     "n_drug": 10076,
+     "ror": 2.179,
+     "ror_lo": 0.702,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2021-12-31",
+     "n": 3,
+     "n_drug": 10855,
+     "ror": 2.025,
+     "ror_lo": 0.652,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2022-03-31",
+     "n": 3,
+     "n_drug": 12796,
+     "ror": 1.742,
+     "ror_lo": 0.561,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2022-06-30",
+     "n": 3,
+     "n_drug": 13662,
+     "ror": 1.65,
+     "ror_lo": 0.532,
+     "sdr": false,
+     "new_n": 0
+    },
     {
      "date": "2022-09-30",
      "n": 4,
@@ -1849,7 +2014,7 @@
      "ror": 1.891,
      "ror_lo": 0.709,
      "sdr": false,
-     "new_n": 4
+     "new_n": 1
     },
     {
      "date": "2022-12-31",
@@ -1956,13 +2121,122 @@
   {
    "id": "ileus",
    "drug": "semaglutide",
-   "event": "Ileus, Ileus Paralytic",
+   "event": "Ileus, Ileus paralytic",
    "truth": "positive",
    "action": "FDA Ozempic label adds ileus",
    "action_date": "2023-09-25",
-   "first_sdr": "2022-06-30",
-   "lead_months": 15,
+   "first_sdr": "2019-12-31",
+   "lead_months": 45,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2017-12-31",
+     "n": 0,
+     "n_drug": 40,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2018-03-31",
+     "n": 0,
+     "n_drug": 66,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2018-06-30",
+     "n": 0,
+     "n_drug": 226,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2018-09-30",
+     "n": 0,
+     "n_drug": 613,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2018-12-31",
+     "n": 1,
+     "n_drug": 1182,
+     "ror": 0.891,
+     "ror_lo": 0.125,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2019-03-31",
+     "n": 1,
+     "n_drug": 1329,
+     "ror": 0.803,
+     "ror_lo": 0.113,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-06-30",
+     "n": 3,
+     "n_drug": 1559,
+     "ror": 2.079,
+     "ror_lo": 0.67,
+     "sdr": false,
+     "new_n": 2
+    },
+    {
+     "date": "2019-09-30",
+     "n": 5,
+     "n_drug": 2403,
+     "ror": 2.269,
+     "ror_lo": 0.943,
+     "sdr": false,
+     "new_n": 2
+    },
+    {
+     "date": "2019-12-31",
+     "n": 7,
+     "n_drug": 2778,
+     "ror": 2.766,
+     "ror_lo": 1.317,
+     "sdr": true,
+     "new_n": 2
+    },
+    {
+     "date": "2020-03-31",
+     "n": 8,
+     "n_drug": 3969,
+     "ror": 2.234,
+     "ror_lo": 1.116,
+     "sdr": true,
+     "new_n": 1
+    },
+    {
+     "date": "2020-06-30",
+     "n": 8,
+     "n_drug": 5108,
+     "ror": 1.755,
+     "ror_lo": 0.877,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-09-30",
+     "n": 8,
+     "n_drug": 5633,
+     "ror": 1.609,
+     "ror_lo": 0.804,
+     "sdr": false,
+     "new_n": 0
+    },
     {
      "date": "2020-12-31",
      "n": 8,
@@ -1970,7 +2244,7 @@
      "ror": 1.453,
      "ror_lo": 0.726,
      "sdr": false,
-     "new_n": 8
+     "new_n": 0
     },
     {
      "date": "2021-03-31",
@@ -2072,18 +2346,127 @@
      "new_n": 4
     }
    ],
-   "note": "Statistics flag it; validation decides."
+   "note": "AugurRx found ileus already in the oral semaglutide (Rybelsus) label of Jan 2023."
   },
   {
    "id": "fournier",
    "drug": "canagliflozin, dapagliflozin, empagliflozin",
-   "event": "Fournier'S Gangrene",
+   "event": "Fournier's gangrene",
    "truth": "positive",
    "action": "FDA safety communication",
    "action_date": "2018-08-29",
    "first_sdr": null,
    "lead_months": null,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2012-12-31",
+     "n": 0,
+     "n_drug": 43,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2013-03-31",
+     "n": 0,
+     "n_drug": 48,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2013-06-30",
+     "n": 0,
+     "n_drug": 87,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2013-09-30",
+     "n": 0,
+     "n_drug": 176,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2013-12-31",
+     "n": 0,
+     "n_drug": 306,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-03-31",
+     "n": 0,
+     "n_drug": 475,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-06-30",
+     "n": 0,
+     "n_drug": 792,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-09-30",
+     "n": 0,
+     "n_drug": 1369,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-12-31",
+     "n": 0,
+     "n_drug": 2317,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2015-03-31",
+     "n": 0,
+     "n_drug": 6359,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2015-06-30",
+     "n": 0,
+     "n_drug": 8894,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2015-09-30",
+     "n": 0,
+     "n_drug": 11069,
+     "ror": null,
+     "ror_lo": null,
+     "sdr": false,
+     "new_n": 0
+    },
     {
      "date": "2015-12-31",
      "n": 0,
@@ -2198,13 +2581,122 @@
   {
    "id": "fq-aorta",
    "drug": "levofloxacin, ciprofloxacin, moxifloxacin",
-   "event": "Aortic Aneurysm, Aortic Dissection, Aortic Rupture",
+   "event": "Aortic aneurysm, Aortic dissection, Aortic rupture",
    "truth": "positive",
    "action": "FDA safety communication",
    "action_date": "2018-12-20",
-   "first_sdr": "2016-03-31",
-   "lead_months": 33,
+   "first_sdr": "2013-03-31",
+   "lead_months": 69,
+   "lead_is_lower_bound": true,
    "quarters": [
+    {
+     "date": "2013-03-31",
+     "n": 27,
+     "n_drug": 26110,
+     "ror": 1.651,
+     "ror_lo": 1.129,
+     "sdr": true,
+     "new_n": 27
+    },
+    {
+     "date": "2013-06-30",
+     "n": 27,
+     "n_drug": 27286,
+     "ror": 1.581,
+     "ror_lo": 1.081,
+     "sdr": true,
+     "new_n": 0
+    },
+    {
+     "date": "2013-09-30",
+     "n": 27,
+     "n_drug": 28591,
+     "ror": 1.513,
+     "ror_lo": 1.035,
+     "sdr": true,
+     "new_n": 0
+    },
+    {
+     "date": "2013-12-31",
+     "n": 27,
+     "n_drug": 29798,
+     "ror": 1.471,
+     "ror_lo": 1.007,
+     "sdr": true,
+     "new_n": 0
+    },
+    {
+     "date": "2014-03-31",
+     "n": 27,
+     "n_drug": 31211,
+     "ror": 1.419,
+     "ror_lo": 0.971,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-06-30",
+     "n": 27,
+     "n_drug": 32504,
+     "ror": 1.384,
+     "ror_lo": 0.947,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2014-09-30",
+     "n": 28,
+     "n_drug": 33852,
+     "ror": 1.389,
+     "ror_lo": 0.957,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2014-12-31",
+     "n": 28,
+     "n_drug": 35231,
+     "ror": 1.339,
+     "ror_lo": 0.923,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2015-03-31",
+     "n": 29,
+     "n_drug": 37126,
+     "ror": 1.347,
+     "ror_lo": 0.934,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2015-06-30",
+     "n": 30,
+     "n_drug": 38984,
+     "ror": 1.345,
+     "ror_lo": 0.939,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2015-09-30",
+     "n": 30,
+     "n_drug": 40805,
+     "ror": 1.321,
+     "ror_lo": 0.922,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2015-12-31",
+     "n": 31,
+     "n_drug": 42934,
+     "ror": 1.323,
+     "ror_lo": 0.929,
+     "sdr": false,
+     "new_n": 1
+    },
     {
      "date": "2016-03-31",
      "n": 39,
@@ -2212,7 +2704,7 @@
      "ror": 1.587,
      "ror_lo": 1.157,
      "sdr": true,
-     "new_n": 39
+     "new_n": 8
     },
     {
      "date": "2016-06-30",
@@ -2319,13 +2811,122 @@
   {
    "id": "finasteride",
    "drug": "finasteride",
-   "event": "Suicidal Ideation, Suicide Attempt, Completed Suicide, Suicidal Behaviour, Depression Suicidal",
+   "event": "Suicidal ideation, Suicide attempt, Completed suicide, Suicidal behaviour, Depression suicidal",
    "truth": "positive",
    "action": "EMA PRAC: suicidal ideation confirmed",
    "action_date": "2025-05-08",
-   "first_sdr": "2022-09-30",
-   "lead_months": 31,
+   "first_sdr": "2019-09-30",
+   "lead_months": 67,
+   "lead_is_lower_bound": true,
    "quarters": [
+    {
+     "date": "2019-09-30",
+     "n": 671,
+     "n_drug": 29078,
+     "ror": 1.73,
+     "ror_lo": 1.602,
+     "sdr": true,
+     "new_n": 671
+    },
+    {
+     "date": "2019-12-31",
+     "n": 703,
+     "n_drug": 30065,
+     "ror": 1.775,
+     "ror_lo": 1.647,
+     "sdr": true,
+     "new_n": 32
+    },
+    {
+     "date": "2020-03-31",
+     "n": 755,
+     "n_drug": 31057,
+     "ror": 1.842,
+     "ror_lo": 1.714,
+     "sdr": true,
+     "new_n": 52
+    },
+    {
+     "date": "2020-06-30",
+     "n": 780,
+     "n_drug": 32311,
+     "ror": 1.851,
+     "ror_lo": 1.724,
+     "sdr": true,
+     "new_n": 25
+    },
+    {
+     "date": "2020-09-30",
+     "n": 788,
+     "n_drug": 33247,
+     "ror": 1.829,
+     "ror_lo": 1.704,
+     "sdr": true,
+     "new_n": 8
+    },
+    {
+     "date": "2020-12-31",
+     "n": 839,
+     "n_drug": 34256,
+     "ror": 1.9,
+     "ror_lo": 1.774,
+     "sdr": true,
+     "new_n": 51
+    },
+    {
+     "date": "2021-03-31",
+     "n": 904,
+     "n_drug": 35261,
+     "ror": 1.998,
+     "ror_lo": 1.87,
+     "sdr": true,
+     "new_n": 65
+    },
+    {
+     "date": "2021-06-30",
+     "n": 931,
+     "n_drug": 36144,
+     "ror": 2.042,
+     "ror_lo": 1.913,
+     "sdr": true,
+     "new_n": 27
+    },
+    {
+     "date": "2021-09-30",
+     "n": 946,
+     "n_drug": 36963,
+     "ror": 2.061,
+     "ror_lo": 1.932,
+     "sdr": true,
+     "new_n": 15
+    },
+    {
+     "date": "2021-12-31",
+     "n": 988,
+     "n_drug": 37818,
+     "ror": 2.13,
+     "ror_lo": 1.999,
+     "sdr": true,
+     "new_n": 42
+    },
+    {
+     "date": "2022-03-31",
+     "n": 1017,
+     "n_drug": 38580,
+     "ror": 2.155,
+     "ror_lo": 2.025,
+     "sdr": true,
+     "new_n": 29
+    },
+    {
+     "date": "2022-06-30",
+     "n": 1052,
+     "n_drug": 39422,
+     "ror": 2.211,
+     "ror_lo": 2.079,
+     "sdr": true,
+     "new_n": 35
+    },
     {
      "date": "2022-09-30",
      "n": 1079,
@@ -2333,7 +2934,7 @@
      "ror": 2.254,
      "ror_lo": 2.122,
      "sdr": true,
-     "new_n": 1079
+     "new_n": 27
     },
     {
      "date": "2022-12-31",
@@ -2440,13 +3041,122 @@
   {
    "id": "pse-pres",
    "drug": "pseudoephedrine",
-   "event": "Posterior Reversible Encephalopathy Syndrome, Reversible Cerebral Vasoconstriction Syndrome",
+   "event": "Posterior reversible encephalopathy syndrome, Reversible cerebral vasoconstriction syndrome",
    "truth": "positive",
    "action": "EMA CHMP: PRES/RCVS restrictions",
    "action_date": "2024-01-25",
    "first_sdr": null,
    "lead_months": null,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2018-06-30",
+     "n": 5,
+     "n_drug": 21341,
+     "ror": 0.541,
+     "ror_lo": 0.225,
+     "sdr": false,
+     "new_n": 5
+    },
+    {
+     "date": "2018-09-30",
+     "n": 5,
+     "n_drug": 22049,
+     "ror": 0.517,
+     "ror_lo": 0.215,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2018-12-31",
+     "n": 5,
+     "n_drug": 22529,
+     "ror": 0.496,
+     "ror_lo": 0.206,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-03-31",
+     "n": 5,
+     "n_drug": 23122,
+     "ror": 0.481,
+     "ror_lo": 0.2,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-06-30",
+     "n": 5,
+     "n_drug": 23710,
+     "ror": 0.462,
+     "ror_lo": 0.192,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-09-30",
+     "n": 5,
+     "n_drug": 24408,
+     "ror": 0.449,
+     "ror_lo": 0.187,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-12-31",
+     "n": 5,
+     "n_drug": 25071,
+     "ror": 0.43,
+     "ror_lo": 0.179,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-03-31",
+     "n": 6,
+     "n_drug": 25724,
+     "ror": 0.5,
+     "ror_lo": 0.224,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2020-06-30",
+     "n": 6,
+     "n_drug": 26535,
+     "ror": 0.475,
+     "ror_lo": 0.213,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-09-30",
+     "n": 6,
+     "n_drug": 27338,
+     "ror": 0.456,
+     "ror_lo": 0.205,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-12-31",
+     "n": 6,
+     "n_drug": 27926,
+     "ror": 0.447,
+     "ror_lo": 0.201,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2021-03-31",
+     "n": 8,
+     "n_drug": 28557,
+     "ror": 0.58,
+     "ror_lo": 0.29,
+     "sdr": false,
+     "new_n": 2
+    },
     {
      "date": "2021-06-30",
      "n": 8,
@@ -2454,7 +3164,7 @@
      "ror": 0.56,
      "ror_lo": 0.28,
      "sdr": false,
-     "new_n": 8
+     "new_n": 0
     },
     {
      "date": "2021-09-30",
@@ -2561,13 +3271,122 @@
   {
    "id": "glp1-suicide",
    "drug": "semaglutide",
-   "event": "Suicidal Ideation, Suicide Attempt, Completed Suicide, Suicidal Behaviour, Depression Suicidal",
+   "event": "Suicidal ideation, Suicide attempt, Completed suicide, Suicidal behaviour, Depression suicidal",
    "truth": "negative",
    "action": "EMA PRAC: no causal link",
    "action_date": "2024-04-12",
    "first_sdr": null,
    "lead_months": null,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2018-09-30",
+     "n": 1,
+     "n_drug": 613,
+     "ror": 0.115,
+     "ror_lo": 0.016,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2018-12-31",
+     "n": 3,
+     "n_drug": 1182,
+     "ror": 0.181,
+     "ror_lo": 0.058,
+     "sdr": false,
+     "new_n": 2
+    },
+    {
+     "date": "2019-03-31",
+     "n": 4,
+     "n_drug": 1329,
+     "ror": 0.214,
+     "ror_lo": 0.08,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2019-06-30",
+     "n": 4,
+     "n_drug": 1559,
+     "ror": 0.185,
+     "ror_lo": 0.069,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-09-30",
+     "n": 4,
+     "n_drug": 2403,
+     "ror": 0.122,
+     "ror_lo": 0.046,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2019-12-31",
+     "n": 7,
+     "n_drug": 2778,
+     "ror": 0.187,
+     "ror_lo": 0.089,
+     "sdr": false,
+     "new_n": 3
+    },
+    {
+     "date": "2020-03-31",
+     "n": 8,
+     "n_drug": 3969,
+     "ror": 0.149,
+     "ror_lo": 0.074,
+     "sdr": false,
+     "new_n": 1
+    },
+    {
+     "date": "2020-06-30",
+     "n": 8,
+     "n_drug": 5108,
+     "ror": 0.117,
+     "ror_lo": 0.059,
+     "sdr": false,
+     "new_n": 0
+    },
+    {
+     "date": "2020-09-30",
+     "n": 10,
+     "n_drug": 5633,
+     "ror": 0.134,
+     "ror_lo": 0.072,
+     "sdr": false,
+     "new_n": 2
+    },
+    {
+     "date": "2020-12-31",
+     "n": 16,
+     "n_drug": 6292,
+     "ror": 0.192,
+     "ror_lo": 0.118,
+     "sdr": false,
+     "new_n": 6
+    },
+    {
+     "date": "2021-03-31",
+     "n": 21,
+     "n_drug": 7726,
+     "ror": 0.206,
+     "ror_lo": 0.134,
+     "sdr": false,
+     "new_n": 5
+    },
+    {
+     "date": "2021-06-30",
+     "n": 22,
+     "n_drug": 8359,
+     "ror": 0.203,
+     "ror_lo": 0.134,
+     "sdr": false,
+     "new_n": 1
+    },
     {
      "date": "2021-09-30",
      "n": 24,
@@ -2575,7 +3394,7 @@
      "ror": 0.187,
      "ror_lo": 0.125,
      "sdr": false,
-     "new_n": 24
+     "new_n": 2
     },
     {
      "date": "2021-12-31",
@@ -2682,13 +3501,122 @@
   {
    "id": "glp1-thyroid",
    "drug": "semaglutide, liraglutide",
-   "event": "Thyroid Cancer, Medullary Thyroid Cancer, Papillary Thyroid Cancer",
+   "event": "Thyroid cancer, Medullary thyroid cancer, Papillary thyroid cancer",
    "truth": "negative",
    "action": "EMA PRAC: no causal link",
    "action_date": "2023-10-26",
-   "first_sdr": "2021-03-31",
+   "first_sdr": "2018-03-31",
    "lead_months": null,
+   "lead_is_lower_bound": true,
    "quarters": [
+    {
+     "date": "2018-03-31",
+     "n": 182,
+     "n_drug": 29872,
+     "ror": 15.191,
+     "ror_lo": 13.083,
+     "sdr": true,
+     "new_n": 182
+    },
+    {
+     "date": "2018-06-30",
+     "n": 186,
+     "n_drug": 30871,
+     "ror": 15.156,
+     "ror_lo": 13.075,
+     "sdr": true,
+     "new_n": 4
+    },
+    {
+     "date": "2018-09-30",
+     "n": 194,
+     "n_drug": 32518,
+     "ror": 15.048,
+     "ror_lo": 13.022,
+     "sdr": true,
+     "new_n": 8
+    },
+    {
+     "date": "2018-12-31",
+     "n": 198,
+     "n_drug": 33833,
+     "ror": 14.811,
+     "ror_lo": 12.836,
+     "sdr": true,
+     "new_n": 4
+    },
+    {
+     "date": "2019-03-31",
+     "n": 204,
+     "n_drug": 35295,
+     "ror": 14.669,
+     "ror_lo": 12.74,
+     "sdr": true,
+     "new_n": 6
+    },
+    {
+     "date": "2019-06-30",
+     "n": 210,
+     "n_drug": 36205,
+     "ror": 14.74,
+     "ror_lo": 12.828,
+     "sdr": true,
+     "new_n": 6
+    },
+    {
+     "date": "2019-09-30",
+     "n": 219,
+     "n_drug": 37648,
+     "ror": 14.886,
+     "ror_lo": 12.991,
+     "sdr": true,
+     "new_n": 9
+    },
+    {
+     "date": "2019-12-31",
+     "n": 222,
+     "n_drug": 38647,
+     "ror": 14.773,
+     "ror_lo": 12.906,
+     "sdr": true,
+     "new_n": 3
+    },
+    {
+     "date": "2020-03-31",
+     "n": 234,
+     "n_drug": 41151,
+     "ror": 14.728,
+     "ror_lo": 12.91,
+     "sdr": true,
+     "new_n": 12
+    },
+    {
+     "date": "2020-06-30",
+     "n": 237,
+     "n_drug": 42752,
+     "ror": 14.279,
+     "ror_lo": 12.528,
+     "sdr": true,
+     "new_n": 3
+    },
+    {
+     "date": "2020-09-30",
+     "n": 244,
+     "n_drug": 43793,
+     "ror": 12.951,
+     "ror_lo": 11.388,
+     "sdr": true,
+     "new_n": 7
+    },
+    {
+     "date": "2020-12-31",
+     "n": 246,
+     "n_drug": 45012,
+     "ror": 12.368,
+     "ror_lo": 10.882,
+     "sdr": true,
+     "new_n": 2
+    },
     {
      "date": "2021-03-31",
      "n": 255,
@@ -2696,7 +3624,7 @@
      "ror": 10.451,
      "ror_lo": 9.22,
      "sdr": true,
-     "new_n": 255
+     "new_n": 9
     },
     {
      "date": "2021-06-30",
@@ -2803,13 +3731,122 @@
   {
    "id": "lira-suicide",
    "drug": "liraglutide",
-   "event": "Suicidal Ideation, Suicide Attempt, Completed Suicide, Suicidal Behaviour, Depression Suicidal",
+   "event": "Suicidal ideation, Suicide attempt, Completed suicide, Suicidal behaviour, Depression suicidal",
    "truth": "negative",
    "action": "EMA PRAC: no causal link",
    "action_date": "2024-04-12",
    "first_sdr": null,
    "lead_months": null,
+   "lead_is_lower_bound": false,
    "quarters": [
+    {
+     "date": "2018-09-30",
+     "n": 107,
+     "n_drug": 31918,
+     "ror": 0.237,
+     "ror_lo": 0.196,
+     "sdr": false,
+     "new_n": 107
+    },
+    {
+     "date": "2018-12-31",
+     "n": 114,
+     "n_drug": 32668,
+     "ror": 0.249,
+     "ror_lo": 0.207,
+     "sdr": false,
+     "new_n": 7
+    },
+    {
+     "date": "2019-03-31",
+     "n": 117,
+     "n_drug": 33986,
+     "ror": 0.244,
+     "ror_lo": 0.204,
+     "sdr": false,
+     "new_n": 3
+    },
+    {
+     "date": "2019-06-30",
+     "n": 123,
+     "n_drug": 34672,
+     "ror": 0.255,
+     "ror_lo": 0.214,
+     "sdr": false,
+     "new_n": 6
+    },
+    {
+     "date": "2019-09-30",
+     "n": 126,
+     "n_drug": 35279,
+     "ror": 0.261,
+     "ror_lo": 0.219,
+     "sdr": false,
+     "new_n": 3
+    },
+    {
+     "date": "2019-12-31",
+     "n": 132,
+     "n_drug": 35915,
+     "ror": 0.272,
+     "ror_lo": 0.229,
+     "sdr": false,
+     "new_n": 6
+    },
+    {
+     "date": "2020-03-31",
+     "n": 145,
+     "n_drug": 37236,
+     "ror": 0.288,
+     "ror_lo": 0.244,
+     "sdr": false,
+     "new_n": 13
+    },
+    {
+     "date": "2020-06-30",
+     "n": 148,
+     "n_drug": 37705,
+     "ror": 0.294,
+     "ror_lo": 0.25,
+     "sdr": false,
+     "new_n": 3
+    },
+    {
+     "date": "2020-09-30",
+     "n": 155,
+     "n_drug": 38230,
+     "ror": 0.305,
+     "ror_lo": 0.261,
+     "sdr": false,
+     "new_n": 7
+    },
+    {
+     "date": "2020-12-31",
+     "n": 157,
+     "n_drug": 38803,
+     "ror": 0.306,
+     "ror_lo": 0.262,
+     "sdr": false,
+     "new_n": 2
+    },
+    {
+     "date": "2021-03-31",
+     "n": 161,
+     "n_drug": 39827,
+     "ror": 0.307,
+     "ror_lo": 0.263,
+     "sdr": false,
+     "new_n": 4
+    },
+    {
+     "date": "2021-06-30",
+     "n": 165,
+     "n_drug": 40368,
+     "ror": 0.315,
+     "ror_lo": 0.271,
+     "sdr": false,
+     "new_n": 4
+    },
     {
      "date": "2021-09-30",
      "n": 167,
@@ -2817,7 +3854,7 @@
      "ror": 0.321,
      "ror_lo": 0.275,
      "sdr": false,
-     "new_n": 167
+     "new_n": 2
     },
     {
      "date": "2021-12-31",
@@ -2937,7 +3974,21 @@
     "fn": 11,
     "fp": 0,
     "tn": 12,
-    "undecided": 1
+    "undecided": 1,
+    "ci": {
+     "sensitivity": [
+      0.015,
+      0.354
+     ],
+     "specificity": [
+      0.757,
+      1.0
+     ],
+     "ppv": [
+      0.207,
+      1.0
+     ]
+    }
    },
    "baseline_on_same_pairs": {
     "sensitivity": 0.5,
@@ -2947,7 +3998,21 @@
     "fn": 6,
     "fp": 6,
     "tn": 6,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.254,
+      0.746
+     ],
+     "ppv": [
+      0.254,
+      0.746
+     ]
+    }
    },
    "cases": [
     {
@@ -3224,7 +4289,21 @@
     "fn": 10,
     "fp": 0,
     "tn": 12,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.047,
+      0.448
+     ],
+     "specificity": [
+      0.757,
+      1.0
+     ],
+     "ppv": [
+      0.342,
+      1.0
+     ]
+    }
    }
   },
   "v2-dev": {
@@ -3242,7 +4321,21 @@
     "fn": 10,
     "fp": 0,
     "tn": 12,
-    "undecided": 4
+    "undecided": 4,
+    "ci": {
+     "sensitivity": [
+      0.047,
+      0.448
+     ],
+     "specificity": [
+      0.757,
+      1.0
+     ],
+     "ppv": [
+      0.342,
+      1.0
+     ]
+    }
    },
    "baseline_on_same_pairs": {
     "sensitivity": 0.5,
@@ -3252,7 +4345,21 @@
     "fn": 6,
     "fp": 6,
     "tn": 6,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.254,
+      0.746
+     ],
+     "ppv": [
+      0.254,
+      0.746
+     ]
+    }
    },
    "cases": [
     {
@@ -3528,7 +4635,21 @@
     "fn": 6,
     "fp": 0,
     "tn": 12,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.757,
+      1.0
+     ],
+     "ppv": [
+      0.61,
+      1.0
+     ]
+    }
    }
   },
   "v2-test": {
@@ -3546,7 +4667,21 @@
     "fn": 11,
     "fp": 0,
     "tn": 12,
-    "undecided": 7
+    "undecided": 7,
+    "ci": {
+     "sensitivity": [
+      0.015,
+      0.354
+     ],
+     "specificity": [
+      0.757,
+      1.0
+     ],
+     "ppv": [
+      0.207,
+      1.0
+     ]
+    }
    },
    "baseline_on_same_pairs": {
     "sensitivity": 0.5,
@@ -3556,7 +4691,21 @@
     "fn": 6,
     "fp": 6,
     "tn": 6,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.254,
+      0.746
+     ],
+     "ppv": [
+      0.254,
+      0.746
+     ]
+    }
    },
    "cases": [
     {
@@ -3832,7 +4981,21 @@
     "fn": 5,
     "fp": 1,
     "tn": 11,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.32,
+      0.807
+     ],
+     "specificity": [
+      0.646,
+      0.985
+     ],
+     "ppv": [
+      0.529,
+      0.978
+     ]
+    }
    }
   },
   "v3-test": {
@@ -3850,7 +5013,21 @@
     "fn": 10,
     "fp": 0,
     "tn": 9,
-    "undecided": 11
+    "undecided": 11,
+    "ci": {
+     "sensitivity": [
+      0.047,
+      0.448
+     ],
+     "specificity": [
+      0.701,
+      1.0
+     ],
+     "ppv": [
+      0.342,
+      1.0
+     ]
+    }
    },
    "baseline_on_same_pairs": {
     "sensitivity": 0.5,
@@ -3860,7 +5037,21 @@
     "fn": 6,
     "fp": 3,
     "tn": 6,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.354,
+      0.879
+     ],
+     "ppv": [
+      0.354,
+      0.879
+     ]
+    }
    },
    "metrics_follow_up": {
     "sensitivity": 0.5,
@@ -3870,7 +5061,21 @@
     "fn": 6,
     "fp": 7,
     "tn": 2,
-    "undecided": 0
+    "undecided": 0,
+    "ci": {
+     "sensitivity": [
+      0.254,
+      0.746
+     ],
+     "specificity": [
+      0.063,
+      0.547
+     ],
+     "ppv": [
+      0.232,
+      0.709
+     ]
+    }
    },
    "cases": [
     {
@@ -4122,7 +5327,21 @@
    "fn": 11,
    "fp": 0,
    "tn": 12,
-   "undecided": 7
+   "undecided": 7,
+   "ci": {
+    "sensitivity": [
+     0.015,
+     0.354
+    ],
+    "specificity": [
+     0.757,
+     1.0
+    ],
+    "ppv": [
+     0.207,
+     1.0
+    ]
+   }
   },
   "baseline_on_same_pairs": {
    "sensitivity": 0.5,
@@ -4132,7 +5351,21 @@
    "fn": 6,
    "fp": 6,
    "tn": 6,
-   "undecided": 0
+   "undecided": 0,
+   "ci": {
+    "sensitivity": [
+     0.254,
+     0.746
+    ],
+    "specificity": [
+     0.254,
+     0.746
+    ],
+    "ppv": [
+     0.254,
+     0.746
+    ]
+   }
   },
   "cases": [
    {
@@ -4408,7 +5641,21 @@
    "fn": 5,
    "fp": 1,
    "tn": 11,
-   "undecided": 0
+   "undecided": 0,
+   "ci": {
+    "sensitivity": [
+     0.32,
+     0.807
+    ],
+    "specificity": [
+     0.646,
+     0.985
+    ],
+    "ppv": [
+     0.529,
+     0.978
+    ]
+   }
   }
  },
  "final_version": "v2",
@@ -4424,7 +5671,21 @@
    "fn": 4,
    "fp": 0,
    "tn": 6,
-   "undecided": 0
+   "undecided": 0,
+   "ci": {
+    "sensitivity": [
+     0.097,
+     0.7
+    ],
+    "specificity": [
+     0.61,
+     1.0
+    ],
+    "ppv": [
+     0.342,
+     1.0
+    ]
+   }
   },
   "blinded": {
    "sensitivity": 0.333,
@@ -4434,7 +5695,21 @@
    "fn": 4,
    "fp": 2,
    "tn": 4,
-   "undecided": 0
+   "undecided": 0,
+   "ci": {
+    "sensitivity": [
+     0.097,
+     0.7
+    ],
+    "specificity": [
+     0.3,
+     0.903
+    ],
+    "ppv": [
+     0.15,
+     0.85
+    ]
+   }
   },
   "probe_accuracy": 0.75,
   "probe_yes_rate_pos": 0.833,
