@@ -56,7 +56,8 @@ export default function Backtest() {
           <p className="max-w-3xl text-sm text-muted">
             Read it like a safety team would: statistics raise alerts; AugurRx clears the false ones (specificity) and keeps real ones
             under review. &ldquo;Stats&rdquo; under each figure is the statistical rule on the <em>same</em> pairs. The reference set uses
-            2013 FDA label changes; many were upgrades of existing warnings, which AugurRx correctly reports as already labelled.
+            2013 FDA label changes; some of these updated warnings that already existed (e.g. bradycardia was already in the 2012
+            lacosamide label AugurRx retrieved), which AugurRx reports as already labelled — and which this scoring counts as a miss.
           </p>
 
           {data.evaluations && (
