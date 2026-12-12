@@ -90,7 +90,7 @@ start recording, and stop one second after the last word.
 **DO:** Scroll to the report, **"Signal assessment: semaglutide and optic ischaemic neuropathy"**, and point at the
 green **"Grounding check passed"** line.
 **SAY:**
-> "Before anyone can approve, code checks every number against the evidence. Here, all 29 claims are traced. If one fails, approval is blocked."
+> "Before anyone can approve, code checks every number. Here, all 29 claims match the evidence. If one fails, approval is blocked."
 
 ### Scene 7: The human decides, then history is revealed (2:08–2:40)
 **SHOW:** the run page.
@@ -101,7 +101,7 @@ green **"Grounding check passed"** line.
 4. Click **"Reveal what regulators actually did →"**.
 5. Point at the scorecard: the AugurRx tick, your tick and **8 months**.
 **SAY:**
-> "The agent drafts. The human decides. I approve. Now we reveal history: 8 months later, Europe confirmed it is a real, very rare side effect. The signal was already public, so this is checking, not early detection. But it was the right call."
+> "The agent drafts. The human decides. I approve. Now we reveal history: 8 months later, Europe confirmed it is a real, very rare side effect. The signal was already public, so this is a check, not an early warning. But it was the right call."
 
 ### Scene 8: A false alarm it clears (2:40–3:00)
 **SHOW:** the Home tab.
